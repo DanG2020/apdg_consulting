@@ -50,21 +50,21 @@ export const projects = [
 export const supportPlans = [
   {
     id: "website-care", name: "Essential Care", price: 79, startsAt: false, allowanceMinutes: 15,
-    description: "Keep an established website looked after.",
+    description: "One established website.",
     features: ["Uptime and key-page checks", "One small content edit"],
     scope: "Covers one established website and one small update using content you supply, within the monthly allowance.",
     response: "Initial reply within 2 business days",
   },
   {
     id: "website-support", name: "Business Care", price: 149, startsAt: false, allowanceMinutes: 30,
-    description: "Get help with the small changes that keep your site or store useful.",
+    description: "One business website or small store.",
     features: ["Contact form or checkout checks", "Small content, layout, or storefront improvements", "Help with minor issues"],
     scope: "Covers one agreed website or small online store. We schedule improvements within the monthly allowance.",
     response: "Initial reply within 2 business days",
   },
   {
     id: "technical-care", name: "Technology Partner", price: 349, startsAt: true, allowanceMinutes: 120,
-    description: "Work with the same technical team as your business systems evolve.",
+    description: "One agreed business system.",
     features: ["Scheduled health checks", "Help maintaining integrations", "Planned improvements to your setup"],
     scope: "Covers one reviewed application or agreed setup. We scope small software, integration, configuration, and deployment changes in writing.",
     response: "Initial reply within 1 business day",

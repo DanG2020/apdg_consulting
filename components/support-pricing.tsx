@@ -8,22 +8,26 @@ export function SupportPricing() {
     <>
       <div className="pricing-care-heading">
         <h2 id="pricing-support-title">Ongoing support</h2>
-        <p>Optional care after launch. Work with a team that knows your setup and can help as your needs change.</p>
+        <p><strong>Optional support after launch.</strong> Keep working with the same team for agreed maintenance, improvements, and technical guidance.</p>
       </div>
       <div className="pricing-care-grid">
         {supportPlans.map((plan) => (
           <article className="pricing-care-card" key={plan.id}>
-            <h3>{plan.name}</h3>
-            <p className="pricing-card-intro">{plan.description}</p>
-            <p className="pricing-card-price">
-              {plan.startsAt && <span>From </span>}<strong>{formatCad(plan.price)}</strong> CAD/month
-            </p>
-            <ul className="pricing-card-features">
-              {plan.features.map((feature) => <li key={feature}><Check size={15} aria-hidden="true" />{feature}</li>)}
-            </ul>
-            <Link href="/contact?service=support" className="pricing-care-link">Ask About {plan.name}<ArrowUpRight size={16} aria-hidden="true" /></Link>
+            <div className="pricing-care-face">
+              <header>
+                <h3>{plan.name}</h3>
+                <p className="pricing-card-intro">{plan.description}</p>
+                <p className="pricing-card-price">
+                  {plan.startsAt && <span>From </span>}<strong>{formatCad(plan.price)}</strong> CAD/month
+                </p>
+              </header>
+              <ul className="pricing-card-features">
+                {plan.features.map((feature) => <li key={feature}><Check size={15} aria-hidden="true" /><span>{feature}</span></li>)}
+              </ul>
+              <Link href="/contact?service=support" className="pricing-care-link">Ask About {plan.name}<ArrowUpRight size={16} aria-hidden="true" /></Link>
+            </div>
             <details className="pricing-disclosure">
-              <summary>Scope and response time<Plus size={17} aria-hidden="true" /></summary>
+              <summary>Scope and response time<span className="sr-only"> for {plan.name}</span><Plus size={17} aria-hidden="true" /></summary>
               <p>{plan.scope}</p>
               <p><strong>{plan.startsAt ? `Up to ${plan.allowanceMinutes / 60} hours of scheduled work` : `${plan.allowanceMinutes} minutes of small changes`} per month.</strong> {plan.response}.</p>
             </details>

@@ -125,8 +125,8 @@ p { color: var(--body); }
 .team-card { overflow: hidden; }
 .portrait { position: relative; display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; background: var(--light); }
 .portrait img { object-fit: cover; object-position: center 34%; }
-.portrait-adam img { object-position: center 3%; transform: scale(1.29) translateX(6%); transform-origin: 32% 12%; }
-.portrait-daniel img { object-position: center 16%; }
+.portrait-adam img { object-position: center 22%; }
+.portrait-daniel img { object-position: center 7%; }
 .portrait span { font-family: var(--display); font-size: clamp(2rem, 5vw, 4rem); font-weight: 650; letter-spacing: -.07em; color: var(--brand); }
 .team-showcase { padding-block: clamp(3rem, 6vw, 5.2rem); }
 .team-showcase-head { display: grid; grid-template-columns: 1fr minmax(0, .72fr); gap: 1rem 2rem; align-items: end; margin-bottom: 1.45rem; }
