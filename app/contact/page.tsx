@@ -19,7 +19,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         <div>
           <p className="eyebrow">Contact APDG</p>
           <h1>{initialService === "support" ? "Tell us what needs attention." : "Let’s talk about what you need."}</h1>
-          <p className="intro-copy">Share what you’re trying to improve. We’ll talk it through and tell you what we can do next.</p>
+          <p className="intro-copy">Tell us what you’re trying to improve. We’ll clarify the scope and let you know what a first step could look like.</p>
           <aside className="contact-person">
             <div className="contact-person-photo"><TeamPortrait member={firstContact} compact /></div>
             <div><p>Your first conversation is with</p><h2>{firstContact.name}</h2><p>{firstContact.title}</p></div>

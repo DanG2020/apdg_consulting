@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { BarChart3, CircleHelp, Layers3, ShieldCheck, Store, Workflow } from "lucide-react";
 import type { ReactNode } from "react";
-import { company, navigation } from "@/content/company";
+import { company } from "@/content/company";
+import { SiteNavigation } from "@/components/site-navigation";
 
 const icons = { store: Store, layers: Layers3, workflow: Workflow, chart: BarChart3, shield: ShieldCheck, support: CircleHelp };
 
@@ -29,17 +30,7 @@ export function Header() {
     <header className="site-header">
       <div className="shell header-inner">
         <Wordmark />
-        <nav className="desktop-nav" aria-label="Main navigation">
-          {navigation.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
-        </nav>
-        <Link href="/contact" className="button button-dark header-cta">Discuss a Project</Link>
-        <details className="mobile-nav">
-          <summary aria-label="Navigation menu"><span /><span /></summary>
-          <nav aria-label="Mobile navigation">
-            {navigation.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
-            <a href="/contact" className="button button-dark">Discuss a Project</a>
-          </nav>
-        </details>
+        <SiteNavigation />
       </div>
     </header>
   );

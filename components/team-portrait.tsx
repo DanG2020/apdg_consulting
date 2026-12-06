@@ -1,10 +1,10 @@
 import Image from "next/image";
 import type { team } from "@/content/team";
 
-export function TeamPortrait({ member, compact = false }: { member: (typeof team)[number]; compact?: boolean }) {
+export function TeamPortrait({ member, compact = false, placeholder = false }: { member: (typeof team)[number]; compact?: boolean; placeholder?: boolean }) {
   return (
     <div className={`portrait portrait-${member.id}`}>
-      {member.photo ? (
+      {member.photo && !placeholder ? (
         <Image
           src={member.photo}
           alt=""

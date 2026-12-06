@@ -69,6 +69,7 @@ export function InquiryForm({ initialService }: { initialService?: string }) {
 
   return <form className="form-card" action="/api/inquiries" method="post" onSubmit={handleSubmit} aria-busy={pending}>
     <h2>Send an inquiry</h2>
+    <p className="form-context">Your name, email, and a short project description are enough to get started.</p>
     <p className={problem ? "form-alert" : "sr-only"} role="alert" tabIndex={-1} ref={errorBox}>{problem}</p>
     <fieldset disabled={pending}>
       <legend className="sr-only">Consultation request</legend>
@@ -82,7 +83,7 @@ export function InquiryForm({ initialService }: { initialService?: string }) {
         </div>
       </div>
       <details className="inquiry-details" ref={optionalFields}>
-        <summary>Additional details <span>(optional)</span></summary>
+        <summary>Additional details <span>{initialService ? "(service preselected)" : "(optional)"}</span></summary>
         <div className="form-grid">
           <Field label="Business name" id="business" autoComplete="organization" maxLength={150} error={errors.business?.[0]} />
           <Field label="Business website" id="website" type="url" autoComplete="url" placeholder="https://" maxLength={240} error={errors.website?.[0]} />

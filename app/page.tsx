@@ -1,7 +1,7 @@
 import { ArrowDownRight, ArrowRight, Blocks, LifeBuoy, Store } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { BendpointProject } from "@/components/bendpoint-project";
+import { HomeSystem } from "@/components/home-system";
 import { ProjectCallout, TextLink } from "@/components/site";
 import { TeamPortrait } from "@/components/team-portrait";
 import { formatCad, projects, supportPlans } from "@/content/pricing";
@@ -17,7 +17,6 @@ export default function HomePage() {
   return (
     <>
       <section className="studio-hero">
-        <Image className="studio-hero-image" src="/brand/architecture-blue-hour.webp" alt="" fill preload sizes="100vw" />
         <div className="shell studio-hero-inner">
           <div className="studio-hero-copy">
             <p className="eyebrow">APDG Consulting · Ontario</p>
@@ -28,6 +27,7 @@ export default function HomePage() {
               <Link className="studio-process-link" href="/process">Explore our process <ArrowDownRight size={17} aria-hidden="true" /></Link>
             </div>
           </div>
+          <HomeSystem />
         </div>
       </section>
 
@@ -73,7 +73,7 @@ export default function HomePage() {
       <section className="shell section team-showcase" aria-labelledby="home-team">
         <div className="team-showcase-head">
           <h2 id="home-team">Meet your team.</h2>
-          <div><p>Adam helps scope the work. Daniel and Colby design, build, and support it. You know who to come back to when something changes.</p><TextLink href="/about">Get to know APDG</TextLink></div>
+          <div><p>Adam helps scope the work. Daniel and Colbuy design, build, and support it. You know who to come back to when something changes.</p><TextLink href="/about">Get to know APDG</TextLink></div>
         </div>
         <div className="team-preview">
           {team.map((member) => <Link className="team-preview-card" href={'/about#' + member.id} key={member.id}>

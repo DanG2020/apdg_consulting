@@ -17,7 +17,7 @@ export default function ProcessPage() {
         <ProcessExplorer heading={
           <div className="process-intro">
             <p>Our process</p>
-            <h1>Watch a website take shape.</h1>
+            <h1>From storefront to connected system.</h1>
           </div>
         }>
           <ProcessScene />

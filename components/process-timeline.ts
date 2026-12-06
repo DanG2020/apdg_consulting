@@ -1,79 +1,82 @@
 import gsap from "gsap";
 
-export const processFilmDuration = 5.4;
+export const processChapterLength = 1.26;
+const processFilmDuration = 6.75;
 
 export function assembleProcessFilm(timeline: gsap.core.Timeline, select: ReturnType<typeof gsap.utils.selector>) {
-  const surface = select(".film-surface");
+  const browser = select(".film-surface");
   const brief = select(".film-brief");
   const store = select(".film-store");
   const nav = select(".film-shop-nav");
-  const banner = select(".film-shop-banner");
+  const feature = select(".film-shop-banner");
   const product = select(".film-shop-product");
   const draft = select(".film-draft");
   const draftLines = select(".film-draft i");
   const guides = select(".film-draft-path");
   const photo = select(".film-shop-photo");
-  const shopText = select(".film-store-text");
+  const text = select(".film-store-text");
+  const checkout = select(".film-checkout");
+  const orderAction = select(".film-order-action > div");
+  const bag = select(".film-bag-count");
   const stock = select(".film-stock");
   const connections = select(".film-module");
   const traces = select<SVGPathElement>(".film-trace");
-  const [apiTrace, dataTrace, aiTrace, careTrace] = traces;
-  const signals = select<SVGPathElement>(".film-signal");
-  const [apiSignal, dataSignal, aiSignal] = signals;
-  const runtime = select(".film-api, .film-data");
-  const ai = select(".film-ai");
-  const care = select(".film-care");
-  const progress = select(".film-progress-fill");
+  const [apiTrace, paymentTrace, inventoryTrace, reportTrace, careTrace] = traces;
+  const [apiSignal, paymentSignal, inventorySignal, reportSignal] = select<SVGPathElement>(".film-signal");
+  const orderCount = select(".film-order-count > div");
 
-  gsap.set(surface, { scale: 0.64, rotationX: 7, yPercent: 4 });
+  gsap.set(browser, { scale: .78, rotationX: 7, yPercent: 2 });
   gsap.set(brief, { autoAlpha: 1 });
-  gsap.set(store, { autoAlpha: 0, scale: 0.87 });
-  gsap.set(nav, { yPercent: -45 });
-  gsap.set(banner, { scale: 0.93 });
+  gsap.set(store, { autoAlpha: 0, scale: .91 });
+  gsap.set(nav, { yPercent: -40 });
   gsap.set(product, { yPercent: 46 });
-  gsap.set([nav, product], { backgroundColor: "#192941" });
-  gsap.set(banner, { backgroundColor: "#1a2e49" });
-  gsap.set(shopText, { autoAlpha: 0 });
-  gsap.set(stock, { autoAlpha: 0, yPercent: 18 });
-  gsap.set(photo, { clipPath: "inset(0% 100% 0% 0%)", scale: 1.13 });
+  gsap.set(feature, { scale: .94, backgroundColor: "#172942" });
+  gsap.set([nav, product], { backgroundColor: "#17273c" });
+  gsap.set([text, checkout, bag, stock, connections], { autoAlpha: 0 });
+  gsap.set(checkout, { xPercent: 58, yPercent: 8 });
+  gsap.set(photo, { clipPath: "inset(0% 100% 0% 0%)", scale: 1.15 });
   gsap.set(draftLines, { scaleX: 0 });
   gsap.set([...guides, ...traces], { strokeDasharray: 1, strokeDashoffset: 1 });
-  gsap.set(connections, { autoAlpha: 0, xPercent: 11 });
-  gsap.set(progress, { scaleX: 0 });
+  gsap.set(select(".film-progress-fill"), { scaleX: 0 });
 
   return timeline
-    .to(progress, { scaleX: 1, duration: processFilmDuration, ease: "none" }, 0)
-    // The window itself survives every chapter. Its shared regions become the live storefront.
-    .to(surface, { scale: 1, rotationX: 0, yPercent: 0, duration: .69 }, "discover+=0.12")
-    .to(brief, { yPercent: -24, autoAlpha: 0, duration: .43 }, "discover+=0.14")
-    .to(store, { scale: 1, autoAlpha: 1, duration: .49 }, "discover+=0.18")
-    .to(nav, { yPercent: 0, duration: .42 }, "discover+=0.25")
-    .to(banner, { scale: 1, duration: .47 }, "discover+=0.28")
-    .to(product, { yPercent: 0, duration: .42 }, "discover+=0.32")
-    .to(draftLines, { scaleX: 1, stagger: .04, duration: .28 }, "discover+=0.32")
-    .to(guides, { strokeDashoffset: 0, stagger: .08, duration: .38 }, "discover+=0.36")
+    .to(select(".film-progress-fill"), { scaleX: 1, duration: processFilmDuration, ease: "none" }, 0)
+    .from(select(".film-brief-scope"), { y: 7, autoAlpha: 0, duration: .32 }, "discover+=0.06")
+    .to(browser, { scale: 1, rotationX: 0, yPercent: 0, duration: .66 }, "discover+=0.3")
+    .to(brief, { yPercent: -21, autoAlpha: 0, duration: .36 }, "discover+=0.35")
+    .to(store, { scale: 1, autoAlpha: 1, duration: .58 }, "discover+=0.43")
+    .to(nav, { yPercent: 0, duration: .38 }, "discover+=0.51")
+    .to(product, { yPercent: 0, duration: .4 }, "discover+=0.59")
+    .to(feature, { scale: 1, duration: .52 }, "discover+=0.52")
+    .to(draftLines, { scaleX: 1, stagger: .037, duration: .33 }, "discover+=0.63")
+    .to(guides, { strokeDashoffset: 0, stagger: .08, duration: .38 }, "discover+=0.7")
 
-    .to([nav, product], { backgroundColor: "#f2ebdc", duration: .57 }, "design+=0.12")
-    .to(banner, { backgroundColor: "#304638", duration: .61 }, "design+=0.17")
-    .to(photo, { clipPath: "inset(0% 0% 0% 0%)", scale: 1, duration: .68 }, "design+=0.18")
-    .to(draft, { opacity: 0, duration: .52 }, "design+=0.25")
-    .to(guides, { opacity: 0, duration: .48 }, "design+=0.3")
-    .to(shopText, { autoAlpha: 1, stagger: .09, duration: .43 }, "design+=0.31")
+    .to([nav, product], { backgroundColor: "#f2ebdc", duration: .68 }, "design+=0.14")
+    .to(feature, { backgroundColor: "#304638", duration: .67 }, "design+=0.20")
+    .to(photo, { clipPath: "inset(0% 0% 0% 0%)", scale: 1, duration: .69 }, "design+=0.26")
+    .to(draft, { opacity: 0, duration: .4 }, "design+=0.39")
+    .to(guides, { opacity: 0, duration: .49 }, "design+=0.42")
+    .to(text, { autoAlpha: 1, stagger: .08, duration: .44 }, "design+=0.42")
 
-    .to(surface, { xPercent: -23, yPercent: 2, scale: .77, rotationY: 8, duration: .64 }, "build+=0.15")
-    .to([apiTrace, dataTrace], { strokeDashoffset: 0, opacity: 1, stagger: .1, duration: .44 }, "build+=0.29")
-    .to(runtime, { autoAlpha: 1, xPercent: 0, stagger: .1, duration: .39 }, "build+=0.31")
-    .to(apiSignal, { strokeDashoffset: -1, opacity: 1, duration: .49, ease: "none" }, "build+=0.49")
-    .to(dataSignal, { strokeDashoffset: -1, opacity: 1, duration: .53, ease: "none" }, "build+=0.59")
-    .to([apiSignal, dataSignal], { opacity: 0, duration: .12 }, "connect+=0.13")
-    .to(stock, { autoAlpha: 1, yPercent: 0, duration: .37 }, "build+=0.61")
+    .to(bag, { autoAlpha: 1, duration: .19 }, "build-=0.10")
+    .to(checkout, { xPercent: 0, yPercent: 0, autoAlpha: 1, duration: .49 }, "build-=0.1")
+    .to(orderAction, { yPercent: -50, duration: .41 }, "build+=0.55")
+    .to(browser, { xPercent: -24, yPercent: 3, scale: .79, rotationY: 11, duration: .64 }, "build+=0.93")
+    .to(checkout, { xPercent: 22, autoAlpha: 0, duration: .42 }, "build+=1.12")
 
-    .to(aiTrace, { strokeDashoffset: 0, opacity: 1, duration: .49 }, "connect+=0.23")
-    .to(ai, { autoAlpha: 1, xPercent: 0, duration: .39 }, "connect+=0.32")
-    .to(aiSignal, { strokeDashoffset: -1, opacity: 1, duration: .61, ease: "none" }, "connect+=0.45")
-    .to(aiSignal, { opacity: 0, duration: .12 }, "automate+=0.07")
+    .to([apiTrace, paymentTrace, inventoryTrace], { strokeDashoffset: 0, opacity: 1, stagger: .12, duration: .4 }, "connect+=0.02")
+    .fromTo(select(".film-api, .film-payment, .film-data"), { xPercent: 11 }, { autoAlpha: 1, xPercent: 0, stagger: .13, duration: .34 }, "connect+=0.22")
+    .to([apiSignal, paymentSignal, inventorySignal], { strokeDashoffset: -1, opacity: 1, stagger: .14, duration: .46, ease: "none" }, "connect+=0.32")
+    .to([apiSignal, paymentSignal, inventorySignal], { opacity: 0, duration: .1 }, "connect+=1.08")
+    .to(stock, { autoAlpha: 1, duration: .27 }, "connect+=0.76")
 
-    .to(careTrace, { strokeDashoffset: 0, opacity: 1, duration: .51 }, "automate+=0.22")
-    .to(care, { autoAlpha: 1, xPercent: 0, duration: .4 }, "automate+=0.33")
-    .to(surface, { rotationY: 0, scale: .79, duration: .61 }, "automate+=0.26");
+    .to(reportTrace, { strokeDashoffset: 0, opacity: 1, duration: .44 }, "automate+=0.02")
+    .fromTo(select(".film-ai"), { xPercent: 11 }, { autoAlpha: 1, xPercent: 0, duration: .38 }, "automate+=0.18")
+    .to(reportSignal, { strokeDashoffset: -1, opacity: 1, duration: .58, ease: "none" }, "automate+=0.3")
+    .to(reportSignal, { opacity: 0, duration: .12 }, "automate+=0.89")
+    .to(orderCount, { yPercent: -50, duration: .36 }, "automate+=0.63")
+
+    .to(careTrace, { strokeDashoffset: 0, opacity: 1, duration: .49 }, "support-=0.48")
+    .fromTo(select(".film-care"), { xPercent: 11 }, { autoAlpha: 1, xPercent: 0, duration: .37 }, "support-=0.36")
+    .to(browser, { rotationY: 0, scale: .81, duration: .6 }, "support-=0.46");
 }
