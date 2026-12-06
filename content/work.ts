@@ -1,5 +1,12 @@
-export const work = [
-  { id: "farm", category: "Agriculture & ecommerce", name: "Agricultural Ecommerce Platform", art: "farm", summary: "A storefront and order-management workflow for a local producer.", detail: "A farm could publish available products, take online orders, and give its team one place to prepare orders for pickup or delivery.", deliverables: ["Product catalogue", "Online ordering", "Fulfilment workflow"], service: "websites-ecommerce" },
-  { id: "fashion", category: "Retail & ecommerce", name: "Independent Fashion Ecommerce", art: "fashion", summary: "An online storefront for a vintage retailer with three physical locations.", detail: "An online catalogue could give shoppers a path from Instagram to the storefront, with a stock process that reflects how products are sold in stores.", deliverables: ["Commerce storefront", "Social commerce setup", "Inventory assessment"], service: "websites-ecommerce" },
-  { id: "wholesale", category: "Wholesale & integrations", name: "Wholesale Order Automation", art: "orders", summary: "A simpler way to turn emailed purchase orders into reviewed drafts.", detail: "A distributor could match purchase-order lines to its catalogue, flag exceptions, and let staff approve a draft before it enters the existing order system.", deliverables: ["Document intake", "SKU matching", "Review and approval"], service: "integrations" },
-] as const;
+export const bendpointProject = {
+  name: "BendPoint Advisory",
+  description: "A website for an independent strategic advisor who previously led risk and regulatory transformation at BMO.",
+  detail: "The site gives prospective clients a place to learn about his background, explore his consulting and leadership development services, and get in touch directly.",
+  url: "https://www.bendpointadvisory.ca/",
+  image: "/work/bendpoint-advisory.webp",
+};
+
+export const farmConcept = {
+  name: "Online ordering for a local farm",
+  detail: "A farm could publish available products, take orders online, and give its team one place to prepare orders for pickup or delivery.",
+};

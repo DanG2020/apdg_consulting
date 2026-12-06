@@ -1,27 +1,35 @@
 import type { Metadata } from "next";
 import { MapPin } from "lucide-react";
 import { InquiryForm } from "@/components/inquiry-form";
-import { PageIntro } from "@/components/site";
+import { TeamPortrait } from "@/components/team-portrait";
 import { company } from "@/content/company";
 import { services } from "@/content/services";
+import { team } from "@/content/team";
 
 export const metadata: Metadata = { title: "Contact / Get a Quote", description: "Request a free consultation for your website, software, ecommerce, or integration project in Ontario." };
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ service?: string | string[] }> }) {
   const { service } = await searchParams;
   const initialService = services.find(({ id }) => id === service)?.id;
+  const firstContact = team[0];
 
   return <>
-    <PageIntro label="Contact" title="Let’s talk about your next project.">Tell us what you’re trying to improve. We’ll start with a conversation about the work, your budget, and the right next step.</PageIntro>
-    <div className="shell section contact-layout">
-      <InquiryForm initialService={initialService} />
-      <aside className="contact-aside">
-        <div><MapPin size={23} aria-hidden="true" /><h2>Based in Ontario.</h2><p>We work with businesses across the {company.serviceArea}.</p>
+    <div className="contact-background">
+      <div className="shell section contact-layout contact-split">
+        <div>
+          <p className="eyebrow">Contact APDG</p>
+          <h1>{initialService === "support" ? "Tell us what needs attention." : "Let’s talk about what you need."}</h1>
+          <p className="intro-copy">Share what you’re trying to improve. We’ll talk it through and tell you what we can do next.</p>
+          <aside className="contact-person">
+            <div className="contact-person-photo"><TeamPortrait member={firstContact} compact /></div>
+            <div><p>Your first conversation is with</p><h2>{firstContact.name}</h2><p>{firstContact.title}</p></div>
+          </aside>
+          <p className="contact-region"><MapPin size={17} aria-hidden="true" />{company.serviceArea}</p>
           {company.email && <p><a className="text-link" href={`mailto:${company.email}`}>{company.email}</a></p>}
           {company.phone && <p><a className="text-link" href={`tel:${company.phone}`}>{company.phone}</a></p>}
         </div>
-        <div><h2>What happens next?</h2><p>We review your request, talk through your goals, and agree on the deliverables and price before work begins.</p></div>
-      </aside>
+        <InquiryForm initialService={initialService} />
+      </div>
     </div>
   </>;
 }

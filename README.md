@@ -19,7 +19,8 @@ Open the localhost URL printed by Next.js. When no inquiry webhook is configured
 | `/services` | Six services, each with a direct link |
 | `/pricing` | Project pricing, support plans at `#support`, and FAQ |
 | `/about` | Team and approach |
-| `/work` | Illustrative projects |
+| `/work` | Client work and interactive demos |
+| `/process` | Interactive project stages |
 | `/contact` | Consultation form |
 | `/api/inquiries` | Server-side inquiry endpoint |
 
@@ -27,7 +28,8 @@ Open the localhost URL printed by Next.js. When no inquiry webhook is configured
 
 - `content/company.ts` — company name, tagline description, logo path, real email and phone, social links, service area, and support hours. Put a logo under `public/` and use a path such as `/brand/logo.webp`. An empty value uses the graphical wordmark placeholder. Empty contact and social links are hidden.
 - `content/team.ts` — names, bios, headshot paths, and optional LinkedIn URLs. Add real photos under `public/team/` and set each member’s `photo` to a path such as `/team/adam.webp`. An empty path shows initials.
-- `content/services.ts`, `content/pricing.ts`, and `content/work.ts` — service catalogue, pricing and support limits, and illustrative projects. Contact service choices come from the same service catalogue.
+- `content/services.ts`, `content/pricing.ts`, and `content/work.ts` — service catalogue, pricing and support limits, and project examples. Contact service choices come from the same service catalogue.
+- `content/process.ts` — stage descriptions and deliverables for the Our Process page.
 - `app/globals.css` — brand colours, typography, spacing, and responsive layouts. `app/icon.tsx` generates the starter browser icon.
 
 ## Production and inquiry delivery
@@ -46,3 +48,13 @@ npm run typecheck
 npm run build
 npm start
 ```
+
+## Project and demo artwork
+
+The BendPoint Advisory showcase uses the founder image from the [client’s live site](https://www.bendpointadvisory.ca/images/founder-city-1000.webp), saved locally as `public/work/bendpoint-advisory.webp`.
+
+The vintage storefront uses `public/demos/vintage-jacket.webp`, generated with the built-in ImageGen tool and optimized to WebP. Rafter Vintage and the product shown are fictional demo content.
+
+**Image prompt**
+
+> Photorealistic natural editorial product photography for a fictional Toronto vintage clothing store ecommerce demonstration. Wide landscape, 3:2 composition. One distinctive dark indigo vintage workwear chore jacket hanging from a plain wooden hanger on a steel rail against a muted warm cream plaster wall, with a second subtly blurred olive garment off to the far right. Medium-close framing, jacket centered slightly right but ample neutral negative space at left, front-facing, visually readable at small size. A narrow shadow from a tall studio window, natural directional daylight, tactile denim, warm modern editorial magazine atmosphere, restrained cinematic contrast, true fabric detail. No people, no logos, no text, no graphics, no price tags, no grain filter, no mockup browser. The only hero garment is a classic loose-cut dark blue chore jacket with three visible patch pockets.

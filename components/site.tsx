@@ -32,12 +32,12 @@ export function Header() {
         <nav className="desktop-nav" aria-label="Main navigation">
           {navigation.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
         </nav>
-        <Link href="/contact" className="button button-dark header-cta">Start a Project</Link>
+        <Link href="/contact" className="button button-dark header-cta">Discuss a Project</Link>
         <details className="mobile-nav">
           <summary aria-label="Navigation menu"><span /><span /></summary>
           <nav aria-label="Mobile navigation">
             {navigation.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
-            <a href="/contact" className="button button-dark">Start a Project</a>
+            <a href="/contact" className="button button-dark">Discuss a Project</a>
           </nav>
         </details>
       </div>
@@ -54,7 +54,8 @@ export function Footer() {
           <nav aria-label="Footer pages">
             <h2>Company</h2>
             <Link href="/services">Services</Link><Link href="/pricing">Pricing</Link>
-            <Link href="/work">Our Work</Link><Link href="/about">Our Team</Link>
+            <Link href="/work">Project Examples</Link><Link href="/about">Our Team</Link>
+            <Link href="/process">Our Process</Link>
           </nav>
           <nav aria-label="Footer contact">
             <h2>Get in touch</h2>

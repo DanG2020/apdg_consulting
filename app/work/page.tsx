@@ -1,26 +1,54 @@
+import Image from "next/image";
 import type { Metadata } from "next";
-import { PageIntro, ProjectCallout, TextLink } from "@/components/site";
-import { ProjectArt } from "@/components/system-art";
-import { work } from "@/content/work";
+import { BendpointProject } from "@/components/bendpoint-project";
+import { OrderReviewDemo } from "@/components/order-review-demo";
+import { vintageJacket } from "@/components/project-artwork";
+import { Action, PageIntro, ProjectCallout, TextLink } from "@/components/site";
+import { farmConcept } from "@/content/work";
 
-export const metadata: Metadata = { title: "Our Work", description: "Illustrative software and ecommerce projects for local producers, independent retailers, and wholesale businesses." };
+export const metadata: Metadata = { title: "Project Examples", description: "See the BendPoint Advisory website built by APDG, and try demos for online retail and wholesale order review." };
 
 export default function WorkPage() {
   return <>
-    <PageIntro label="Our work" title="What we could build together.">Explore example projects for commerce, internal workflows, and integrations. These concepts show what a scoped engagement could look like.</PageIntro>
-    <section className="shell section work-section" aria-label="Illustrative projects">
-      <div className="work-grid">
-        {work.map((project) => <article className="work-card" key={project.id}>
-          <ProjectArt variant={project.art} />
-          <div className="work-copy">
-            <p className="eyebrow">Illustrative concept</p><h2>{project.name}</h2>
-            <p className="project-category">{project.category}</p><p><strong>{project.summary}</strong></p><p>{project.detail}</p>
-            <ul className="tag-list">{project.deliverables.map((item) => <li key={item}>{item}</li>)}</ul>
-            <TextLink href={`/services#${project.service}`}>View Related Service</TextLink>
+    <PageIntro label="Project examples" title="Client work and interactive demos.">See the website we built for BendPoint Advisory and try two demos for online selling and order intake.</PageIntro>
+    <div className="shell section demo-gallery">
+      <BendpointProject />
+      <section className="demo-feature" id="fashion" aria-labelledby="retail-demo-heading">
+        <div className="demo-feature-copy">
+          <p className="eyebrow">Retail · APDG demo</p>
+          <h2 id="retail-demo-heading">A vintage shop, ready to sell online.</h2>
+          <p>Rafter Vintage shows what a small shop could launch with a focused catalogue, clear product pages, and a way to buy online.</p>
+          <p>For a retailer with multiple locations, we would also check how stock moves between stores before deciding whether to sync it.</p>
+          <Action href="/contact?service=websites-ecommerce" secondary>Discuss an Online Store</Action>
+        </div>
+        <div className="retail-demo">
+          <div className="retail-demo-brand">Rafter Vintage</div>
+          <div className="retail-demo-image"><Image src={vintageJacket.image} alt="Dark indigo chore jacket on a wooden hanger" fill sizes="(max-width: 800px) 94vw, 570px" /></div>
+          <div className="retail-demo-info">
+            <div><h3>{vintageJacket.name}</h3><p>One of one · Size M</p></div>
+            <strong>{vintageJacket.price}</strong>
           </div>
-        </article>)}
-      </div>
-    </section>
+          <details className="retail-details"><summary>Product details</summary><p>A midweight denim work jacket with three patch pockets and light wear at the cuffs. Chest 22 in. laid flat.</p></details>
+          <details className="retail-details"><summary>Pickup & delivery</summary><p>Example options include local pickup or shipping across Canada. No orders are placed through this demo.</p></details>
+        </div>
+      </section>
+
+      <section className="demo-feature wholesale-demo" id="wholesale" aria-labelledby="order-demo-heading">
+        <div className="demo-feature-copy">
+          <p className="eyebrow">Wholesale · APDG demo</p>
+          <h2 id="order-demo-heading">From emailed PO to a draft your team can review.</h2>
+          <p>Open the draft, then match the bracket to an item in the sample catalogue. The finished draft is ready for staff review.</p>
+          <p>For a real integration, we confirm the catalogue, import format, and approval rules with your team first.</p>
+          <Action href="/contact?service=integrations" secondary>Discuss an Integration</Action>
+        </div>
+        <OrderReviewDemo />
+      </section>
+
+      <section className="demo-extra" id="farm">
+        <div><p className="eyebrow">Agriculture · Project concept</p><h2>{farmConcept.name}</h2></div>
+        <div><p>{farmConcept.detail}</p><TextLink href="/services#websites-ecommerce">Explore ecommerce services</TextLink></div>
+      </section>
+    </div>
     <ProjectCallout />
   </>;
 }

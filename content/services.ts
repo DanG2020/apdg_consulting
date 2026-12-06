@@ -42,10 +42,3 @@ export const services = [
     example: "An online store needs someone to handle routine updates and help plan the next integration as it grows.",
   },
 ] as const;
-
-export const homeServices = [
-  { id: "websites-ecommerce", title: "Websites & Ecommerce", icon: "store", description: "Give customers a clear path from finding your business to buying from you." },
-  { id: "custom-software", title: "Custom Software & Integrations", icon: "workflow", description: "Connect the tools you already use or build a practical application for the work they leave behind." },
-  { id: "analytics-ai", title: "AI Automation & Analytics", icon: "chart", description: "Reduce repetitive work and turn scattered information into reports you can act on." },
-  { id: "support", title: "Ongoing Technology Support", icon: "support", description: "Keep your systems maintained and get help with the changes that come after launch." },
-] as const;

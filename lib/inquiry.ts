@@ -18,12 +18,12 @@ const serviceValues = new Set<string>([...services.map(({ id }) => id), undecide
 
 export const inquirySchema = z.object({
   name: z.string().trim().min(1, "Enter your name.").max(100),
-  business: z.string().trim().min(1, "Enter your business name.").max(150),
+  business: optionalText(150),
   email: z.string().trim().max(254).pipe(z.email("Enter a valid email address.")),
   phone: optionalText(35),
   website,
-  service: z.string().refine((value) => serviceValues.has(value), "Choose a service."),
-  budget: z.enum(budgetOptions, { error: "Choose a budget." }),
+  service: optionalText(80).refine((value) => !value || serviceValues.has(value), "Choose a service."),
+  budget: z.union([z.enum(budgetOptions), z.literal("")], { error: "Choose a budget." }).optional().transform((value) => value || undefined),
   description: z.string().trim().min(20, "Tell us a little more about your project (at least 20 characters).").max(3000),
   startDate: z.union([z.iso.date(), z.literal("")]).optional().transform((value) => value || undefined),
   faxNumber: z.string().max(200).optional(),

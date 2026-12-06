@@ -12,7 +12,8 @@ export const company = {
 export const navigation = [
   { label: "Services", href: "/services" },
   { label: "Pricing", href: "/pricing" },
-  { label: "Our Work", href: "/work" },
+  { label: "Project Examples", href: "/work" },
+  { label: "Our Process", href: "/process" },
   { label: "About", href: "/about" },
 ];
 

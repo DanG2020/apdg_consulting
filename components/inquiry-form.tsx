@@ -22,6 +22,7 @@ export function InquiryForm({ initialService }: { initialService?: string }) {
   const [errors, setErrors] = useState<FieldErrors>({});
   const errorBox = useRef<HTMLParagraphElement>(null);
   const confirmation = useRef<HTMLDivElement>(null);
+  const optionalFields = useRef<HTMLDetailsElement>(null);
   const inFlight = useRef(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -47,6 +48,10 @@ export function InquiryForm({ initialService }: { initialService?: string }) {
         return;
       }
       setErrors(result.fieldErrors ?? {});
+      const optional = optionalFields.current;
+      if (optional && ["business", "website", "service", "budget"].some((field) => result.fieldErrors?.[field])) {
+        optional.open = true;
+      }
       setProblem(result.message ?? "We couldn’t send your inquiry. Please try again.");
       requestAnimationFrame(() => errorBox.current?.focus());
     } catch {
@@ -63,43 +68,45 @@ export function InquiryForm({ initialService }: { initialService?: string }) {
   </div>;
 
   return <form className="form-card" action="/api/inquiries" method="post" onSubmit={handleSubmit} aria-busy={pending}>
-    <h2>Tell us about your project.</h2>
-    <p className="form-intro">Give us an idea of what you need and what you’d like to improve.</p>
+    <h2>Send an inquiry</h2>
     <p className={problem ? "form-alert" : "sr-only"} role="alert" tabIndex={-1} ref={errorBox}>{problem}</p>
     <fieldset disabled={pending}>
       <legend className="sr-only">Consultation request</legend>
       <div className="form-grid">
         <Field label="Name" id="name" autoComplete="name" required maxLength={100} error={errors.name?.[0]} />
-        <Field label="Business name" id="business" autoComplete="organization" required maxLength={150} error={errors.business?.[0]} />
         <Field label="Email" id="email" type="email" autoComplete="email" required maxLength={254} error={errors.email?.[0]} />
-        <Field label="Phone" id="phone" type="tel" autoComplete="tel" maxLength={35} error={errors.phone?.[0]} />
-        <Field label="Business website" id="website" type="url" autoComplete="url" placeholder="https://" maxLength={240} error={errors.website?.[0]} />
-        <Field label="Desired start date" id="startDate" type="date" error={errors.startDate?.[0]} />
-        <div className="field">
-          <label htmlFor="service">Service interested in</label>
-          <select id="service" name="service" defaultValue={initialService ?? ""} required aria-invalid={!!errors.service} aria-describedby={errors.service ? "service-error" : undefined}>
-            <option value="" disabled>Select a service</option>
-            {services.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
-            <option value={undecidedService}>Not sure yet</option>
-          </select>
-          {errors.service && <p id="service-error" className="field-error">{errors.service[0]}</p>}
-        </div>
-        <div className="field">
-          <label htmlFor="budget">Approximate budget (CAD)</label>
-          <select id="budget" name="budget" defaultValue="" required aria-invalid={!!errors.budget} aria-describedby={errors.budget ? "budget-error" : undefined}>
-            <option value="" disabled>Select a range</option>
-            {budgetOptions.map((budget) => <option key={budget}>{budget}</option>)}
-          </select>
-          {errors.budget && <p id="budget-error" className="field-error">{errors.budget[0]}</p>}
-        </div>
         <div className="field form-span">
-          <label htmlFor="description">Project description</label>
-          <textarea id="description" name="description" required minLength={20} maxLength={3000} rows={5} placeholder="What would you like to build or improve?" aria-invalid={!!errors.description} aria-describedby={errors.description ? "description-error" : undefined} />
+          <label htmlFor="description">What would you like help with?</label>
+          <textarea id="description" name="description" required minLength={20} maxLength={3000} rows={5} placeholder="Tell us what you’re working on or what needs fixing." aria-invalid={!!errors.description} aria-describedby={errors.description ? "description-error" : undefined} />
           {errors.description && <p id="description-error" className="field-error">{errors.description[0]}</p>}
         </div>
       </div>
+      <details className="inquiry-details" ref={optionalFields}>
+        <summary>Additional details <span>(optional)</span></summary>
+        <div className="form-grid">
+          <Field label="Business name" id="business" autoComplete="organization" maxLength={150} error={errors.business?.[0]} />
+          <Field label="Business website" id="website" type="url" autoComplete="url" placeholder="https://" maxLength={240} error={errors.website?.[0]} />
+          <div className="field">
+            <label htmlFor="service">Service interested in</label>
+            <select id="service" name="service" defaultValue={initialService ?? ""} aria-invalid={!!errors.service} aria-describedby={errors.service ? "service-error" : undefined}>
+              <option value="">Select a service</option>
+              {services.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
+              <option value={undecidedService}>Not sure yet</option>
+            </select>
+            {errors.service && <p id="service-error" className="field-error">{errors.service[0]}</p>}
+          </div>
+          <div className="field">
+            <label htmlFor="budget">Approximate budget (CAD)</label>
+            <select id="budget" name="budget" defaultValue="" aria-invalid={!!errors.budget} aria-describedby={errors.budget ? "budget-error" : undefined}>
+              <option value="">Select a range</option>
+              {budgetOptions.map((budget) => <option key={budget}>{budget}</option>)}
+            </select>
+            {errors.budget && <p id="budget-error" className="field-error">{errors.budget[0]}</p>}
+          </div>
+        </div>
+      </details>
       <div className="form-honeypot" aria-hidden="true"><label htmlFor="faxNumber">Leave this field blank</label><input name="faxNumber" id="faxNumber" tabIndex={-1} autoComplete="off" /></div>
-      <button className="button button-dark form-submit" type="submit">{pending ? "Sending inquiry…" : "Request a Free Consultation"}</button>
+      <button className="button button-dark form-submit" type="submit">{pending ? "Sending inquiry…" : "Send Inquiry"}</button>
     </fieldset>
     <p className="fine-print">We’ll use your details to respond to your inquiry.</p>
     <noscript><p className="fine-print">Enable JavaScript to submit the consultation form.</p></noscript>
