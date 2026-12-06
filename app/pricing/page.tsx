@@ -1,85 +1,141 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Check, Plus } from "lucide-react";
-import { Action, ProjectCallout } from "@/components/site";
+import { ArrowDown, ArrowRight, Plus } from "lucide-react";
 import { SupportPricing } from "@/components/support-pricing";
 import { company } from "@/content/company";
 import { formatCad, pricingFaqs, projectHelp, projects, supportPlans } from "@/content/pricing";
-import "../premium-editorial.css";
+import "./pricing.css";
 
-export const metadata: Metadata = { title: "Pricing", description: "Website, software, and integration project pricing and ongoing technical care from $50 CAD per month." };
+export const metadata: Metadata = {
+  title: "Pricing",
+  description: "Compare starting prices for APDG websites, integrations, and custom software, plus optional ongoing care.",
+};
 
-const projectInquiry = new Map<string, string>([
-  ["starter", "websites-ecommerce"],
-  ["business", "websites-ecommerce"],
-  ["store", "websites-ecommerce"],
-  ["integration", "integrations"],
-  ["dashboard", "custom-software"],
-  ["custom", "custom-software"],
-]);
+const projectGroups = [
+  {
+    id: "starter",
+    title: "Websites & Ecommerce",
+    description: "Professional websites, larger business sites, and online stores.",
+    ecommercePrice: projects.find((project) => project.id === "store")?.price,
+    disclosure: "Website and store options",
+    offerings: ["starter", "business", "store"],
+  },
+  {
+    id: "integration",
+    title: "Integrations & Automation",
+    description: "Connect two supported tools, automate one workflow, or deploy one application.",
+    disclosure: "Integration and deployment scope",
+    offerings: ["integration"],
+  },
+  {
+    id: "custom",
+    title: "Custom Software & Infrastructure",
+    description: "Applications, portals, dashboards, APIs, and larger backend or infrastructure projects.",
+    disclosure: "Custom project options",
+    offerings: ["dashboard", "custom"],
+  },
+];
 
 export default function PricingPage() {
-  const starterPrice = projects.find(({ id }) => id === "starter")?.price;
-  return <>
-    <section className="pricing-intro">
-      <div className="shell pricing-hero">
-        <div>
-          <p className="eyebrow">Pricing</p>
-          <h1>Know what you’re buying.</h1>
-          <p>Compare starting prices in Canadian dollars. Your written quote confirms the work, timing, and any separate costs.</p>
-          <div className="pricing-hero-actions"><Action href="#projects">See Project Pricing</Action><Action href="#support" secondary>Compare Support Plans</Action></div>
+  return (
+    <div className="pricing-page">
+      <section className="pricing-page-intro" aria-labelledby="pricing-title">
+        <div className="shell pricing-intro-layout">
+          <h1 id="pricing-title">Transparent pricing.<br />Built around your business.</h1>
+          <div>
+            <p>Clear starting prices for common projects. Tailored quotes for everything else.</p>
+            <a href="#support">Ongoing care from {formatCad(supportPlans[0].price)} CAD/month <ArrowDown size={15} aria-hidden="true" /></a>
+          </div>
         </div>
-        {typeof starterPrice === "number" && <aside className="pricing-start">
-          <p className="eyebrow">Starter website from</p>
-          <p className="pricing-start-number"><strong>{formatCad(starterPrice)}</strong><span> CAD</span></p>
-          <p>Up to three standard pages, with launch and handover.</p>
-          <p className="pricing-optional">Optional ongoing care starts at <strong>{formatCad(supportPlans[0].price)} CAD/month</strong>.</p>
-        </aside>}
-      </div>
-    </section>
-    <section className="service-band editorial-pricing" id="projects">
-      <div className="shell section">
-        <div className="section-head">
-          <div><h2>Project-based services</h2><p>Starting prices in CAD before tax. Hosting, domains, and third-party software are quoted separately where applicable.</p></div>
-        </div>
-        <div className="editorial-price-list">
-          {projects.map((project) => {
-            const service = projectInquiry.get(project.id);
+      </section>
+
+      <section className="shell pricing-section" id="projects" aria-labelledby="pricing-projects-title">
+        <h2 id="pricing-projects-title">Project pricing</h2>
+        <div className="pricing-project-grid">
+          {projectGroups.map((group) => {
+            const offerings = projects.filter((project) => group.offerings.includes(project.id));
+            const startingPrice = offerings.find((project) => project.id === group.id)?.price;
+
             return (
-              <article className="editorial-price-row" id={project.id} key={project.id}>
-                <div>
-                  <h3>{project.name}</h3>
-                  <p>{project.description}</p>
-                  <p className="editorial-price">{project.price === null ? <strong>Custom quote</strong> : <>From <strong>{formatCad(project.price)}</strong> CAD</>}</p>
-                </div>
-                <div>
-                  <ul className="check-list pricing-checks">{project.features.map((feature) => <li key={feature}><Check size={16} aria-hidden="true" />{feature}</li>)}</ul>
-                  <p className="fine-print">{project.note}</p>
-                </div>
-                <Link className="text-link" href={service ? "/contact?service=" + service : "/contact"} aria-label={"Ask about " + project.name}>Ask about this project</Link>
+              <article className="pricing-category" id={group.id} key={group.id}>
+                <h3>{group.title}</h3>
+                {typeof startingPrice === "number" ? (
+                  <p className="pricing-category-price"><span>Starting at</span> <strong>{formatCad(startingPrice)}</strong> CAD</p>
+                ) : (
+                  <p className="pricing-category-price"><strong>Custom quote</strong></p>
+                )}
+                <p className="pricing-category-description">
+                  {group.description} {typeof group.ecommercePrice === "number" && <>Ecommerce starts at {formatCad(group.ecommercePrice)} CAD.</>}
+                </p>
+                <details className="pricing-disclosure">
+                  <summary>{group.disclosure}<Plus size={17} aria-hidden="true" /></summary>
+                  <div className="pricing-offerings">
+                    {offerings.map((offering) => (
+                      <div className="pricing-offering" id={offering.id === group.id ? undefined : offering.id} key={offering.id}>
+                        <h4>{offering.name}</h4>
+                        <p className="pricing-offering-price">{offering.price === null ? "Custom quote" : `From ${formatCad(offering.price)} CAD`}</p>
+                        <p>{offering.description}</p>
+                        <ul>{offering.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+                        <p className="pricing-terms-note">{offering.note}</p>
+                      </div>
+                    ))}
+                  </div>
+                </details>
               </article>
             );
           })}
-          <article className="editorial-price-row" id="small-fix">
-            <div><h3>{projectHelp.name}</h3><p className="editorial-price">From <strong>{formatCad(projectHelp.price)}</strong> CAD</p></div>
-            <p>{projectHelp.description}</p>
-            <Link className="text-link" href="/contact">Ask about a small fix</Link>
-          </article>
         </div>
-      </div>
-    </section>
-    <section className="shell section" id="support">
-      <SupportPricing />
-      <div className="support-policy">
-        <div><h3>One direct contact</h3><p>Email the same team that supports your setup. Hours are {company.supportHours}.</p></div>
-        <div><h3>Time and response</h3><p>Unused hours reset monthly. Reply targets apply to the first response. We schedule the work with you from there.</p></div>
-        <div><h3>Separate costs</h3><p>Hosting and software fees are separate. We quote larger changes and existing issues before starting work.</p></div>
-      </div>
-    </section>
-    <section className="shell section faq-section">
-      <h2>Common questions</h2>
-      <div>{pricingFaqs.map(({ question, answer }) => <details className="faq-item" key={question}><summary>{question}<Plus size={19} aria-hidden="true" /></summary><p>{answer}</p></details>)}</div>
-    </section>
-    <ProjectCallout />
-  </>;
+
+        <p className="pricing-price-note">Starting prices are in CAD before tax and apply to the listed scopes. Hosting, domains, and third-party software are separate where applicable.</p>
+        <details className="pricing-disclosure pricing-small-fix" id="small-fix">
+          <summary><span>{projectHelp.name} <span className="pricing-fix-price">· From {formatCad(projectHelp.price)} CAD</span></span><Plus size={17} aria-hidden="true" /></summary>
+          <p>{projectHelp.description}</p>
+        </details>
+      </section>
+
+      <section className="pricing-care-section" id="support" aria-labelledby="pricing-support-title">
+        <div className="shell pricing-section">
+          <SupportPricing />
+          <details className="pricing-disclosure pricing-care-terms">
+            <summary>Support terms and exclusions<Plus size={17} aria-hidden="true" /></summary>
+            <dl>
+              <dt>Contact and hours</dt>
+              <dd>Email the team that supports your setup. Hours are {company.supportHours}.</dd>
+              <dt>Allowances and response</dt>
+              <dd>Unused time resets each billing month, including on annual plans. Reply targets apply to the first response. We schedule the work with you from there.</dd>
+              <dt>Separate costs</dt>
+              <dd>Hosting and software fees are separate. We quote larger changes and existing issues before starting work.</dd>
+            </dl>
+          </details>
+        </div>
+      </section>
+
+      <section className="shell pricing-section pricing-questions" aria-labelledby="pricing-questions-title">
+        <h2 id="pricing-questions-title">Common questions</h2>
+        <div className="pricing-faq-grid">
+          {pricingFaqs.slice(0, 4).map(({ question, answer }) => (
+            <details className="pricing-disclosure" key={question}>
+              <summary>{question}<Plus size={17} aria-hidden="true" /></summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+        <details className="pricing-disclosure pricing-extra-faq">
+          <summary>Annual billing, deposits, and handover<Plus size={17} aria-hidden="true" /></summary>
+          <dl>
+            {pricingFaqs.slice(4).map(({ question, answer }) => (
+              <div key={question}><dt>{question}</dt><dd>{answer}</dd></div>
+            ))}
+          </dl>
+        </details>
+      </section>
+
+      <section className="pricing-close" aria-labelledby="pricing-close-title">
+        <div className="shell">
+          <h2 id="pricing-close-title">Have something in mind? <span>Let’s scope it together.</span></h2>
+          <Link href="/contact" className="button button-accent">Start a Project <ArrowRight size={17} aria-hidden="true" /></Link>
+        </div>
+      </section>
+    </div>
+  );
 }

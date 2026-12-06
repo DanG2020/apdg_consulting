@@ -80,7 +80,7 @@ export default function HomePage() {
       <section className="shell section team-showcase" aria-labelledby="home-team">
         <div className="team-showcase-head">
           <h2 id="home-team">Meet your team.</h2>
-          <div><p>Adam helps scope the work. Daniel and Colbuy design, build, and support it. You know who to come back to when something changes.</p><TextLink href="/about">Get to know APDG</TextLink></div>
+          <div><p>Adam helps scope the work. Daniel and Colby design, build, and support it. You know who to come back to when something changes.</p><TextLink href="/about">Get to know APDG</TextLink></div>
         </div>
         <div className="team-preview">
           {team.map((member) => <Link className="team-preview-card" href={'/about#' + member.id} key={member.id}>
