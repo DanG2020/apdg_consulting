@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ProcessExplorer } from "@/components/process-explorer";
-import { ProcessScene } from "@/components/process-scene";
+import { ProcessFinale, ProcessScene } from "@/components/process-scene";
 import { Action, TextLink } from "@/components/site";
 import { processStages } from "@/content/process";
 import "./process.css";
@@ -21,6 +21,7 @@ export default function ProcessPage() {
           </div>
         }>
           <ProcessScene />
+          <ProcessFinale />
         </ProcessExplorer>
       </div>
 

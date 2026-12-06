@@ -1,8 +1,7 @@
 import { ArrowDownRight, ArrowRight, Blocks, Code2, LifeBuoy, Store } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { BendpointProject } from "@/components/bendpoint-project";
-import { BuildPreview } from "@/components/build-preview";
-import { HomeSystem } from "@/components/home-system";
 import { ProjectCallout, TextLink } from "@/components/site";
 import { TeamPortrait } from "@/components/team-portrait";
 import { team } from "@/content/team";
@@ -18,6 +17,7 @@ export default function HomePage() {
   return (
     <>
       <section className="studio-hero">
+        <Image className="studio-hero-image" src="/brand/architecture-blue-hour.webp" alt="" fill preload sizes="100vw" />
         <div className="shell studio-hero-inner">
           <div className="studio-hero-copy">
             <p className="eyebrow">APDG Consulting · Ontario</p>
@@ -28,7 +28,6 @@ export default function HomePage() {
               <Link className="studio-process-link" href="/process">Watch Us Build <ArrowDownRight size={17} aria-hidden="true" /></Link>
             </div>
           </div>
-          <HomeSystem />
         </div>
       </section>
 
@@ -49,32 +48,22 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
-
         </div>
       </section>
 
       <section className="home-build-band" aria-labelledby="home-build-heading">
         <div className="shell section home-build-inner">
           <div>
-            <h2 id="home-build-heading">See how an idea becomes a business.</h2>
-            <p>Follow one retailer from a wireframe to a working checkout and connected backend.</p>
-            <Link className="button button-accent" href="/process">Watch Us Build <ArrowRight size={17} aria-hidden="true" /></Link>
+            <h2 id="home-build-heading">See how we build.</h2>
+            <p>Follow one project from the first sketch through launch, integrations, and ongoing support.</p>
           </div>
-          <BuildPreview />
+          <Link className="button button-accent" href="/process">Watch Us Build <ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
       </section>
 
       <section className="shell section selected-work" aria-labelledby="home-examples">
         <div className="section-head"><div><p className="eyebrow">Our work</p><h2 id="home-examples">See what we build.</h2></div><TextLink href="/work">Explore Our Work</TextLink></div>
         <BendpointProject compact />
-        <div className="work-index">
-          <Link href="/work#fashion">
-            <div><span>Storefront demo</span><h3>Rafter Vintage</h3></div><ArrowRight aria-hidden="true" size={18} />
-          </Link>
-          <Link href="/work#wholesale">
-            <div><span>Integration demo</span><h3>Wholesale order review</h3></div><ArrowRight aria-hidden="true" size={18} />
-          </Link>
-        </div>
       </section>
 
       <section className="shell section team-showcase" aria-labelledby="home-team">

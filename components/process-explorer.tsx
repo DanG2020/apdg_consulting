@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowDown } from "lucide-react";
-import { assembleProcessFilm, processChapterLength } from "@/components/process-timeline";
+import { assembleProcessFilm, checkoutConfirmationOffset, processChapterLength, stagePreviewOffsets } from "@/components/process-timeline";
 import { processStages } from "@/content/process";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -53,33 +53,37 @@ export function ProcessExplorer({ heading, children }: { heading: ReactNode; chi
     const pinnedPanel = panel.current;
     const media = gsap.matchMedia();
 
-    media.add({ animate: "(prefers-reduced-motion: no-preference)", tall: "(min-height: 620px)", compact: "(max-width: 760px)" }, (context) => {
-      if (!context.conditions?.animate) return;
+    media.add({
+      always: "all",
+      compact: "(max-width: 760px)",
+      reduced: "(prefers-reduced-motion: reduce)",
+    }, (context) => {
       const select = gsap.utils.selector(root);
-      const pin = Boolean(context.conditions.tall);
+      const compact = Boolean(context.conditions?.compact);
+      const reduced = Boolean(context.conditions?.reduced);
       root.dataset.motion = "active";
 
       const timeline = gsap.timeline({
         defaults: { duration: 0.56, ease: "power2.inOut" },
         onUpdate: function (this: gsap.core.Timeline) {
-          const index = Math.min(last, Math.max(0, Math.floor((this.time() + .23) / processChapterLength)));
+          const index = Math.min(last, Math.floor(this.time() / processChapterLength));
           if (activeIndex.current === index) return;
           activeIndex.current = index;
           setActive(index);
         },
         scrollTrigger: {
           trigger: root,
-          pin: pin ? pinnedPanel : false,
+          pin: pinnedPanel,
           start: () => "top " + (document.querySelector(".site-header")?.getBoundingClientRect().height ?? 0) + "px",
-          end: () => pin ? "+=" + Math.round(window.innerHeight * (window.innerWidth <= 760 ? 2.9 : 3.65)) : "bottom top",
-          scrub: 0.2,
+          end: () => "+=" + Math.max(1850, Math.round(window.innerHeight * (compact ? 3.2 : 3.8))),
+          scrub: reduced ? true : 0.2,
           invalidateOnRefresh: true,
         },
       });
 
       processStages.forEach((stage, index) => timeline.addLabel(stage.id, index * processChapterLength));
 
-      assembleProcessFilm(timeline, select, Boolean(context.conditions.compact));
+      assembleProcessFilm(timeline, select, compact, reduced);
 
       sequence.current = timeline;
       ScrollTrigger.refresh();
@@ -95,13 +99,15 @@ export function ProcessExplorer({ heading, children }: { heading: ReactNode; chi
     return () => media.revert();
   }, { scope, dependencies: [paused], revertOnUpdate: true });
 
-  function goToChapter(index: number, offset = 0) {
+  function goToChapter(index: number, offset: number = stagePreviewOffsets[processStages[index].id]) {
     const timeline = sequence.current;
     const trigger = timeline?.scrollTrigger;
     if (!timeline || !trigger) return false;
 
-    const fraction = (timeline.labels[processStages[index].id] + offset) / timeline.duration();
-    window.scrollTo({ top: trigger.start + fraction * (trigger.end - trigger.start), behavior: "smooth" });
+    const label = processStages[index].id;
+    const fraction = (timeline.labels[label] + offset) / timeline.duration();
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: trigger.start + fraction * (trigger.end - trigger.start), behavior: reduced ? "instant" : "smooth" });
     return true;
   }
 
@@ -145,7 +151,7 @@ export function ProcessExplorer({ heading, children }: { heading: ReactNode; chi
                 </div>
               ))}
               <div className="journey-demo-control">
-                <button className="journey-demo-order" type="button" disabled={active !== 2} onClick={() => goToChapter(3, .52)}>Run sample checkout <span aria-hidden="true">↗</span></button>
+                <button className="journey-demo-order" type="button" disabled={active !== 2} onClick={() => goToChapter(2, checkoutConfirmationOffset)}>Run sample checkout <span aria-hidden="true">↗</span></button>
               </div>
             </div>
             {children}
@@ -173,8 +179,8 @@ export function ProcessExplorer({ heading, children }: { heading: ReactNode; chi
       </div>
       <details className="shell journey-preferences">
         <summary>Motion settings</summary>
-        <p>The walkthrough follows your device’s reduced-motion setting.</p>
-        <button type="button" className="journey-demo-order" onClick={() => setPaused(!paused)}>{paused ? "Use device motion setting" : "Pause walkthrough motion"}</button>
+        <p>Pause the animation to read the steps at your own pace.</p>
+        <button type="button" className="journey-demo-order" onClick={() => setPaused(!paused)}>{paused ? "Resume walkthrough motion" : "Pause walkthrough motion"}</button>
       </details>
     </section>
   );
