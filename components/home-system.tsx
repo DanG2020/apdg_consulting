@@ -22,7 +22,7 @@ export function HomeSystem() {
           <div className="hero-system-sync"><Check size={15} strokeWidth={1.8} /> Inventory synced</div>
         </div>
       </div>
-      <span className="hero-system-caption">Rafter Vintage · Interactive demo <ArrowUpRight size={16} aria-hidden="true" /></span>
+      <span className="hero-system-caption">Explore the Rafter Vintage build <ArrowUpRight size={16} aria-hidden="true" /></span>
     </Link>
   );
 }

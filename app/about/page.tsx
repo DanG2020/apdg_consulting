@@ -1,27 +1,36 @@
 import type { Metadata } from "next";
-import { PageIntro, ProjectCallout, TextLink } from "@/components/site";
+import { Action, TextLink } from "@/components/site";
 import { TeamPortrait } from "@/components/team-portrait";
 import { team } from "@/content/team";
+import "../premium-editorial.css";
 
 export const metadata: Metadata = { title: "Our Team", description: "Meet the Ontario team behind our software development, business consulting, and security-conscious engineering." };
 
 export default function AboutPage() {
   return <>
-    <PageIntro label="Our team" title="A direct line to the people doing the work.">APDG Consulting brings business development, software engineering, and cybersecurity together in one Ontario-based team. We stay involved as your tools and priorities change.</PageIntro>
-    <section className="shell section team-section" aria-label="Team members">
-      <div className="team-grid">
-        {team.map((member) => <article className="team-card" id={member.id} key={member.id}>
-          <TeamPortrait member={member} />
-          <div className="team-copy"><h2>{member.name}</h2><p className="team-role">{member.title}</p><p>{member.bio}</p>
-            {member.linkedIn && <a href={member.linkedIn} className="text-link">View {member.name} on LinkedIn</a>}</div>
-        </article>)}
+    <section className="editorial-intro">
+      <div className="shell editorial-heading">
+        <h1>Our Team</h1>
+        <p>Meet the Ontario-based team that plans, builds, and supports your project.</p>
       </div>
-      <p className="fine-print team-disclosure">Past and current employers are listed as professional background. This consultancy is independent of BMO and CIBC.</p>
     </section>
-    <section className="service-band"><div className="shell section industry-section">
-      <div><p className="eyebrow">How we work with you</p><h2>Small team. Direct collaboration.</h2></div>
-      <div><p>Adam helps define the business goal and keeps your team in the loop. Daniel and Colbuy bring engineering and security expertise to decisions about how to build and support it.</p><p>You’ll know who owns each part of the project and what happens after handover.</p><TextLink href="/process">See how we work</TextLink></div>
-    </div></section>
-    <ProjectCallout />
+    <section className="shell editorial-team" aria-label="Team members">
+      {team.map((member) => (
+        <article className="editorial-profile" id={member.id} key={member.id}>
+          <TeamPortrait member={member} />
+          <div className="editorial-profile-copy">
+            <h2>{member.name}</h2>
+            <p className="team-role">{member.title}</p>
+            <p>{member.bio}</p>
+            {member.linkedIn && <a href={member.linkedIn} className="text-link">View {member.name} on LinkedIn</a>}
+          </div>
+        </article>
+      ))}
+      <p className="fine-print editorial-disclosure">Employer names describe professional experience. APDG Consulting operates independently of BMO and CIBC.</p>
+    </section>
+    <section className="shell section editorial-team-close">
+      <h2>Work directly with the people building your project.</h2>
+      <div className="editorial-actions"><Action>Start a Project</Action><TextLink href="/process">See How We Build</TextLink></div>
+    </section>
   </>;
 }

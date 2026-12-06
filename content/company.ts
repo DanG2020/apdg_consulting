@@ -10,11 +10,11 @@ export const company = {
 };
 
 export const navigation = [
-  { label: "Services", href: "/services" },
+  { label: "Home", href: "/" },
+  { label: "How We Build", href: "/process" },
+  { label: "Our Work", href: "/work" },
+  { label: "Our Team", href: "/about" },
   { label: "Pricing", href: "/pricing" },
-  { label: "Project Examples", href: "/work" },
-  { label: "Our Process", href: "/process" },
-  { label: "About", href: "/about" },
 ];
 
 export function siteOrigin() {

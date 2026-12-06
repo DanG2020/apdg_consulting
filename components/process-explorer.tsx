@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import { useRef, useState, useSyncExternalStore, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -11,6 +11,30 @@ import { processStages } from "@/content/process";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const last = processStages.length - 1;
+const preferenceKey = "apdg-how-we-build-motion";
+let sessionPaused = false;
+
+function readPause() {
+  try { return localStorage.getItem(preferenceKey) === "paused"; } catch { return sessionPaused; }
+}
+
+function watchPause(notify: () => void) {
+  window.addEventListener(preferenceKey, notify);
+  window.addEventListener("storage", notify);
+  return () => {
+    window.removeEventListener(preferenceKey, notify);
+    window.removeEventListener("storage", notify);
+  };
+}
+
+function setPaused(paused: boolean) {
+  sessionPaused = paused;
+  try {
+    if (paused) localStorage.setItem(preferenceKey, "paused");
+    else localStorage.removeItem(preferenceKey);
+  } catch { /* Retain the choice in this tab. */ }
+  window.dispatchEvent(new Event(preferenceKey));
+}
 
 export function ProcessExplorer({ heading, children }: { heading: ReactNode; children: ReactNode }) {
   const scope = useRef<HTMLElement>(null);
@@ -19,15 +43,17 @@ export function ProcessExplorer({ heading, children }: { heading: ReactNode; chi
   const activeIndex = useRef(0);
   const sequence = useRef<gsap.core.Timeline | null>(null);
   const [active, setActive] = useState(0);
+  const paused = useSyncExternalStore(watchPause, readPause, () => false);
 
   useGSAP(() => {
     if (!scope.current || !panel.current) return;
     const root = scope.current;
     root.dataset.motion = "static";
+    if (paused || readPause()) return;
     const pinnedPanel = panel.current;
     const media = gsap.matchMedia();
 
-    media.add({ animate: "(prefers-reduced-motion: no-preference)", tall: "(min-height: 620px)" }, (context) => {
+    media.add({ animate: "(prefers-reduced-motion: no-preference)", tall: "(min-height: 620px)", compact: "(max-width: 760px)" }, (context) => {
       if (!context.conditions?.animate) return;
       const select = gsap.utils.selector(root);
       const pin = Boolean(context.conditions.tall);
@@ -53,7 +79,7 @@ export function ProcessExplorer({ heading, children }: { heading: ReactNode; chi
 
       processStages.forEach((stage, index) => timeline.addLabel(stage.id, index * processChapterLength));
 
-      assembleProcessFilm(timeline, select);
+      assembleProcessFilm(timeline, select, Boolean(context.conditions.compact));
 
       sequence.current = timeline;
       ScrollTrigger.refresh();
@@ -67,7 +93,7 @@ export function ProcessExplorer({ heading, children }: { heading: ReactNode; chi
     });
 
     return () => media.revert();
-  }, { scope });
+  }, { scope, dependencies: [paused], revertOnUpdate: true });
 
   function goToChapter(index: number, offset = 0) {
     const timeline = sequence.current;
@@ -145,6 +171,11 @@ export function ProcessExplorer({ heading, children }: { heading: ReactNode; chi
           </nav>
         </div>
       </div>
+      <details className="shell journey-preferences">
+        <summary>Motion settings</summary>
+        <p>The walkthrough follows your device’s reduced-motion setting.</p>
+        <button type="button" className="journey-demo-order" onClick={() => setPaused(!paused)}>{paused ? "Use device motion setting" : "Pause walkthrough motion"}</button>
+      </details>
     </section>
   );
 }

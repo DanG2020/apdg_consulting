@@ -1,16 +1,17 @@
-import { ArrowDownRight, ArrowRight, Blocks, LifeBuoy, Store } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Blocks, Code2, LifeBuoy, Store } from "lucide-react";
 import Link from "next/link";
 import { BendpointProject } from "@/components/bendpoint-project";
+import { BuildPreview } from "@/components/build-preview";
 import { HomeSystem } from "@/components/home-system";
 import { ProjectCallout, TextLink } from "@/components/site";
 import { TeamPortrait } from "@/components/team-portrait";
-import { formatCad, projects, supportPlans } from "@/content/pricing";
 import { team } from "@/content/team";
 
 const starts = [
-  { title: "Launch a website or store", description: "Give customers a place to find you, get in touch, or buy online.", href: "/services#websites-ecommerce", icon: Store },
-  { title: "Connect your systems", description: "Replace manual data entry with an integration or a tool built around your workflow.", href: "/services#integrations", icon: Blocks },
-  { title: "Get ongoing technical help", description: "Get site checks, fixes, and updates from the same team after launch.", href: "/contact?service=support", icon: LifeBuoy },
+  { title: "Websites & Ecommerce", description: "Give customers a place to find you, get in touch, and buy online.", href: "/pricing#starter", icon: Store },
+  { title: "Custom Software", description: "Build a portal, dashboard, or backend around the way your team works.", href: "/pricing#custom", icon: Code2 },
+  { title: "Integrations & AI", description: "Connect your apps, automate routine work, and turn data into reports.", href: "/pricing#integration", icon: Blocks },
+  { title: "Ongoing Technology Support", description: "Get maintenance, improvements, and technical advice as you grow.", href: "/pricing#support", icon: LifeBuoy },
 ];
 
 export default function HomePage() {
@@ -21,26 +22,13 @@ export default function HomePage() {
           <div className="studio-hero-copy">
             <p className="eyebrow">APDG Consulting · Ontario</p>
             <h1>Built for your business.<br /><span>Built to stay.</span></h1>
-            <p>Websites, connected software, and ongoing technical support for small and midsize businesses.</p>
+            <p>Websites, custom software, and connected systems for small and midsize businesses in Ontario.</p>
             <div className="studio-actions">
-              <Link className="button button-accent" href="/contact">Discuss a Project <ArrowRight size={17} aria-hidden="true" /></Link>
-              <Link className="studio-process-link" href="/process">Explore our process <ArrowDownRight size={17} aria-hidden="true" /></Link>
+              <Link className="button button-accent" href="/contact">Start a Project <ArrowRight size={17} aria-hidden="true" /></Link>
+              <Link className="studio-process-link" href="/process">Watch Us Build <ArrowDownRight size={17} aria-hidden="true" /></Link>
             </div>
           </div>
           <HomeSystem />
-        </div>
-      </section>
-
-      <section className="shell section selected-work" aria-labelledby="home-examples">
-        <div className="section-head"><div><p className="eyebrow">Project examples</p><h2 id="home-examples">See what we build.</h2></div><TextLink href="/work">See all project examples</TextLink></div>
-        <BendpointProject compact />
-        <div className="work-index">
-          <Link href="/work#fashion">
-            <div><span>Storefront demo</span><h3>Rafter Vintage</h3></div><ArrowRight aria-hidden="true" size={18} />
-          </Link>
-          <Link href="/work#wholesale">
-            <div><span>Integration demo</span><h3>Wholesale order review</h3></div><ArrowRight aria-hidden="true" size={18} />
-          </Link>
         </div>
       </section>
 
@@ -61,12 +49,31 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
-          <div className="studio-rates" aria-label="Starting prices in Canadian dollars">
-            {projects.filter(({ id }) => id === "starter" || id === "integration").map(({ id, price }) => price !== null && (
-              <Link href="/pricing#projects" key={id}><span>{id === "starter" ? "Websites" : "Integrations"}</span><strong>From {formatCad(price)} CAD</strong></Link>
-            ))}
-            <Link href="/pricing#support"><span>Ongoing care</span><strong>From {formatCad(supportPlans[0].price)} CAD/month</strong></Link>
+
+        </div>
+      </section>
+
+      <section className="home-build-band" aria-labelledby="home-build-heading">
+        <div className="shell section home-build-inner">
+          <div>
+            <h2 id="home-build-heading">See how an idea becomes a business.</h2>
+            <p>Follow one retailer from a wireframe to a working checkout and connected backend.</p>
+            <Link className="button button-accent" href="/process">Watch Us Build <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
+          <BuildPreview />
+        </div>
+      </section>
+
+      <section className="shell section selected-work" aria-labelledby="home-examples">
+        <div className="section-head"><div><p className="eyebrow">Our work</p><h2 id="home-examples">See what we build.</h2></div><TextLink href="/work">Explore Our Work</TextLink></div>
+        <BendpointProject compact />
+        <div className="work-index">
+          <Link href="/work#fashion">
+            <div><span>Storefront demo</span><h3>Rafter Vintage</h3></div><ArrowRight aria-hidden="true" size={18} />
+          </Link>
+          <Link href="/work#wholesale">
+            <div><span>Integration demo</span><h3>Wholesale order review</h3></div><ArrowRight aria-hidden="true" size={18} />
+          </Link>
         </div>
       </section>
 

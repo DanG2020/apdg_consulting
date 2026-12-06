@@ -1,0 +1,147 @@
+.editorial-intro {
+  background: var(--ink-deep);
+  color: var(--white);
+}
+
+.editorial-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, .67fr);
+  align-items: end;
+  gap: 2rem clamp(2rem, 7vw, 7.75rem);
+  padding-block: clamp(3.5rem, 8vw, 7.4rem);
+}
+
+.editorial-heading h1 {
+  font-family: var(--display);
+  font-size: clamp(4rem, 9.3vw, 8.45rem);
+  font-weight: 720;
+  line-height: .92;
+  letter-spacing: -.069em;
+  text-wrap: nowrap;
+}
+
+.editorial-heading > p {
+  max-width: 34ch;
+  padding-block-end: .36em;
+  color: #d3dcf0;
+  font-size: clamp(1.12rem, 1.75vw, 1.42rem);
+  line-height: 1.55;
+}
+
+.editorial-team {
+  margin-block-start: clamp(1.25rem, 3vw, 2.55rem);
+}
+
+.editorial-profile {
+  display: grid;
+  grid-template-columns: minmax(0, .42fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.15rem, 6.8vw, 6.6rem);
+  padding-block: clamp(1.5rem, 4.25vw, 3.65rem);
+  border-block-end: 1px solid var(--line-dark);
+  scroll-margin-block-start: .5rem;
+}
+
+.editorial-profile > .portrait {
+  width: 100%;
+  max-width: 18rem;
+  aspect-ratio: 1.12;
+  border-radius: .28rem;
+  background: #dfE4ea;
+}
+
+.editorial-profile > .portrait-placeholder {
+  background: var(--ink-deep);
+  color: var(--white);
+}
+
+.editorial-profile > .portrait-placeholder span { color: inherit; }
+.editorial-profile-copy { max-width: 37rem; }
+.editorial-profile-copy .team-role { margin-block: .55rem .85rem; }
+.editorial-profile-copy .text-link { margin-block-start: .7rem; }
+.editorial-disclosure { margin-block-start: 1.3rem; }
+
+.editorial-team-close {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem 2rem;
+}
+
+.editorial-team-close h2 { max-width: 23ch; }
+.editorial-actions { display: flex; gap: .8rem 1.25rem; flex-wrap: wrap; align-items: center; }
+
+.editorial-work > .bendpoint-project { overflow: hidden; }
+
+.work-demo-heading {
+  display: grid;
+  gap: .55rem 1.5rem;
+  margin-block-start: clamp(.9rem, 2.4vw, 1.8rem);
+  border-block-start: 1px solid var(--line-dark);
+  padding-block-start: clamp(1.5rem, 3.9vw, 3rem);
+}
+
+.work-demo-heading nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.4rem;
+  margin-block-start: .22rem;
+}
+
+.work-demo-heading nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--brand);
+  font-weight: 680;
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+
+.editorial-work .demo-feature-copy h3 {
+  font-family: var(--display);
+  font-size: clamp(2rem, 3.75vw, 3.2rem);
+  line-height: 1.07;
+  letter-spacing: -.048em;
+  text-wrap: balance;
+}
+
+.editorial-pricing { background: var(--paper); }
+.editorial-price-list { border-block-start: 1px solid var(--line-dark); }
+
+.editorial-price-row {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.25fr) minmax(8rem, auto);
+  align-items: start;
+  gap: 1rem clamp(1.1rem, 3vw, 2.75rem);
+  padding-block: clamp(1.4rem, 3vw, 2.1rem);
+  border-block-end: 1px solid var(--line-dark);
+}
+
+.editorial-price-row h3 {
+  margin-block-end: .4rem;
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 2.23vw, 1.85rem);
+  line-height: 1.05;
+}
+
+.editorial-price-row .pricing-checks { margin-block-start: 0; }
+.editorial-price-row .fine-print { margin-block-start: .6rem; }
+.editorial-price-row > .text-link { justify-self: end; min-height: 2.75rem; }
+.editorial-price { margin-block-start: .55rem; color: var(--brand); }
+.editorial-price strong { font-size: 1.26rem; }
+
+@media (max-width: 850px) {
+  .editorial-heading { grid-template-columns: 1fr; gap: 1.3rem; }
+  .editorial-price-row { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); }
+  .editorial-price-row > .text-link { grid-column: 2; justify-self: start; min-height: 2.75rem; }
+  .editorial-team-close { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 540px) {
+  .editorial-heading h1 { font-size: clamp(3.3rem, 14vw, 5rem); text-wrap: wrap; }
+  .editorial-profile { grid-template-columns: 1fr; }
+  .editorial-profile > .portrait { width: min(64vw, 16rem); }
+  .editorial-price-row { grid-template-columns: 1fr; gap: .9rem; }
+  .editorial-price-row > .text-link { grid-column: auto; }
+}

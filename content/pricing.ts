@@ -21,19 +21,19 @@ export const annualBillingMonths = 10;
 
 export const supportPlans = [
   {
-    id: "website-care", name: "Website Care", price: 50, allowanceMinutes: 15,
+    id: "website-care", name: "Essential Care", price: 50, allowanceMinutes: 15,
     description: "Routine upkeep for one established website.",
     features: ["Uptime and key-page checks", "One small content edit"],
     response: "Initial reply within 2 business days",
   },
   {
-    id: "website-support", name: "Website Support", price: 100, allowanceMinutes: 30,
+    id: "website-support", name: "Business Care", price: 100, allowanceMinutes: 30,
     description: "Regular changes for a business site or small store.",
     features: ["Form or checkout checks", "Content, layout, and storefront tweaks", "Minor troubleshooting"],
     response: "Initial reply within 2 business days",
   },
   {
-    id: "technical-care", name: "Technical Care", price: 200, allowanceMinutes: 60,
+    id: "technical-care", name: "Technology Partner", price: 200, allowanceMinutes: 60,
     description: "Scheduled help for one agreed application or setup.",
     features: ["Scheduled application health checks", "Small frontend, backend, and integration changes", "Minor deployment and configuration changes"],
     response: "Initial reply within 1 business day",

@@ -6,7 +6,7 @@ import { processStages } from "@/content/process";
 import "./process.css";
 
 export const metadata: Metadata = {
-  title: "Our Process",
+  title: "How We Build",
   description: "Follow a business idea from wireframe to website, connected software, optional AI, and ongoing support with APDG Consulting.",
 };
 
@@ -16,8 +16,8 @@ export default function ProcessPage() {
       <div className="process-page">
         <ProcessExplorer heading={
           <div className="process-intro">
-            <p>Our process</p>
-            <h1>From storefront to connected system.</h1>
+            <p>How we build</p>
+            <h1>From idea to infrastructure.</h1>
           </div>
         }>
           <ProcessScene />
@@ -42,8 +42,8 @@ export default function ProcessPage() {
       </section>
       <section className="process-contact">
         <div className="shell section">
-          <h2>Let’s build what your business needs.</h2>
-          <div><Action>Discuss a Project</Action><TextLink href="/work">See project examples</TextLink></div>
+          <h2>Your business evolves. We build alongside it.</h2>
+          <div><Action>Start Your Project</Action><TextLink href="/work">Explore our work</TextLink></div>
         </div>
       </section>
     </>
