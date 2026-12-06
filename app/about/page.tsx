@@ -11,7 +11,7 @@ export default function AboutPage() {
     <section className="shell section team-section" aria-label="Team members">
       <div className="team-grid">
         {team.map((member) => <article className="team-card" id={member.id} key={member.id}>
-          <TeamPortrait member={member} placeholder />
+          <TeamPortrait member={member} />
           <div className="team-copy"><h2>{member.name}</h2><p className="team-role">{member.title}</p><p>{member.bio}</p>
             {member.linkedIn && <a href={member.linkedIn} className="text-link">View {member.name} on LinkedIn</a>}</div>
         </article>)}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import { useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -11,32 +11,6 @@ import { processStages } from "@/content/process";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const last = processStages.length - 1;
-const motionKey = "apdg-process-motion";
-type MotionPreference = "system" | "on" | "off";
-let memoryPreference: MotionPreference = "system";
-
-function readMotion(): MotionPreference {
-  try {
-    const stored = localStorage.getItem(motionKey);
-    if (stored === "on" || stored === "off") return stored;
-  } catch { /* Use the current tab if storage is unavailable. */ }
-  return memoryPreference;
-}
-
-function subscribeMotion(notify: () => void) {
-  window.addEventListener(motionKey, notify);
-  window.addEventListener("storage", notify);
-  return () => {
-    window.removeEventListener(motionKey, notify);
-    window.removeEventListener("storage", notify);
-  };
-}
-
-function saveMotion(preference: MotionPreference) {
-  memoryPreference = preference;
-  try { localStorage.setItem(motionKey, preference); } catch { /* The preference still applies in this tab. */ }
-  window.dispatchEvent(new Event(motionKey));
-}
 
 export function ProcessExplorer({ heading, children }: { heading: ReactNode; children: ReactNode }) {
   const scope = useRef<HTMLElement>(null);
@@ -44,23 +18,19 @@ export function ProcessExplorer({ heading, children }: { heading: ReactNode; chi
   const controls = useRef<(HTMLAnchorElement | null)[]>([]);
   const activeIndex = useRef(0);
   const sequence = useRef<gsap.core.Timeline | null>(null);
-  const resume = useRef<number | null>(null);
   const [active, setActive] = useState(0);
-  const motion = useSyncExternalStore(subscribeMotion, readMotion, () => "system" as const);
 
   useGSAP(() => {
     if (!scope.current || !panel.current) return;
     const root = scope.current;
     root.dataset.motion = "static";
-    if (motion === "off" || readMotion() === "off") return;
     const pinnedPanel = panel.current;
     const media = gsap.matchMedia();
-    const allowed = motion === "on" ? "all" : "(prefers-reduced-motion: no-preference)";
 
-    media.add({ tall: "(min-height: 620px)", short: "(max-height: 619px)" }, (context) => {
-      if (!matchMedia(allowed).matches) return;
+    media.add({ animate: "(prefers-reduced-motion: no-preference)", tall: "(min-height: 620px)" }, (context) => {
+      if (!context.conditions?.animate) return;
       const select = gsap.utils.selector(root);
-      const pin = Boolean(context.conditions?.tall);
+      const pin = Boolean(context.conditions.tall);
       root.dataset.motion = "active";
 
       const timeline = gsap.timeline({
@@ -87,13 +57,6 @@ export function ProcessExplorer({ heading, children }: { heading: ReactNode; chi
 
       sequence.current = timeline;
       ScrollTrigger.refresh();
-      const trigger = timeline.scrollTrigger;
-      if (trigger && resume.current !== null) {
-        const progress = resume.current;
-        resume.current = null;
-        window.scrollTo({ top: trigger.start + progress * (trigger.end - trigger.start), behavior: "instant" });
-        ScrollTrigger.update();
-      }
 
       return () => {
         sequence.current = null;
@@ -103,24 +66,8 @@ export function ProcessExplorer({ heading, children }: { heading: ReactNode; chi
       };
     });
 
-    const preference = matchMedia("(prefers-reduced-motion: reduce)");
-    const refresh = () => gsap.matchMediaRefresh();
-    preference.addEventListener("change", refresh);
-
-    return () => {
-      preference.removeEventListener("change", refresh);
-      media.revert();
-    };
-  }, { scope, dependencies: [motion], revertOnUpdate: true });
-
-  function toggleMotion() {
-    const trigger = sequence.current?.scrollTrigger;
-    if (trigger) {
-      resume.current = trigger.progress;
-      window.scrollTo({ top: trigger.start, behavior: "instant" });
-    }
-    saveMotion(trigger ? "off" : "on");
-  }
+    return () => media.revert();
+  }, { scope });
 
   function goToChapter(index: number, offset = 0) {
     const timeline = sequence.current;
@@ -158,10 +105,7 @@ export function ProcessExplorer({ heading, children }: { heading: ReactNode; chi
           {heading}
           <div className="journey-top">
             <p><ArrowDown size={15} aria-hidden="true" /> <span className="journey-scroll-hint">Scroll or select a stage</span><span className="journey-static-hint">Select a stage to read more</span></p>
-            <div>
-              <button className="journey-toggle" type="button" onClick={toggleMotion}><span className="journey-static-hint">Enable animation</span><span className="journey-scroll-hint">Turn off animation</span></button>
-              <a href="#process-details">Read the steps</a>
-            </div>
+            <a href="#process-details">Read the steps</a>
           </div>
 
           <div className="journey-main">

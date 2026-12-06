@@ -400,11 +400,11 @@ p { color: var(--body); }
 .service-detail { scroll-margin-top: .8rem; }
 .service-scope { border-left: 2px solid #9db1d7; margin-top: 1.1rem; padding-left: .8rem; }
 .service-scope strong { color: var(--ink); }
-.team-card .portrait { background: linear-gradient(150deg, #273851, #17263f); }
-.team-card .portrait::before { content: ""; position: absolute; inset: 9%; border: 1px solid #91acd44a; }
-.team-card .portrait span { color: #dce8ff; font-size: clamp(3.1rem, 8vw, 7rem); font-weight: 580; }
-.team-card:nth-child(2) .portrait { background: linear-gradient(150deg, #3d5069, #253950); }
-.team-card:nth-child(3) .portrait { background: linear-gradient(150deg, #33485a, #182c3c); }
+.team-card .portrait-placeholder { background: linear-gradient(150deg, #273851, #17263f); }
+.team-card .portrait-placeholder::before { content: ""; position: absolute; inset: 9%; border: 1px solid #91acd44a; }
+.team-card .portrait-placeholder span { color: #dce8ff; font-size: clamp(3.1rem, 8vw, 7rem); font-weight: 580; }
+.team-card:nth-child(2) .portrait-placeholder { background: linear-gradient(150deg, #3d5069, #253950); }
+.team-card:nth-child(3) .portrait-placeholder { background: linear-gradient(150deg, #33485a, #182c3c); }
 .contact-background { background: #edf1f4; }
 .form-context { margin-block: .4rem .8rem; font-size: .94rem; }
 .form-card :is(input,textarea,select):focus-visible { outline-offset: 2px; }
