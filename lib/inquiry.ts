@@ -1,0 +1,30 @@
+import { z } from "zod";
+import { budgetOptions, undecidedService } from "@/content/inquiry";
+import { services } from "@/content/services";
+
+const optionalText = (length: number) => z.string().trim().max(length).optional().transform((value) => value || undefined);
+
+const website = optionalText(240).refine((value) => {
+  if (!value) return true;
+  try {
+    const url = new URL(value);
+    return ["http:", "https:"].includes(url.protocol) && !!url.hostname && !url.username && !url.password;
+  } catch {
+    return false;
+  }
+}, "Enter a website address beginning with https:// or http://.");
+
+const serviceValues = new Set<string>([...services.map(({ id }) => id), undecidedService]);
+
+export const inquirySchema = z.object({
+  name: z.string().trim().min(1, "Enter your name.").max(100),
+  business: z.string().trim().min(1, "Enter your business name.").max(150),
+  email: z.string().trim().max(254).pipe(z.email("Enter a valid email address.")),
+  phone: optionalText(35),
+  website,
+  service: z.string().refine((value) => serviceValues.has(value), "Choose a service."),
+  budget: z.enum(budgetOptions, { error: "Choose a budget." }),
+  description: z.string().trim().min(20, "Tell us a little more about your project (at least 20 characters).").max(3000),
+  startDate: z.union([z.iso.date(), z.literal("")]).optional().transform((value) => value || undefined),
+  faxNumber: z.string().max(200).optional(),
+});

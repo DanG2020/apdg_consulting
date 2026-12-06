@@ -1,0 +1,107 @@
+"use client";
+
+import { CheckCircle2 } from "lucide-react";
+import { type FormEvent, type InputHTMLAttributes, useRef, useState } from "react";
+import { budgetOptions, undecidedService } from "@/content/inquiry";
+import { services } from "@/content/services";
+
+type FieldErrors = Record<string, string[] | undefined>;
+
+function Field({ label, error, id, ...props }: InputHTMLAttributes<HTMLInputElement> & { label: string; error?: string; id: string }) {
+  return <div className="field">
+    <label htmlFor={id}>{label}{!props.required && <span> (optional)</span>}</label>
+    <input id={id} name={id} aria-invalid={!!error} aria-describedby={error ? id + "-error" : undefined} {...props} />
+    {error && <p id={id + "-error"} className="field-error">{error}</p>}
+  </div>;
+}
+
+export function InquiryForm({ initialService }: { initialService?: string }) {
+  const [pending, setPending] = useState(false);
+  const [problem, setProblem] = useState("");
+  const [reference, setReference] = useState("");
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const errorBox = useRef<HTMLParagraphElement>(null);
+  const confirmation = useRef<HTMLDivElement>(null);
+  const inFlight = useRef(false);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (inFlight.current) return;
+    const form = event.currentTarget;
+    const details = Object.fromEntries(new FormData(form));
+    inFlight.current = true;
+    setPending(true);
+    setProblem("");
+    setErrors({});
+    try {
+      const response = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(details),
+        signal: AbortSignal.timeout(15000),
+      });
+      const result = await response.json();
+      if (response.ok && typeof result.reference === "string" && result.reference) {
+        setReference(result.reference);
+        requestAnimationFrame(() => confirmation.current?.focus());
+        return;
+      }
+      setErrors(result.fieldErrors ?? {});
+      setProblem(result.message ?? "We couldn’t send your inquiry. Please try again.");
+      requestAnimationFrame(() => errorBox.current?.focus());
+    } catch {
+      setProblem("We couldn’t reach the inquiry service. Your details are still here. Please try again.");
+      requestAnimationFrame(() => errorBox.current?.focus());
+    } finally {
+      inFlight.current = false;
+      setPending(false);
+    }
+  }
+
+  if (reference) return <div className="form-card form-confirmation" tabIndex={-1} ref={confirmation}>
+    <CheckCircle2 size={35} aria-hidden="true" /><h2>Inquiry received</h2><p>Thank you for telling us about your project.</p><p className="fine-print">Reference {reference}</p>
+  </div>;
+
+  return <form className="form-card" action="/api/inquiries" method="post" onSubmit={handleSubmit} aria-busy={pending}>
+    <h2>Tell us about your project.</h2>
+    <p className="form-intro">Give us an idea of what you need and what you’d like to improve.</p>
+    <p className={problem ? "form-alert" : "sr-only"} role="alert" tabIndex={-1} ref={errorBox}>{problem}</p>
+    <fieldset disabled={pending}>
+      <legend className="sr-only">Consultation request</legend>
+      <div className="form-grid">
+        <Field label="Name" id="name" autoComplete="name" required maxLength={100} error={errors.name?.[0]} />
+        <Field label="Business name" id="business" autoComplete="organization" required maxLength={150} error={errors.business?.[0]} />
+        <Field label="Email" id="email" type="email" autoComplete="email" required maxLength={254} error={errors.email?.[0]} />
+        <Field label="Phone" id="phone" type="tel" autoComplete="tel" maxLength={35} error={errors.phone?.[0]} />
+        <Field label="Business website" id="website" type="url" autoComplete="url" placeholder="https://" maxLength={240} error={errors.website?.[0]} />
+        <Field label="Desired start date" id="startDate" type="date" error={errors.startDate?.[0]} />
+        <div className="field">
+          <label htmlFor="service">Service interested in</label>
+          <select id="service" name="service" defaultValue={initialService ?? ""} required aria-invalid={!!errors.service} aria-describedby={errors.service ? "service-error" : undefined}>
+            <option value="" disabled>Select a service</option>
+            {services.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
+            <option value={undecidedService}>Not sure yet</option>
+          </select>
+          {errors.service && <p id="service-error" className="field-error">{errors.service[0]}</p>}
+        </div>
+        <div className="field">
+          <label htmlFor="budget">Approximate budget (CAD)</label>
+          <select id="budget" name="budget" defaultValue="" required aria-invalid={!!errors.budget} aria-describedby={errors.budget ? "budget-error" : undefined}>
+            <option value="" disabled>Select a range</option>
+            {budgetOptions.map((budget) => <option key={budget}>{budget}</option>)}
+          </select>
+          {errors.budget && <p id="budget-error" className="field-error">{errors.budget[0]}</p>}
+        </div>
+        <div className="field form-span">
+          <label htmlFor="description">Project description</label>
+          <textarea id="description" name="description" required minLength={20} maxLength={3000} rows={5} placeholder="What would you like to build or improve?" aria-invalid={!!errors.description} aria-describedby={errors.description ? "description-error" : undefined} />
+          {errors.description && <p id="description-error" className="field-error">{errors.description[0]}</p>}
+        </div>
+      </div>
+      <div className="form-honeypot" aria-hidden="true"><label htmlFor="faxNumber">Leave this field blank</label><input name="faxNumber" id="faxNumber" tabIndex={-1} autoComplete="off" /></div>
+      <button className="button button-dark form-submit" type="submit">{pending ? "Sending inquiry…" : "Request a Free Consultation"}</button>
+    </fieldset>
+    <p className="fine-print">We’ll use your details to respond to your inquiry.</p>
+    <noscript><p className="fine-print">Enable JavaScript to submit the consultation form.</p></noscript>
+  </form>;
+}

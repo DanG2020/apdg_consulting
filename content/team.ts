@@ -1,0 +1,5 @@
+export const team = [
+  { id: "adam", name: "Adam Papoushek", initials: "AP", title: "Business Development & Marketing", photo: "/team/adam.png", linkedIn: "", bio: "Adam brings more than four years of experience in lead generation, delivery, and marketing. He leads discovery, onboarding, and client relationships, helping businesses turn their needs into clear project goals." },
+  { id: "daniel", name: "Daniel Gonzalez", initials: "DG", title: "Full-Stack Engineering & AI", photo: "/team/daniel.png", linkedIn: "", bio: "Daniel is a full-stack engineer with professional experience at BMO. His background spans backend systems, infrastructure, software development, and AI agents. He leads solution architecture, engineering, and integrations." },
+  { id: "colby", name: "Colby Lumsden", initials: "CL", title: "Cybersecurity & Software Engineering", photo: "/team/colby.png", linkedIn: "", bio: "Colby has six years of experience in cybersecurity development and previously worked as a software developer at CIBC. At APDG, he brings a security perspective to software design, development, and technical consulting." },
+];
