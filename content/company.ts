@@ -1,6 +1,6 @@
 export const company = {
   name: "APDG Consulting",
-  logoPath: "",
+  logoPath: "/brand/apdg-consulting.webp",
   email: "",
   phone: "",
   serviceArea: "Greater Toronto Area & Ontario",

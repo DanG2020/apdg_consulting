@@ -12,15 +12,24 @@ export function ServiceIcon({ icon }: { icon: keyof typeof icons }) {
   return <span className="service-icon"><Icon size={22} strokeWidth={1.7} aria-hidden="true" /></span>;
 }
 
-export function Wordmark() {
-  const [initials, ...descriptor] = company.name.split(" ");
-
+export function Wordmark({ inHeader = false }: { inHeader?: boolean }) {
   return (
-    <Link href="/" className="wordmark" aria-label={company.name + " home"}>
-      {company.logoPath
-        ? <Image src={company.logoPath} alt="" width={36} height={36} />
-        : <span className="brand-mark" aria-hidden="true"><i /><i /></span>}
-      <span className="wordmark-type"><strong>{initials}</strong>{descriptor.length > 0 && <span>{descriptor.join(" ")}</span>}</span>
+    <Link href="/" className={inHeader ? "header-brand" : "wordmark"} aria-label={company.name + " home"}>
+      {inHeader ? (
+        <>
+          <svg className="header-brand-mark" viewBox="5 19 87 57" width="87" height="57" aria-hidden="true" focusable="false">
+            <path className="header-brand-blue" d="M42.8 20.5h20.4a27.1 27.1 0 0 1 0 54.2h-3.5a13.9 13.9 0 0 0 5.2-9.7 17.6 17.6 0 0 0-1.7-35.1H48.5z" />
+            <path fill="currentColor" d="M37.5 20.8a.6.6 0 0 1 1 0l11.6 19.5c1.4 2.3 1.7 4.5 3 6.4l8.5 13.8a9.5 9.5 0 0 1-8.1 14.2H33.3l4.3-9.7h11.7a7.5 7.5 0 0 0 0-15h-4.9l-6.5-11.1-21 35.8H5.7z" />
+            <path className="header-brand-blue" d="M32 53.2h15.8a4.5 4.5 0 1 1 0 9H26.7z" />
+          </svg>
+          <span className="header-brand-type">
+            <span className="header-brand-name">APDG</span>
+            <span className="header-brand-label">Consulting</span>
+          </span>
+        </>
+      ) : (
+        <Image src={company.logoPath} alt={company.name} width={732} height={177} unoptimized />
+      )}
     </Link>
   );
 }
@@ -29,7 +38,7 @@ export function Header() {
   return (
     <header className="site-header">
       <div className="shell header-inner">
-        <Wordmark />
+        <Wordmark inHeader />
         <SiteNavigation />
       </div>
     </header>

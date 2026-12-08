@@ -152,9 +152,6 @@
   /* Keep the shared navigation readable on this route at enlarged text sizes. */
   body:has(.pricing-page) :is(.header-inner, .site-footer > .shell) { width: calc(100% - 1.5rem); }
   body:has(.pricing-page) .header-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
-  body:has(.pricing-page) :is(.site-header, .site-footer) .wordmark { max-width: 100%; gap: 10px; }
-  body:has(.pricing-page) .wordmark-type { min-width: 0; flex-wrap: wrap; gap: 0 .35rem; overflow-wrap: anywhere; }
-  body:has(.pricing-page) .wordmark .brand-mark { width: min(2.2rem, 40px); height: auto; aspect-ratio: 1; }
   body:has(.pricing-page) .mobile-nav summary { width: 44px; height: 44px; }
   body:has(.pricing-page) .mobile-nav nav { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
   body:has(.pricing-page) .mobile-nav nav .button { min-width: 0; padding-inline: .75em; }
