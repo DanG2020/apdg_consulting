@@ -14,7 +14,7 @@ export const navigation = [
   { label: "How We Build", href: "/process" },
   { label: "Our Work", href: "/work" },
   { label: "Our Team", href: "/about" },
-  { label: "Pricing", href: "/pricing" },
+  { label: "Working With Us", href: "/pricing" },
 ];
 
 export function siteOrigin() {

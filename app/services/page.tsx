@@ -21,7 +21,7 @@ export default function ServicesPage() {
           <div className="service-example"><h3>Example use case</h3><p>{service.example}</p></div>
           <p className="service-scope"><strong>What you get</strong><br />{service.deliverable}</p>
           <TextLink href={service.id === "support" ? "/pricing#support" : `/contact?service=${service.id}`}>
-            {service.id === "support" ? "Compare support plans" : "Discuss this service"}
+            {service.id === "support" ? "Explore ongoing support" : "Discuss this service"}
           </TextLink>
         </section>)}
       </div>

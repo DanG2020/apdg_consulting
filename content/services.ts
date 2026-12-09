@@ -42,9 +42,9 @@ export const services = [
   {
     id: "support", title: "Maintain and support your technology", icon: "support",
     summary: "Have a technical partner for maintenance, changes, and the next project.",
-    description: "Keep a direct line to the team that knows your setup. After launch, choose monthly or annual care for regular checks, small changes, and help when you need it. Each plan has a clear allowance and response target.",
+    description: "Keep a direct line to the team that knows your setup. We can agree on regular checks, maintenance, and updates after launch, with room to discuss larger improvements as your needs change.",
     items: ["Website maintenance and software updates", "Basic monitoring and troubleshooting", "Minor content and technical changes", "Integration maintenance where scoped", "Analytics and performance reporting", "Technology guidance and scoped improvements"],
-    deliverable: "A written support scope, monthly allowance, and response target.",
+    deliverable: "A written summary of the support and updates we agree to cover.",
     example: "An online store needs someone to handle routine updates and help plan the next integration as it grows.",
   },
 ] as const;

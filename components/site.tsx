@@ -53,14 +53,14 @@ export function Footer() {
           <div><Wordmark /><p>Software and technology consulting for growing Ontario businesses.</p></div>
           <nav aria-label="Footer pages">
             <h2>Company</h2>
-            <Link href="/services">Services</Link><Link href="/pricing">Pricing</Link>
+            <Link href="/services">Services</Link><Link href="/pricing">Working With Us</Link>
             <Link href="/work">Our Work</Link><Link href="/about">Our Team</Link>
             <Link href="/process">How We Build</Link>
           </nav>
           <nav aria-label="Footer contact">
             <h2>Get in touch</h2>
             <Link href="/contact">Contact / Get a quote</Link>
-            <Link href="/pricing#support">Support plans</Link>
+            <Link href="/pricing#support">Ongoing support</Link>
             {company.email && <a href={`mailto:${company.email}`}>{company.email}</a>}
             {company.phone && <a href={`tel:${company.phone}`}>{company.phone}</a>}
             {company.social.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}

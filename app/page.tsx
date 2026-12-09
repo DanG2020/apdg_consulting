@@ -37,7 +37,7 @@ export default function HomePage() {
             <p className="eyebrow">Services</p>
             <h2>Start with what you need.</h2>
             <p>Start with a fixed-scope project. Keep a direct line to the team for changes and support when you need it.</p>
-            <TextLink href="/pricing">See project and support pricing</TextLink>
+            <TextLink href="/pricing">See how we work together</TextLink>
           </div>
           <div className="studio-services-list">
             {starts.map(({ title, description, href, icon: Icon }) => (
