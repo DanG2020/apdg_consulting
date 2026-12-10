@@ -13,7 +13,6 @@ export const navigation = [
   { label: "Home", href: "/" },
   { label: "How We Build", href: "/process" },
   { label: "Our Work", href: "/work" },
-  { label: "Demos", href: "/demos" },
   { label: "Our Team", href: "/about" },
   { label: "Working With Us", href: "/pricing" },
 ];

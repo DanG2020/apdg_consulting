@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { AnalyticsDemo } from "@/components/analytics-demo";
 import { BendpointProject } from "@/components/bendpoint-project";
@@ -24,7 +25,8 @@ export default function WorkPage() {
       <header className="work-demo-heading">
         <h2>Interactive demos</h2>
         <p>Try the workflows using fictional businesses and sample data.</p>
-        <nav aria-label="Jump to a demo">
+        <nav aria-label="Browse interactive demos">
+          <Link href="/demos">Restaurant &amp; Retail Website Demos</Link>
           <a href="#fashion">Storefront</a>
           <a href="#wholesale">Order review</a>
           <a href="#analytics">Reporting</a>

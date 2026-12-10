@@ -22,7 +22,7 @@ export default function PartnersPage() {
         <h1>Referral partners</h1>
         <div>
           <p>Know a business that could use better technology? Introduce them to APDG. We help owners make practical decisions about websites, ecommerce, and software.</p>
-          <Action href="/contact?intent=partner">Get In Touch About Referrals</Action>
+          <Action href="/contact?intent=partner">Ask About Becoming a Partner</Action>
         </div>
       </div>
     </section>

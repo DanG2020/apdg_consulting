@@ -67,7 +67,7 @@ export function InquiryForm({ initialService, industry, demoLabel, partnerIntere
   }
 
   if (reference) return <div className="form-card form-confirmation" tabIndex={-1} ref={confirmation}>
-    <CheckCircle2 size={35} aria-hidden="true" /><h2>Inquiry received</h2><p>Thank you for telling us about your project.</p><p className="fine-print">Reference {reference}</p>
+    <CheckCircle2 size={35} aria-hidden="true" /><h2>Inquiry received</h2><p>{partnerInterest ? "Thank you for your interest in partnering with APDG." : "Thank you for telling us about your project."}</p><p className="fine-print">Reference {reference}</p>
   </div>;
 
   return <form className="form-card" action="/api/inquiries" method="post" onSubmit={handleSubmit} aria-busy={pending}>
@@ -83,7 +83,7 @@ export function InquiryForm({ initialService, industry, demoLabel, partnerIntere
         <Field label="Email" id="email" type="email" autoComplete="email" required maxLength={254} error={errors.email?.[0]} />
         <div className="field form-span">
           <label htmlFor="description">{partnerInterest ? "Tell us about your work" : "What would you like help with?"}</label>
-          <textarea id="description" name="description" required minLength={20} maxLength={3000} rows={5} placeholder="Tell us what you’re working on or what needs fixing." aria-invalid={!!errors.description} aria-describedby={errors.description ? "description-error" : undefined} />
+          <textarea id="description" name="description" required minLength={20} maxLength={3000} rows={5} placeholder={partnerInterest ? "For example, I advise independent retailers on their day-to-day operations." : "Tell us what you’re working on or what needs fixing."} aria-invalid={!!errors.description} aria-describedby={errors.description ? "description-error" : undefined} />
           {errors.description && <p id="description-error" className="field-error">{errors.description[0]}</p>}
         </div>
       </div>
