@@ -84,14 +84,14 @@ export default function PartnersPage() {
     <section className="shell partner-section" aria-labelledby="partner-demos">
       <div className="partner-section-intro">
         <h2 id="partner-demos">Give them something to try</h2>
-        <p>Show a business owner how an online order, reservation, or checkout could work. Both demos are fictional, interactive concepts.</p>
+        <p>Show a business owner how an online order, checkout, or appointment could work. Each demo is a fictional, interactive concept.</p>
       </div>
       <div className="partner-demos">
         {demoIndustries.map((industry) => {
           const demo = industryDemos[industry];
           return <Link key={industry} href={`/demos/${industry}`} className="partner-demo" aria-labelledby={`partner-demo-${industry}`}>
             <div className="partner-demo-image">
-              <Image src={demo.image} alt="" fill sizes="(max-width: 600px) 92vw, (max-width: 1270px) 46vw, 580px" />
+              <Image src={demo.image} alt="" fill sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, (max-width: 1270px) 30vw, 380px" />
             </div>
             <div className="partner-demo-label">
               <div>

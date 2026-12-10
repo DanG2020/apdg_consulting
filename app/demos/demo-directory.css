@@ -35,7 +35,7 @@
 
 .demo-directory-collection {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1.35rem, 3.4vw, 3rem);
   margin-block: clamp(2rem, 5.2vw, 4.8rem);
 }
@@ -87,6 +87,10 @@
 .demo-directory-close p { margin-block-start: .65rem; }
 .demo-directory-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.15rem; }
 .demo-directory-actions .text-link { min-block-size: 44px; }
+
+@media (max-width: 900px) {
+  .demo-directory-collection { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 @media (max-width: 820px) {
   .demo-directory-close { grid-template-columns: 1fr; }

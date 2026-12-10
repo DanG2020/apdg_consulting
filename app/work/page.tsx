@@ -26,7 +26,7 @@ export default function WorkPage() {
         <h2>Interactive demos</h2>
         <p>Try the workflows using fictional businesses and sample data.</p>
         <nav aria-label="Browse interactive demos">
-          <Link href="/demos">Restaurant &amp; Retail Website Demos</Link>
+          <Link href="/demos">Industry Website Demos</Link>
           <a href="#fashion">Storefront</a>
           <a href="#wholesale">Order review</a>
           <a href="#analytics">Reporting</a>

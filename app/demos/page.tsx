@@ -7,7 +7,7 @@ import "./demo-directory.css";
 
 export const metadata: Metadata = {
   title: "Interactive Industry Demos",
-  description: "Explore interactive restaurant and clothing store website concepts by APDG Consulting.",
+  description: "Explore interactive restaurant, clothing store, and clinic website concepts by APDG Consulting.",
 };
 
 export default function DemosPage() {
@@ -17,7 +17,7 @@ export default function DemosPage() {
         <h1>See what’s possible.</h1>
         <div>
           <p>Explore interactive website concepts built around the way different businesses operate.</p>
-          <p className="demo-directory-note">The businesses, products, and transactions are fictional.</p>
+          <p className="demo-directory-note">All businesses, bookings, and purchases shown are fictional.</p>
         </div>
       </div>
     </section>
@@ -28,7 +28,7 @@ export default function DemosPage() {
           <Link href={`/demos/${key}`} className="demo-directory-tile" aria-labelledby={`demo-${key}-title`}>
             <div className="demo-directory-image">
               <Image src={demo.image} alt={demo.imageAlt} fill
-                sizes="(max-width: 720px) 94vw, (max-width: 1280px) 46vw, 570px"
+                sizes="(max-width: 720px) 94vw, (max-width: 900px) 46vw, (max-width: 1270px) 30vw, 380px"
                 preload={index === 0} />
             </div>
             <div className="demo-directory-tile-copy">

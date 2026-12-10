@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { DemoExperience } from "@/components/demo-experience";
+import { ClinicDemo } from "@/components/clinic-demo";
 import { demoIndustries, industryDemos, isDemoIndustry } from "@/content/demos";
 import "../demo-shell.css";
 
@@ -41,6 +42,6 @@ export default async function IndustryDemoPage({ params }: IndustryPageProps) {
         </Link>
       </div>
     </aside>
-    <DemoExperience industry={industry} projectHref={projectHref} />
+    {industry === "clinic" ? <ClinicDemo projectHref={projectHref} /> : <DemoExperience industry={industry} projectHref={projectHref} />}
   </div>;
 }

@@ -13,6 +13,13 @@ export const industryDemos = {
     imageAlt: "Indigo workwear in an understated editorial setting",
     description: "Explore an independent apparel storefront, choose product variants, and try a sample checkout.",
   },
+  clinic: {
+    industry: "Naturopathic Clinic",
+    brand: "Alderline Clinic",
+    image: "/demos/alderline-clinic.webp",
+    imageAlt: "A sunlit consultation room with oak chairs and sage upholstery",
+    description: "Compare visit types, choose a sample time, and preview an appointment at a fictional clinic.",
+  },
 } as const;
 
 export type DemoIndustry = keyof typeof industryDemos;

@@ -16,4 +16,4 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher:["/demos","/demos/restaurant","/demos/retail"] };
+export const config = { matcher:["/demos","/demos/restaurant","/demos/retail","/demos/clinic"] };
