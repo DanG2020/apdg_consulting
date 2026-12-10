@@ -2,15 +2,18 @@ import type { Metadata } from "next";
 import { MapPin } from "lucide-react";
 import { InquiryForm } from "@/components/inquiry-form";
 import { TeamPortrait } from "@/components/team-portrait";
+import { industryDemos, isDemoIndustry } from "@/content/demos";
 import { company } from "@/content/company";
 import { services } from "@/content/services";
 import { team } from "@/content/team";
 
 export const metadata: Metadata = { title: "Contact / Get a Quote", description: "Request a free consultation for your website, software, ecommerce, or integration project in Ontario." };
 
-export default async function ContactPage({ searchParams }: { searchParams: Promise<{ service?: string | string[] }> }) {
-  const { service } = await searchParams;
-  const initialService = services.find(({ id }) => id === service)?.id;
+export default async function ContactPage({ searchParams }: { searchParams: Promise<{ service?: string | string[]; demo?: string | string[]; intent?: string | string[] }> }) {
+  const { service, demo, intent } = await searchParams;
+  const industry = isDemoIndustry(demo) ? demo : undefined;
+  const partnerInterest = intent==="partner";
+  const initialService = services.find(({ id }) => id === service)?.id ?? (industry ? "websites-ecommerce" : undefined);
   const firstContact = team[0];
 
   return <>
@@ -28,7 +31,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
           {company.email && <p><a className="text-link" href={`mailto:${company.email}`}>{company.email}</a></p>}
           {company.phone && <p><a className="text-link" href={`tel:${company.phone}`}>{company.phone}</a></p>}
         </div>
-        <InquiryForm initialService={initialService} />
+        <InquiryForm initialService={initialService} industry={industry} demoLabel={industry ? industryDemos[industry].industry : undefined} partnerInterest={partnerInterest} />
       </div>
     </div>
   </>;

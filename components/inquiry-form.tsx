@@ -2,6 +2,7 @@
 
 import { CheckCircle2 } from "lucide-react";
 import { type FormEvent, type InputHTMLAttributes, useRef, useState } from "react";
+import type { DemoIndustry } from "@/content/demos";
 import { budgetOptions, undecidedService } from "@/content/inquiry";
 import { services } from "@/content/services";
 
@@ -15,7 +16,9 @@ function Field({ label, error, id, ...props }: InputHTMLAttributes<HTMLInputElem
   </div>;
 }
 
-export function InquiryForm({ initialService }: { initialService?: string }) {
+export function InquiryForm({ initialService, industry, demoLabel, partnerInterest = false }: {
+  initialService?:string; industry?:DemoIndustry; demoLabel?:string; partnerInterest?:boolean;
+}) {
   const [pending, setPending] = useState(false);
   const [problem, setProblem] = useState("");
   const [reference, setReference] = useState("");
@@ -68,8 +71,10 @@ export function InquiryForm({ initialService }: { initialService?: string }) {
   </div>;
 
   return <form className="form-card" action="/api/inquiries" method="post" onSubmit={handleSubmit} aria-busy={pending}>
-    <h2>Send an inquiry</h2>
-    <p className="form-context">Your name, email, and a short project description are enough to get started.</p>
+    <h2>{partnerInterest ? "Ask about becoming a referral partner" : "Send an inquiry"}</h2>
+    <p className="form-context">{partnerInterest ? "Tell us who you work with and the kinds of businesses you might introduce." : demoLabel ? `You came from our ${demoLabel} demo. Tell us what you’d like for your business.` : "Your name, email, and a short project description are enough to get started."}</p>
+    {industry && <input type="hidden" name="industry" value={industry} />}
+    {partnerInterest && <input type="hidden" name="intent" value="partner" />}
     <p className={problem ? "form-alert" : "sr-only"} role="alert" tabIndex={-1} ref={errorBox}>{problem}</p>
     <fieldset disabled={pending}>
       <legend className="sr-only">Consultation request</legend>
@@ -77,7 +82,7 @@ export function InquiryForm({ initialService }: { initialService?: string }) {
         <Field label="Name" id="name" autoComplete="name" required maxLength={100} error={errors.name?.[0]} />
         <Field label="Email" id="email" type="email" autoComplete="email" required maxLength={254} error={errors.email?.[0]} />
         <div className="field form-span">
-          <label htmlFor="description">What would you like help with?</label>
+          <label htmlFor="description">{partnerInterest ? "Tell us about your work" : "What would you like help with?"}</label>
           <textarea id="description" name="description" required minLength={20} maxLength={3000} rows={5} placeholder="Tell us what you’re working on or what needs fixing." aria-invalid={!!errors.description} aria-describedby={errors.description ? "description-error" : undefined} />
           {errors.description && <p id="description-error" className="field-error">{errors.description[0]}</p>}
         </div>
@@ -109,7 +114,7 @@ export function InquiryForm({ initialService }: { initialService?: string }) {
       <div className="form-honeypot" aria-hidden="true"><label htmlFor="faxNumber">Leave this field blank</label><input name="faxNumber" id="faxNumber" tabIndex={-1} autoComplete="off" /></div>
       <button className="button button-dark form-submit" type="submit">{pending ? "Sending inquiry…" : "Send Inquiry"}</button>
     </fieldset>
-    <p className="fine-print">We’ll use your details to respond to your inquiry.</p>
+    <p className="fine-print">We’ll use your details to respond to your inquiry. If you arrived through a partner link, we may record the introduction.</p>
     <noscript><p className="fine-print">Enable JavaScript to submit the consultation form.</p></noscript>
   </form>;
 }

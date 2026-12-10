@@ -2,6 +2,8 @@ import { randomUUID } from "node:crypto";
 import { appendFile, mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
+import { cookies } from "next/headers";
+import { decodeReferral, referralCookie, studioTransport } from "@/lib/referral-attribution";
 import { inquirySchema } from "@/lib/inquiry";
 
 export const runtime = "nodejs";
@@ -62,6 +64,20 @@ function error(message: string, status: number, headers?: HeadersInit) {
 }
 
 async function deliver(record: Record<string, unknown>) {
+  const studio = studioTransport();
+  if (studio) {
+    try {
+      const response = await fetch(studio.url,{
+        method:"POST", headers:{"Content-Type":"application/json",Authorization:"Bearer "+studio.token},
+        body:JSON.stringify(record), signal:AbortSignal.timeout(5500), redirect:"error", cache:"no-store",
+      });
+      if (!response.ok || (await response.json()).accepted!==true) throw new Error("Studio did not acknowledge inquiry");
+      return;
+    } catch {
+      if (!process.env.INQUIRY_WEBHOOK_URL) throw new Error("Studio delivery unavailable");
+      console.warn("Studio inquiry sent to fallback",{reference:record.reference});
+    }
+  }
   const webhook = process.env.INQUIRY_WEBHOOK_URL;
   if (webhook) {
     const url = new URL(webhook);
@@ -117,7 +133,11 @@ export async function POST(request: Request) {
 
   const reference = randomUUID();
   try {
-    await deliver({ reference, receivedAt: new Date().toISOString(), ...inquiry });
+    const attribution = inquiry.intent==="partner" ? undefined : decodeReferral((await cookies()).get(referralCookie)?.value);
+    await deliver({ reference, receivedAt: new Date().toISOString(), ...inquiry,
+      ...(inquiry.industry ? {sourceRoute:"/demos/"+inquiry.industry} : inquiry.intent==="partner" ? {sourceRoute:"/partners"} : {}),
+      ...attribution,
+    });
   } catch {
     console.error("Inquiry delivery failed", { reference });
     return error("We couldn’t deliver your inquiry. Your details are still on this page. Please try again later.", 503);
