@@ -11,10 +11,10 @@ export const metadata: Metadata = { title: "Contact / Get a Quote", description:
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ service?: string | string[]; demo?: string | string[]; intent?: string | string[] }> }) {
   const { service, demo, intent } = await searchParams;
-  const clinicProject = demo === "clinic" && intent !== "partner";
-  const industry = isDemoIndustry(demo) && demo !== "clinic" ? demo : undefined;
-  const partnerInterest = intent==="partner";
-  const initialService = services.find(({ id }) => id === service)?.id ?? (industry || clinicProject ? "websites-ecommerce" : undefined);
+  const partnerInterest = intent === "partner";
+  const industry = !partnerInterest && isDemoIndustry(demo) ? demo : undefined;
+  const clinicProject = industry === "clinic";
+  const initialService = services.find(({ id }) => id === service)?.id ?? (industry ? "websites-ecommerce" : undefined);
   const firstContact = team[0];
 
   return <>

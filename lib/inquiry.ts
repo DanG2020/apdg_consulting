@@ -26,7 +26,7 @@ export const inquirySchema = z.object({
   budget: z.union([z.enum(budgetOptions), z.literal("")], { error: "Choose a budget." }).optional().transform((value) => value || undefined),
   description: z.string().trim().min(20, "Tell us a little more about your project (at least 20 characters).").max(3000),
   startDate: z.union([z.iso.date(), z.literal("")]).optional().transform((value) => value || undefined),
-  industry: z.enum(["restaurant","retail"]).optional(),
+  industry: z.enum(["restaurant", "retail", "clinic"]).optional(),
   intent: z.literal("partner").optional(),
   faxNumber: z.string().max(200).optional(),
 });
