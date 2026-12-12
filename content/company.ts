@@ -5,15 +5,15 @@ export const company = {
   phone: "",
   serviceArea: "Greater Toronto Area & Ontario",
   supportHours: "Monday to Friday, 9 a.m.–5 p.m. Eastern, excluding Ontario public holidays",
-  description: "APDG builds websites and software, connects business tools, and provides scoped care and improvements for Ontario small and midsize businesses.",
+  description: "Websites, ecommerce, custom software, and ongoing technology support for small and midsize businesses in Ontario.",
   social: [] as { label: string; href: string }[],
 };
 
 export const navigation = [
-  { label: "Solutions", href: "/services" },
+  { label: "How We Build", href: "/process" },
   { label: "Our Work", href: "/work" },
+  { label: "Our Team", href: "/about" },
   { label: "Working With Us", href: "/pricing" },
-  { label: "About", href: "/about" },
 ];
 
 export function siteOrigin() {

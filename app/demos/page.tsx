@@ -6,8 +6,8 @@ import { demoIndustries, industryDemos } from "@/content/demos";
 import "./demo-directory.css";
 
 export const metadata: Metadata = {
-  title: "Interactive Industry Demos",
   alternates: { canonical: "/demos" },
+  title: "Interactive Industry Demos",
   description: "Explore interactive restaurant, clothing store, and clinic website concepts by APDG Consulting.",
 };
 

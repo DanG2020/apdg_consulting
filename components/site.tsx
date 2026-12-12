@@ -46,8 +46,8 @@ export function Footer() {
           <div><Wordmark /><p>Software and technology consulting for growing Ontario businesses.</p></div>
           <nav aria-label="Footer pages">
             <h2>Company</h2>
-            <Link href="/services">Solutions</Link><Link href="/pricing">Working With Us</Link>
-            <Link href="/work">Our Work</Link><Link href="/about">About APDG</Link>
+            <Link href="/services">Services</Link><Link href="/pricing">Working With Us</Link>
+            <Link href="/work">Our Work</Link><Link href="/about">Our Team</Link>
             <Link href="/process">How We Build</Link><Link href="/demos">Demos</Link><Link href="/partners">Become a Referral Partner</Link>
           </nav>
           <nav aria-label="Footer contact">

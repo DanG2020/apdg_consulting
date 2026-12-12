@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { Footer, Header } from "@/components/site";
 import { company, siteOrigin } from "@/content/company";
 import "./globals.css";
-import "./marketing.css";
 
 const origin = siteOrigin();
 const title = company.name + " | Software & Technology Consulting";

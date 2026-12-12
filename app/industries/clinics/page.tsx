@@ -6,8 +6,8 @@ import { industryDemos } from "@/content/demos";
 import "./clinic-offer.css";
 
 export const metadata: Metadata = {
-  title: "Websites & Technology for Ontario Clinics",
   alternates: { canonical: "/industries/clinics" },
+  title: "Websites & Technology for Ontario Clinics",
   description: "Websites, booking connections, and optional ongoing care for Ontario massage therapy clinics, multidisciplinary practices, and independent wellness practitioners.",
 };
 
