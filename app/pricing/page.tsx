@@ -4,83 +4,78 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, Check, Code2, Store, Workflow } from "lucide-react";
 import { team } from "@/content/team";
 import { WebsitePurchase } from "@/components/website-purchase";
-import { formatPreviewCad, getPricingPreview } from "@/content/pricing-preview";
+import { getPricingPreview } from "@/content/pricing-preview";
+import { typicalWebsiteDelivery } from "@/content/project-delivery";
+import { formatCad } from "@/lib/cad";
 import "./pricing.css";
 
-export const metadata = pageMetadata("/pricing", "Working With Us", "Compare project ownership and eligible managed launch arrangements. Ask about optional digital care and growth services.");
+export const metadata = pageMetadata("/pricing", "Pricing", "Compare two ways to pay for an APDG website, explore optional ongoing support, and request a written quote for your project.");
 
 const services = [
   {
     id: "starter", bookmarks: ["websites", "business", "store"], icon: Store,
-    title: "Websites & online stores", service: "websites-ecommerce",
-    outcome: "Give customers an easy way to get in touch or buy online.",
-    examples: "Business websites, redesigns, and Shopify stores.",
-    action: "Discuss a website or store",
+    title: "Ecommerce", service: "websites-ecommerce",
+    examples: "Online stores with the catalog, checkout, and integrations your business needs.",
+    action: "Request an ecommerce quote",
   },
   {
     id: "integration", bookmarks: ["automation", "small-fix"], icon: Workflow,
     title: "Automation & integrations", service: "integrations",
-    outcome: "Spend less time copying information between tools.",
-    examples: "Route inquiries to your CRM or automate a recurring report.",
-    action: "Discuss an automation",
+    examples: "Connect the tools you already use and reduce manual follow-up or data entry.",
+    action: "Request an automation quote",
   },
   {
     id: "custom", bookmarks: ["software", "dashboard"], icon: Code2,
     title: "Custom software", service: "custom-software",
-    outcome: "Give your team one place to do its work.",
-    examples: "Internal dashboards, client portals, and approval workflows.",
-    action: "Discuss a custom tool",
+    examples: "Internal dashboards, client portals, and applications tailored to your team.",
+    action: "Request a software quote",
   },
 ];
 
 const steps = [
-  { title: "Talk it through", description: "Tell us what’s getting in the way." },
-  { title: "Get a written quote", description: "Review the scope and cost before you decide." },
-  { title: "Launch and hand over", description: "Get a walkthrough and decide whether you’d like ongoing help." },
+  { title: "Talk it through", description: "Tell us what you’d like to change." },
+  { title: "Get a written proposal", description: "Review scope, cost, and timing before you decide." },
+  { title: "Launch and hand over", description: "Approve the site, then choose whether you’d like ongoing care." },
 ];
 
-export default function WorkingWithUsPage() {
+export default function PricingPage() {
   const adam = team[0];
   const preview = getPricingPreview();
+  const plans = [
+    {
+      name: "Managed Care", price: preview?.monthlyCare,
+      scope: "Website monitoring, key customer-journey checks, routine technical upkeep, agreed content updates, and direct support.",
+      href: "/contact?service=support", action: "Discuss Managed Care",
+    },
+    {
+      id: "improvement", name: "Growth Partner", price: preview?.growthPartner,
+      scope: "Managed Care plus analytics, reviewed AI-assisted insights, local search support, and agreed website improvements.",
+      href: "/contact?service=analytics-ai", action: "Discuss growth support",
+    },
+    {
+      name: "Marketing & Content", price: preview?.marketingContent,
+      scope: "Content planning, social media assistance, approved publishing, and campaign support within an agreed scope.",
+      href: "/contact?service=analytics-ai", action: "Discuss content and campaigns",
+    },
+  ];
 
   return (
     <div className="working-page">
       <div className="working-start">
         <section className="working-hero" aria-labelledby="working-title">
-          <p className="working-label">Working with us</p>
-          <h1 id="working-title">Build what your business needs next.</h1>
-          <p className="working-intro">We build websites, connect your tools, and develop custom software. Start with a written scope and quote, then choose whether you’d like support after launch.</p>
+          <p className="working-label">Pricing</p>
+          <h1 id="working-title">One great website. Two ways to get started.</h1>
+          <p className="working-intro">Pay for the build as a project or spread the cost with Managed Launch. Every website starts with a written scope and quote.</p>
           <div className="working-actions">
-            <Link href="/contact" className="button button-dark">Discuss Your Project <ArrowRight size={17} aria-hidden="true" /></Link>
-            <a href="#website-purchase">Compare website options <ArrowDown size={16} aria-hidden="true" /></a>
+            <a href="#website-purchase" className="button button-dark">Compare website options <ArrowDown size={17} aria-hidden="true" /></a>
+            <Link href="/contact">Start a Project <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
           <ul className="working-reassurance" role="list">
             <li><Check size={16} aria-hidden="true" />Free introductory call</li>
-            <li><Check size={16} aria-hidden="true" />Written scope and quote</li>
           </ul>
         </section>
 
-        <div className="working-projects working-section">
-          <WebsitePurchase />
-          <section id="projects" aria-labelledby="working-projects-title">
-            <div className="working-section-heading">
-              <h2 id="working-projects-title">What we can build for you</h2>
-              <Link className="text-link" href="/work">See our work <ArrowRight size={16} aria-hidden="true" /></Link>
-            </div>
-            <div className="working-services">
-              {services.map(({ id, bookmarks, icon: Icon, title, service, outcome, examples, action }) => (
-                <article className="working-service" id={id} key={id}>
-                  {bookmarks.map(bookmark => <span className="working-bookmark" id={bookmark} aria-hidden="true" key={bookmark} />)}
-                  <span className="working-service-icon"><Icon size={24} strokeWidth={1.7} aria-hidden="true" /></span>
-                  <h3>{title}</h3>
-                  <p className="working-outcome">{outcome}</p>
-                  <p>{examples}</p>
-                  <Link className="text-link" href={`/contact?service=${service}`}>{action} <ArrowRight size={15} aria-hidden="true" /></Link>
-                </article>
-              ))}
-            </div>
-          </section>
-        </div>
+        <div className="working-projects working-section"><WebsitePurchase preview={preview} /></div>
 
         <aside className="working-steps" aria-labelledby="working-steps-title">
           <Image className="working-architecture" src="/brand/architecture-blue-hour.webp" alt="" fill sizes="(max-width: 740px) 94vw, (max-width: 1250px) 45vw, 565px" />
@@ -94,6 +89,8 @@ export default function WorkingWithUsPage() {
                 </li>
               ))}
             </ol>
+            <p className="working-delivery"><strong>{typicalWebsiteDelivery} illustrated for a standard website.</strong> Timing confirmed during discovery.</p>
+            <Link className="text-link" href="/process#process-details">See the project timeline <ArrowRight size={15} aria-hidden="true" /></Link>
           </div>
         </aside>
       </div>
@@ -102,26 +99,37 @@ export default function WorkingWithUsPage() {
         <div className="shell working-section working-engagement-layout">
           <div>
             <h2 id="working-support-title">Optional support after launch.</h2>
-            <p>Choose the responsibilities you’d like us to handle. We’ll set out what’s included in writing.</p>
+            <p>Keep the same team for the work you’d like us to handle. We’ll agree on responsibilities and response expectations in writing.</p>
+            <p>Advertising budgets, advanced integrations, and extensive content production are quoted separately.</p>
           </div>
           <dl className="working-options">
-            <div>
-              <dt>Managed Care</dt>
-              <dd>Optional monitoring, maintenance, help when an issue comes up, and defined updates. We agree on what’s covered and how we’ll respond.</dd>
-              {preview && <dd>Proposed from {formatPreviewCad(preview.monthlyCare)}/month.</dd>}
-              <dd><Link className="text-link" href="/contact?service=support">Discuss ongoing care <ArrowRight size={15} aria-hidden="true" /></Link></dd>
-            </div>
-            <div id="improvement">
-              <dt>Growth Partner</dt>
-              <dd>Review how customers find you, where they get stuck, and which website changes are worth making.</dd>
-              {preview && <dd>Proposed {formatPreviewCad(preview.growthPartner[0])}–{formatPreviewCad(preview.growthPartner[1])}/month, depending on scope.</dd>}
-            </div>
-            <div>
-              <dt>Social and Content</dt>
-              <dd>Agree on specific content, channels, and campaign deliverables. Ecommerce, custom marketing, and software are individually quoted.</dd>
-              {preview && <dd>Proposed {formatPreviewCad(preview.socialAndContent[0])}–{formatPreviewCad(preview.socialAndContent[1])}/month, depending on deliverables.</dd>}
-            </div>
+            {plans.map(({ id, name, price, scope, href, action }) => (
+              <div id={id} key={name}>
+                <dt>{name}</dt>
+                {price !== undefined && <dd className="working-plan-price">From <strong>{formatCad(price)}</strong>/mo</dd>}
+                <dd>{scope}</dd>
+                <dd><Link className="text-link" href={href}>{action} <ArrowRight size={15} aria-hidden="true" /></Link></dd>
+              </div>
+            ))}
           </dl>
+        </div>
+      </section>
+
+      <section className="shell working-section" id="projects" aria-labelledby="working-projects-title">
+        <div className="working-section-heading">
+          <div><h2 id="working-projects-title">Projects we quote individually.</h2><p>Pricing depends on what you need the system to do.</p></div>
+          <Link className="text-link" href="/work">See our work <ArrowRight size={16} aria-hidden="true" /></Link>
+        </div>
+        <div className="working-services">
+          {services.map(({ id, bookmarks, icon: Icon, title, service, examples, action }) => (
+            <article className="working-service" id={id} key={id}>
+              {bookmarks.map(bookmark => <span className="working-bookmark" id={bookmark} aria-hidden="true" key={bookmark} />)}
+              <span className="working-service-icon"><Icon size={24} strokeWidth={1.7} aria-hidden="true" /></span>
+              <h3>{title}</h3>
+              <p>{examples}</p>
+              <Link className="text-link" href={"/contact?service=" + service}>{action} <ArrowRight size={15} aria-hidden="true" /></Link>
+            </article>
+          ))}
         </div>
       </section>
 

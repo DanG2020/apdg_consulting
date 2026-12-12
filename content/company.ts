@@ -10,10 +10,10 @@ export const company = {
 };
 
 export const navigation = [
-  { label: "How We Build", href: "/process" },
+  { label: "Services", href: "/services" },
   { label: "Our Work", href: "/work" },
+  { label: "Pricing", href: "/pricing" },
   { label: "Our Team", href: "/about" },
-  { label: "Working With Us", href: "/pricing" },
 ];
 
 export function siteOrigin() {
