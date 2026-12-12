@@ -223,6 +223,13 @@
 }
 .clinic-text-button:hover { color: var(--clinic-ink); }
 
+.clinic-demo-team { border-block-start: 1px solid var(--clinic-line); padding-block: clamp(2.25rem, 5vw, 4rem); }
+.clinic-demo-profiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem clamp(1rem, 5vw, 3rem); }
+.clinic-demo-profiles article { border-block-start: 1px solid var(--clinic-line); padding-block-start: .85rem; }
+.clinic-demo-profiles p { max-width: 43ch; margin-block-start: .4rem; }
+.clinic-profile-link { display: inline-flex; min-height: 2.75rem; align-items: center; margin-block-start: .2rem; color: var(--clinic-green); font-weight: 680; text-decoration: underline; text-underline-offset: .25em; }
+.clinic-profile-link:hover { color: var(--clinic-ink); }
+
 .clinic-questions {
   background: var(--clinic-wash);
   border-block: 1px solid var(--clinic-line);
@@ -268,7 +275,7 @@
   .clinic-hero-photo { min-height: 0; aspect-ratio: 1.65; }
   .clinic-hero h1 { font-size: clamp(3.65rem, 13vw, 5.25rem); }
   .clinic-hero-intro { margin-block: 1rem 1.2rem; }
-  .clinic-booking, .clinic-section-intro, .clinic-questions-inner { grid-template-columns: minmax(0, 1fr); }
+  .clinic-booking, .clinic-section-intro, .clinic-demo-profiles, .clinic-questions-inner { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 375px) {

@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowRight, Blocks, Code2, LifeBuoy, Store } from "lucide-react";
+import { ArrowDownRight, ArrowRight, ChartNoAxesColumn, Layers3, ShieldCheck, Workflow } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { BendpointProject } from "@/components/bendpoint-project";
@@ -6,11 +6,11 @@ import { ProjectCallout, TextLink } from "@/components/site";
 import { TeamPortrait } from "@/components/team-portrait";
 import { team } from "@/content/team";
 
-const starts = [
-  { title: "Websites & Ecommerce", description: "Give customers a place to find you, get in touch, and buy online.", href: "/pricing#starter", icon: Store },
-  { title: "Custom Software", description: "Build a portal, dashboard, or backend around the way your team works.", href: "/pricing#custom", icon: Code2 },
-  { title: "Integrations & AI", description: "Connect your apps, automate routine work, and turn data into reports.", href: "/pricing#integration", icon: Blocks },
-  { title: "Ongoing Technology Support", description: "Get maintenance, improvements, and technical advice as you grow.", href: "/pricing#support", icon: LifeBuoy },
+const capabilities = [
+  { title: "Build", description: "Launch a website, online store, or custom tool that works with your existing systems.", href: "/pricing#projects", icon: Layers3 },
+  { title: "Care", description: "Keep your website and systems reliable with agreed checks, maintenance, and help when issues come up.", href: "/pricing#support", icon: ShieldCheck },
+  { title: "Grow", description: "Use analytics to see where customers get stuck and choose practical improvements. Add marketing help when you need it.", href: "/pricing#improvement", icon: ChartNoAxesColumn },
+  { title: "Automate", description: "Connect the tools you use and take repetitive admin work off your team’s plate.", href: "/pricing#integration", icon: Workflow },
 ];
 
 export default function HomePage() {
@@ -31,16 +31,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="studio-services">
+      <section className="studio-services" aria-labelledby="home-capabilities">
         <div className="shell section studio-services-inner">
           <div>
-            <p className="eyebrow">Services</p>
-            <h2>Start with what you need.</h2>
-            <p>Start with a fixed-scope project. Keep a direct line to the team for changes and support when you need it.</p>
+            <h2 id="home-capabilities">A team you can keep working with.</h2>
+            <p>Start with a project that solves a real problem. Keep the same team after launch for optional care, a better customer experience, and changes that give your team time back.</p>
             <TextLink href="/pricing">See how we work together</TextLink>
           </div>
           <div className="studio-services-list">
-            {starts.map(({ title, description, href, icon: Icon }) => (
+            {capabilities.map(({ title, description, href, icon: Icon }) => (
               <Link href={href} key={title}>
                 <Icon size={22} strokeWidth={1.65} aria-hidden="true" />
                 <div><h3>{title}</h3><p>{description}</p></div>
@@ -64,6 +63,13 @@ export default function HomePage() {
       <section className="shell section selected-work" aria-labelledby="home-examples">
         <div className="section-head"><div><p className="eyebrow">Our work</p><h2 id="home-examples">See what we build.</h2></div><TextLink href="/work">Explore Our Work</TextLink></div>
         <BendpointProject compact />
+        <div className="home-industries-note">
+          <div>
+            <h3>See how this works across industries</h3>
+            <p>From trades and professional services to retail, ecommerce, restaurants, wellness, and wholesale distribution.</p>
+          </div>
+          <TextLink href="/demos">Explore Industry Demos <ArrowRight size={16} aria-hidden="true" /></TextLink>
+        </div>
       </section>
 
       <section className="shell section team-showcase" aria-labelledby="home-team">

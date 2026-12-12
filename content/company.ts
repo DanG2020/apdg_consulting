@@ -10,7 +10,6 @@ export const company = {
 };
 
 export const navigation = [
-  { label: "Home", href: "/" },
   { label: "How We Build", href: "/process" },
   { label: "Our Work", href: "/work" },
   { label: "Our Team", href: "/about" },

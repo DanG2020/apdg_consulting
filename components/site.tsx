@@ -54,6 +54,7 @@ export function Footer() {
             <h2>Get in touch</h2>
             <Link href="/contact">Contact / Get a quote</Link>
             <Link href="/pricing#support">Ongoing support</Link>
+            <Link href="/industries/clinics">Solutions for Clinics</Link>
             {company.email && <a href={`mailto:${company.email}`}>{company.email}</a>}
             {company.phone && <a href={`tel:${company.phone}`}>{company.phone}</a>}
             {company.social.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}

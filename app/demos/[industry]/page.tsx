@@ -1,13 +1,20 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { DemoExperience } from "@/components/demo-experience";
 import { ClinicDemo } from "@/components/clinic-demo";
-import { demoIndustries, industryDemos, isDemoIndustry } from "@/content/demos";
+import { demoIndustries, industryDemos, isDemoIndustry, type DemoIndustry } from "@/content/demos";
 import "../demo-shell.css";
 
 type IndustryPageProps = { params: Promise<{ industry: string }> };
+
+const experiences = {
+  restaurant: (projectHref) => <DemoExperience industry="restaurant" projectHref={projectHref} />,
+  retail: (projectHref) => <DemoExperience industry="retail" projectHref={projectHref} />,
+  clinic: (projectHref) => <ClinicDemo projectHref={projectHref} />,
+} satisfies Record<DemoIndustry, (projectHref: string) => ReactNode>;
 
 export const dynamicParams = false;
 
@@ -42,6 +49,6 @@ export default async function IndustryDemoPage({ params }: IndustryPageProps) {
         </Link>
       </div>
     </aside>
-    {industry === "clinic" ? <ClinicDemo projectHref={projectHref} /> : <DemoExperience industry={industry} projectHref={projectHref} />}
+    {experiences[industry](projectHref)}
   </div>;
 }

@@ -246,6 +246,10 @@ p { color: var(--body); }
 .home-build-band :focus-visible { outline-color: #adc4ff; }
 
 .selected-work .section-head { margin-bottom: 1.55rem; }
+.home-industries-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .45rem 2rem; margin-block-start: 1.4rem; padding: clamp(1rem, 2.4vw, 1.55rem); border-inline-start: 2px solid #9baedb; background: #edf2fa; }
+.home-industries-note p { margin-block-start: .3rem; }
+.home-industries-note .text-link { min-height: 2.75rem; }
+.home-industries-note svg { flex: none; }
 .selected-work .bendpoint-image { min-height: clamp(18rem, 32vw, 26rem); }
 .studio-services-list > a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .8rem; border-block-end: 1px solid var(--line-dark); padding: 1.12rem .15rem; }
 .studio-services-list svg { color: var(--brand); flex: 0 0 auto; transition: translate .2s ease; }

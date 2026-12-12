@@ -9,11 +9,11 @@ import { team } from "@/content/team";
 
 export const metadata: Metadata = { title: "Contact / Get a Quote", description: "Request a free consultation for your website, software, ecommerce, or integration project in Ontario." };
 
-export default async function ContactPage({ searchParams }: { searchParams: Promise<{ service?: string | string[]; demo?: string | string[]; intent?: string | string[] }> }) {
-  const { service, demo, intent } = await searchParams;
+export default async function ContactPage({ searchParams }: { searchParams: Promise<{ service?: string | string[]; demo?: string | string[]; for?: string | string[]; intent?: string | string[] }> }) {
+  const { service, demo, for: audience, intent } = await searchParams;
   const partnerInterest = intent === "partner";
   const industry = !partnerInterest && isDemoIndustry(demo) ? demo : undefined;
-  const clinicProject = industry === "clinic";
+  const clinicProject = industry === "clinic" || (!partnerInterest && !industry && audience === "clinic");
   const initialService = services.find(({ id }) => id === service)?.id ?? (industry ? "websites-ecommerce" : undefined);
   const firstContact = team[0];
 
@@ -23,8 +23,8 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         <div>
           <p className="eyebrow">Contact APDG</p>
           {clinicProject ? <>
-            <h1>Let’s talk about your clinic website.</h1>
-            <p className="intro-copy">Tell us about your practice’s website or booking setup. Please keep patient details and medical information out of your message.</p>
+            <h1>{industry === "clinic" ? "Let’s talk about your clinic website." : "Let’s talk about your clinic project."}</h1>
+            <p className="intro-copy">Tell us about your practice’s website or booking setup.</p>
           </> : <>
             <h1>{initialService === "support" ? "Tell us what needs attention." : "Let’s talk about what you need."}</h1>
             <p className="intro-copy">Tell us what you’re trying to improve. We’ll clarify the scope and let you know what a first step could look like.</p>
@@ -37,7 +37,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
           {company.email && <p><a className="text-link" href={`mailto:${company.email}`}>{company.email}</a></p>}
           {company.phone && <p><a className="text-link" href={`tel:${company.phone}`}>{company.phone}</a></p>}
         </div>
-        <InquiryForm initialService={initialService} industry={industry} demoLabel={industry ? industryDemos[industry].industry : undefined} partnerInterest={partnerInterest} />
+        <InquiryForm initialService={initialService} industry={industry} demoLabel={industry ? industryDemos[industry].industry : undefined} partnerInterest={partnerInterest} clinicProject={clinicProject} />
       </div>
     </div>
   </>;

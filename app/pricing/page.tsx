@@ -7,14 +7,14 @@ import "./pricing.css";
 
 export const metadata: Metadata = {
   title: "Working With Us",
-  description: "Build a website, automate work, or develop software with APDG Consulting. Start with a free conversation and get a written scope and quote.",
+  description: "Work with APDG Consulting on a scoped project, optional technical care, or ongoing improvements. Get a written scope and quote after an introductory call.",
 };
 
 const services = [
   {
     id: "starter", bookmarks: ["websites", "business", "store"], icon: Store,
     title: "Websites & online stores", service: "websites-ecommerce",
-    outcome: "Turn more visits into inquiries and orders.",
+    outcome: "Give customers an easy way to get in touch or buy online.",
     examples: "Business websites, redesigns, and Shopify stores.",
     action: "Discuss a website or store",
   },
@@ -37,7 +37,7 @@ const services = [
 const steps = [
   { title: "Talk it through", description: "Tell us what’s getting in the way." },
   { title: "Get a written quote", description: "Review the scope and cost before you decide." },
-  { title: "Build and hand over", description: "Get a walkthrough so your team can take it from there." },
+  { title: "Launch and hand over", description: "Get a walkthrough and decide whether you’d like ongoing help." },
 ];
 
 export default function WorkingWithUsPage() {
@@ -49,7 +49,7 @@ export default function WorkingWithUsPage() {
         <section className="working-hero" aria-labelledby="working-title">
           <p className="working-label">Working with us</p>
           <h1 id="working-title">Build what your business needs next.</h1>
-          <p className="working-intro">We build websites, connect the tools you already use, and create software around the way your team works.</p>
+          <p className="working-intro">We build websites, connect your tools, and develop custom software. Start with a written scope and quote, then choose whether you’d like support after launch.</p>
           <div className="working-actions">
             <Link href="/contact" className="button button-dark">Discuss Your Project <ArrowRight size={17} aria-hidden="true" /></Link>
             <a href="#projects">Explore services <ArrowDown size={16} aria-hidden="true" /></a>
@@ -97,16 +97,23 @@ export default function WorkingWithUsPage() {
 
       <section className="working-engagements" id="support" aria-labelledby="working-support-title">
         <div className="shell working-section working-engagement-layout">
-          <h2 id="working-support-title">One project or a team you can keep working with.</h2>
+          <div>
+            <h2 id="working-support-title">Three ways to work together.</h2>
+            <p>We tailor the quote to the work you need. You’ll see what’s included before you decide.</p>
+          </div>
           <dl className="working-options">
             <div>
-              <dt>One-time build</dt>
-              <dd>Agree on the scope and handover up front. Ask about flexible payments for eligible projects.</dd>
+              <dt>One-time project</dt>
+              <dd>A website, online store, or software build with an agreed quote, clear deliverables, and a handover.</dd>
             </div>
             <div>
-              <dt>Optional ongoing support</dt>
-              <dd>Keep the same team for agreed monitoring, maintenance, updates, and future improvements.</dd>
-              <dd><Link className="text-link" href="/contact?service=support">Discuss ongoing support <ArrowRight size={15} aria-hidden="true" /></Link></dd>
+              <dt>Ongoing care</dt>
+              <dd>Optional monitoring, maintenance, help when an issue comes up, and defined updates. We agree on what’s covered and how we’ll respond.</dd>
+              <dd><Link className="text-link" href="/contact?service=support">Discuss ongoing care <ArrowRight size={15} aria-hidden="true" /></Link></dd>
+            </div>
+            <div id="improvement">
+              <dt>Continuous improvement</dt>
+              <dd>Optional analytics and marketing support, such as reviewing how customers find you or improving key website pages. Where the data and tools support it, we can scope AI-assisted summaries and check them against the source data.</dd>
             </div>
           </dl>
         </div>

@@ -16,8 +16,8 @@ function Field({ label, error, id, ...props }: InputHTMLAttributes<HTMLInputElem
   </div>;
 }
 
-export function InquiryForm({ initialService, industry, demoLabel, partnerInterest = false }: {
-  initialService?:string; industry?:DemoIndustry; demoLabel?:string; partnerInterest?:boolean;
+export function InquiryForm({ initialService, industry, demoLabel, partnerInterest = false, clinicProject = false }: {
+  initialService?:string; industry?:DemoIndustry; demoLabel?:string; partnerInterest?:boolean; clinicProject?:boolean;
 }) {
   const [pending, setPending] = useState(false);
   const [problem, setProblem] = useState("");
@@ -66,6 +66,8 @@ export function InquiryForm({ initialService, industry, demoLabel, partnerIntere
     }
   }
 
+  const descriptionHelp = [clinicProject && "clinic-inquiry-privacy", errors.description && "description-error"].filter(Boolean).join(" ") || undefined;
+
   if (reference) return <div className="form-card form-confirmation" tabIndex={-1} ref={confirmation}>
     <CheckCircle2 size={35} aria-hidden="true" /><h2>Inquiry received</h2><p>{partnerInterest ? "Thank you for your interest in partnering with APDG." : "Thank you for telling us about your project."}</p><p className="fine-print">Reference {reference}</p>
   </div>;
@@ -83,7 +85,8 @@ export function InquiryForm({ initialService, industry, demoLabel, partnerIntere
         <Field label="Email" id="email" type="email" autoComplete="email" required maxLength={254} error={errors.email?.[0]} />
         <div className="field form-span">
           <label htmlFor="description">{partnerInterest ? "Tell us about your work" : "What would you like help with?"}</label>
-          <textarea id="description" name="description" required minLength={20} maxLength={3000} rows={5} placeholder={partnerInterest ? "For example, I advise independent retailers on their day-to-day operations." : "Tell us what you’re working on or what needs fixing."} aria-invalid={!!errors.description} aria-describedby={errors.description ? "description-error" : undefined} />
+          {clinicProject && <p className="fine-print" id="clinic-inquiry-privacy">Send business details only. Keep patient and medical information out of your message.</p>}
+          <textarea id="description" name="description" required minLength={20} maxLength={3000} rows={5} placeholder={partnerInterest ? "For example, I advise independent retailers on their day-to-day operations." : "Tell us what you’re working on or what needs fixing."} aria-invalid={!!errors.description} aria-describedby={descriptionHelp} />
           {errors.description && <p id="description-error" className="field-error">{errors.description[0]}</p>}
         </div>
       </div>

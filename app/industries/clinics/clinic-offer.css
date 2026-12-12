@@ -1,0 +1,170 @@
+.clinic-offer {
+  background: var(--paper);
+}
+
+.clinic-offer-hero {
+  --clinic-offer-gutter: max(2.5rem, (100% - 1190px) / 2);
+  display: grid;
+  grid-template-columns: var(--clinic-offer-gutter) minmax(0, 1fr) minmax(0, .96fr) var(--clinic-offer-gutter);
+  background: var(--ink-deep);
+  color: var(--white);
+}
+
+.clinic-offer-hero-copy {
+  grid-column: 2;
+  align-self: center;
+  padding-block: clamp(3.3rem, 7.2vw, 6.85rem);
+  padding-inline-end: clamp(1.5rem, 5vw, 5rem);
+}
+
+.clinic-offer-kicker {
+  margin-block-end: .9rem;
+  color: #c1ceff;
+  font-size: .94rem;
+  font-weight: 670;
+}
+
+.clinic-offer-hero h1 {
+  max-width: 13ch;
+  font: 725 clamp(3rem, 5.55vw, 5.15rem)/.99 var(--display);
+  letter-spacing: -.063em;
+}
+
+.clinic-offer-intro {
+  max-width: 40ch;
+  margin-block-start: 1.1rem;
+  color: #e2eafa;
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  line-height: 1.55;
+}
+
+.clinic-offer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem 1.2rem;
+  margin-block-start: 1.6rem;
+}
+
+.clinic-offer-hero :focus-visible { outline-color: #c1ceff; }
+
+.clinic-offer-demo-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  width: fit-content;
+  color: #edf2ff;
+  font-size: .94rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: #9aaed5;
+  text-underline-offset: .27em;
+}
+
+.clinic-offer-demo-link:hover { color: var(--white); text-decoration-color: currentColor; }
+
+.clinic-offer-photo {
+  position: relative;
+  grid-column: 3 / -1;
+  background: #b7a584;
+}
+
+.clinic-offer-photo img { object-fit: cover; object-position: 54% 53%; }
+
+.clinic-offer-section { padding-block: clamp(2.75rem, 5.6vw, 5.35rem); }
+.clinic-offer-section h2 { font-size: clamp(2rem, 4.1vw, 3.55rem); }
+
+.clinic-offer-section-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .82fr);
+  align-items: end;
+  gap: .85rem clamp(1.5rem, 7vw, 6.5rem);
+}
+
+.clinic-offer-section-intro h2 { max-width: 19ch; }
+.clinic-offer-section-intro p { max-width: 44ch; }
+
+.clinic-offer-phases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.1rem, 3vw, 2.5rem);
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.clinic-offer-phases li { border-block-start: 1px solid var(--line-dark); padding-block-start: 1.05rem; }
+
+.clinic-offer-phase-label {
+  display: flex;
+  align-items: baseline;
+  gap: .65rem;
+  margin-block-end: .55rem;
+}
+
+.clinic-offer-phase-label span {
+  color: var(--brand);
+  font-size: .79rem;
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+}
+
+.clinic-offer-phase-label h3 {
+  font: 720 clamp(1.42rem, 2vw, 1.85rem)/1.13 var(--display);
+  letter-spacing: -.035em;
+}
+
+.clinic-offer-outcome {
+  margin-block-end: .25rem;
+  color: var(--ink);
+  font-weight: 660;
+  text-wrap: pretty;
+}
+
+.clinic-offer-insights { border-block: 1px solid var(--line); background: #edf2fa; }
+
+.clinic-offer-insights-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem clamp(2rem, 8vw, 7.5rem);
+}
+
+.clinic-offer-insights-layout h2 { max-width: 17ch; }
+.clinic-offer-insights-layout p { max-width: 47ch; margin-block-start: .75rem; }
+
+.clinic-offer-report { border-inline-start: 2px solid #9caedd; padding-inline-start: clamp(.95rem, 2.7vw, 2rem); }
+.clinic-offer-report h3 { margin-block-end: .45rem; }
+.clinic-offer-report dl { margin: 0; }
+.clinic-offer-report dl > div { border-block-end: 1px solid #cbd5e5; padding-block: .6rem; }
+.clinic-offer-report dl > div:last-child { padding-block-end: 0; border-block-end: 0; }
+.clinic-offer-report dt { font-weight: 670; }
+.clinic-offer-report dd { margin: 0; color: var(--body); font-size: .94rem; }
+
+.clinic-offer-close {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.clinic-offer-close p { max-width: 56ch; margin-block-start: .7rem; }
+.clinic-offer-actions svg, .clinic-offer-close svg { flex: none; }
+
+@media (max-width: 950px) {
+  .clinic-offer-hero { --clinic-offer-gutter: 1.65rem; }
+  .clinic-offer-actions { column-gap: .85rem; }
+}
+
+@media (max-width: 760px) {
+  .clinic-offer-hero,
+  .clinic-offer-section-intro,
+  .clinic-offer-phases,
+  .clinic-offer-insights-layout { grid-template-columns: minmax(0, 1fr); }
+  .clinic-offer-hero-copy { grid-column: 1; padding: 2.65rem 1.125rem 2rem; }
+  .clinic-offer-hero h1 { font-size: clamp(2.65rem, 8.25vw, 4.2rem); }
+  .clinic-offer-photo { grid-column: 1; aspect-ratio: 1.8; }
+  .clinic-offer-section-intro p { max-width: 55ch; }
+  .clinic-offer-phases { margin-block-start: 1.35rem; }
+}

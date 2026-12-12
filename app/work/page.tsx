@@ -25,8 +25,9 @@ export default function WorkPage() {
       <header className="work-demo-heading">
         <h2>Interactive demos</h2>
         <p>Try the workflows using fictional businesses and sample data.</p>
-        <nav aria-label="Browse interactive demos">
+        <nav aria-label="Explore demos and industry solutions">
           <Link href="/demos">Industry Website Demos</Link>
+          <Link href="/industries/clinics">Solutions for Clinics</Link>
           <a href="#fashion">Storefront</a>
           <a href="#wholesale">Order review</a>
           <a href="#analytics">Reporting</a>
