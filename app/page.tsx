@@ -1,20 +1,17 @@
-import { ArrowDownRight, ArrowRight, ChartNoAxesColumn, Layers3, ShieldCheck, Workflow } from "lucide-react";
-import type { Metadata } from "next";
+import { ArrowDownRight, ArrowRight, BarChart3, CircleHelp, Store, Workflow } from "lucide-react";
+import { pageMetadata } from "@/lib/page-metadata";
 import Image from "next/image";
 import Link from "next/link";
 import { BendpointProject } from "@/components/bendpoint-project";
 import { ProjectCallout, TextLink } from "@/components/site";
 import { TeamPortrait } from "@/components/team-portrait";
+import { WebsitePreviews } from "@/components/website-previews";
+import { capabilities } from "@/content/capabilities";
 import { team } from "@/content/team";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata = pageMetadata("/", "Websites, Software & Digital Care", "APDG Consulting builds websites, manages digital presence, and helps Ontario small and midsize businesses with growth, software, and automation.");
 
-const capabilities = [
-  { title: "Build", description: "Launch a website, online store, or custom tool that works with your existing systems.", href: "/pricing#projects", icon: Layers3 },
-  { title: "Care", description: "Keep your website and systems reliable with agreed checks, maintenance, and help when issues come up.", href: "/pricing#support", icon: ShieldCheck },
-  { title: "Grow", description: "Use analytics to see where customers get stuck and choose practical improvements. Add marketing help when you need it.", href: "/pricing#improvement", icon: ChartNoAxesColumn },
-  { title: "Automate", description: "Connect the tools you use and take repetitive admin work off your team’s plate.", href: "/pricing#integration", icon: Workflow },
-];
+const capabilityIcons = { store: Store, support: CircleHelp, chart: BarChart3, workflow: Workflow };
 
 export default function HomePage() {
   return (
@@ -38,17 +35,18 @@ export default function HomePage() {
         <div className="shell section studio-services-inner">
           <div>
             <h2 id="home-capabilities">A team you can keep working with.</h2>
-            <p>Start with a project that solves a real problem. Keep the same team after launch for optional care, a better customer experience, and changes that give your team time back.</p>
+            <p>Start with a website, store, or workflow. Keep the same team for optional care and practical improvements after launch.</p>
             <TextLink href="/pricing">See how we work together</TextLink>
           </div>
           <div className="studio-services-list">
-            {capabilities.map(({ title, description, href, icon: Icon }) => (
-              <Link href={href} key={title}>
+            {capabilities.map(({ id, title, summary, icon }) => {
+              const Icon = capabilityIcons[icon];
+              return <Link href={"/services#" + id} key={id}>
                 <Icon size={22} strokeWidth={1.65} aria-hidden="true" />
-                <div><h3>{title}</h3><p>{description}</p></div>
+                <div><h3>{title}</h3><p>{summary}</p></div>
                 <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-            ))}
+              </Link>;
+            })}
           </div>
         </div>
       </section>
@@ -66,13 +64,7 @@ export default function HomePage() {
       <section className="shell section selected-work" aria-labelledby="home-examples">
         <div className="section-head"><div><p className="eyebrow">Our work</p><h2 id="home-examples">See what we build.</h2></div><TextLink href="/work">Explore Our Work</TextLink></div>
         <BendpointProject compact />
-        <div className="home-industries-note">
-          <div>
-            <h3>See how this works across industries</h3>
-            <p>From trades and professional services to retail, ecommerce, restaurants, wellness, and wholesale distribution.</p>
-          </div>
-          <TextLink href="/demos">Explore Industry Demos <ArrowRight size={16} aria-hidden="true" /></TextLink>
-        </div>
+        <WebsitePreviews />
       </section>
 
       <section className="shell section team-showcase" aria-labelledby="home-team">

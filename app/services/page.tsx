@@ -1,29 +1,35 @@
-import type { Metadata } from "next";
-import { Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { PageIntro, ProjectCallout, ServiceIcon, TextLink } from "@/components/site";
-import { services } from "@/content/services";
+import { capabilities } from "@/content/capabilities";
+import { pageMetadata } from "@/lib/page-metadata";
+import "./services.css";
 
-export const metadata: Metadata = { alternates: { canonical: "/services" }, title: "Services", description: "Explore websites, ecommerce, software, integrations, analytics, security reviews, and ongoing technology support." };
+export const metadata = pageMetadata("/services", "Services", "Websites, managed care, marketing and growth, and custom business systems for Ontario small and midsize businesses.");
 
 export default function ServicesPage() {
   return <>
-    <PageIntro label="Services" title="Start with what you need to improve.">Sell online, cut manual work, or get reliable support for the tools you already use. We’ll define what to deliver before work begins.</PageIntro>
+    <PageIntro label="Services" title="Start with what you need to improve.">Build a better website, get help looking after it, or connect the tools your team uses every day.</PageIntro>
     <div className="shell section service-layout">
       <nav className="service-index" aria-label="In this section">
         <p className="eyebrow">Explore services</p>
-        {services.map((service) => <a href={`#${service.id}`} key={service.id}>{service.title}</a>)}
+        {capabilities.map(({ id, title }) => <a href={"#" + id} key={id}>{title}</a>)}
       </nav>
       <div className="service-details">
-        {services.map((service) => <section className="service-detail" id={service.id} key={service.id}>
-          <ServiceIcon icon={service.icon} />
-          <h2>{service.title}</h2><p>{service.summary}</p><p>{service.description}</p>
-          <ul className="check-list">{service.items.map((item) => <li key={item}><Check size={16} aria-hidden="true" />{item}</li>)}</ul>
-          <div className="service-example"><h3>Example use case</h3><p>{service.example}</p></div>
-          <p className="service-scope"><strong>What you get</strong><br />{service.deliverable}</p>
-          <TextLink href={service.id === "support" ? "/pricing#support" : `/contact?service=${service.id}`}>
-            {service.id === "support" ? "Explore ongoing support" : "Discuss this service"}
-          </TextLink>
-        </section>)}
+        {capabilities.map(({ id, title, icon, summary, examples, outcome, link, inquiry }) => (
+          <section className="service-detail capability-detail" id={id} key={id}>
+            {id === "support" && <span id="security" />}
+            {id === "integrations" && <span id="custom-software" />}
+            <div className="capability-heading"><ServiceIcon icon={icon} /><h2>{title}</h2></div>
+            <p className="capability-summary">{summary}</p>
+            <ul className="check-list" role="list">{examples.map(item => <li key={item}><Check size={16} aria-hidden="true" />{item}</li>)}</ul>
+            <p>{outcome}</p>
+            <div className="capability-actions">
+              <TextLink href={link.href}>{link.label} <ArrowRight size={15} aria-hidden="true" /></TextLink>
+              <TextLink href={"/contact?service=" + id}>{inquiry}</TextLink>
+              {id === "websites-ecommerce" && <TextLink href="/contact?for=website-review">Request a website review</TextLink>}
+            </div>
+          </section>
+        ))}
       </div>
     </div>
     <ProjectCallout />

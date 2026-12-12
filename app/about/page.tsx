@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { Action, TextLink } from "@/components/site";
 import { TeamPortrait } from "@/components/team-portrait";
 import { team } from "@/content/team";
 import "../premium-editorial.css";
 
-export const metadata: Metadata = { alternates: { canonical: "/about" }, title: "Our Team", description: "Meet the Ontario team behind our software development, business consulting, and security-conscious engineering." };
+export const metadata = pageMetadata("/about", "Our Team", "Meet the Ontario team behind APDG’s software development, business consulting, and security-conscious engineering.");
 
 export default function AboutPage() {
   return <>

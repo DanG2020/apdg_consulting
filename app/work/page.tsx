@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { AnalyticsDemo } from "@/components/analytics-demo";
+import { CareDemo } from "@/components/care-demo";
 import { BendpointProject } from "@/components/bendpoint-project";
 import { OrderReviewDemo } from "@/components/order-review-demo";
 import { vintageJacket } from "@/components/project-artwork";
@@ -10,7 +11,7 @@ import { Action, ProjectCallout, TextLink } from "@/components/site";
 import { farmConcept } from "@/content/work";
 import "../premium-editorial.css";
 
-export const metadata: Metadata = { alternates: { canonical: "/work" }, title: "Our Work", description: "See the BendPoint Advisory website built by APDG, and try demos for online retail, wholesale order review, and reporting." };
+export const metadata = pageMetadata("/work", "Our Work", "See APDG’s BendPoint Advisory client project and try fictional demos for websites, order review, reporting, and managed care.", "/work/bendpoint-advisory.webp");
 
 export default function WorkPage() {
   return <>
@@ -31,6 +32,7 @@ export default function WorkPage() {
           <a href="#fashion">Storefront</a>
           <a href="#wholesale">Order review</a>
           <a href="#analytics">Reporting</a>
+          <a href="#managed-care">Managed care</a>
         </nav>
       </header>
       <section className="demo-feature" id="fashion" aria-labelledby="retail-demo-heading">
@@ -73,6 +75,16 @@ export default function WorkPage() {
           <Action href="/contact?service=analytics-ai" secondary>Discuss a Reporting Project</Action>
         </div>
         <AnalyticsDemo />
+      </section>
+
+      <section className="demo-feature managed-care-showcase" id="managed-care" aria-labelledby="care-demo-title">
+        <div className="demo-feature-copy">
+          <p className="eyebrow">Interactive example · Managed digital presence</p>
+          <h3 id="care-demo-title">A website can be up while a form is broken.</h3>
+          <p>Follow a sample quote request from a failed check to a verified recovery. For your site, we agree which journeys to check and how to handle issues.</p>
+          <Action href="/contact?service=support" secondary>Discuss Managed Care</Action>
+        </div>
+        <CareDemo />
       </section>
 
       <section className="demo-extra" id="farm">

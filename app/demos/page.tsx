@@ -1,15 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { ArrowRight } from "lucide-react";
 import { demoIndustries, industryDemos } from "@/content/demos";
 import "./demo-directory.css";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/demos" },
-  title: "Interactive Industry Demos",
-  description: "Explore interactive restaurant, clothing store, and clinic website concepts by APDG Consulting.",
-};
+export const metadata = pageMetadata("/demos", "Interactive Industry Demos", "Explore interactive restaurant, retail, and clinic website concepts by APDG Consulting.", "/demos/juniper-room.webp");
 
 export default function DemosPage() {
   return <>

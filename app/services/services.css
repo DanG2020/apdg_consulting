@@ -1,0 +1,12 @@
+.capability-detail { position: relative; padding-bottom: clamp(1.75rem, 4vw, 2.75rem); }
+.capability-detail + .capability-detail { margin-top: 2.15rem; }
+.capability-detail > span[id] { position: absolute; inset-block-start: 0; }
+.capability-heading { display: flex; align-items: center; gap: .75rem; }
+.capability-heading h2 { margin: 0; font-size: clamp(1.75rem, 3.55vw, 3rem); text-wrap: pretty; }
+.capability-summary { margin-top: .8rem; font-weight: 650; color: var(--ink); }
+.capability-actions { display: flex; flex-wrap: wrap; gap: 0 1.15rem; margin-top: .6rem; }
+.capability-actions .text-link { min-height: 44px; }
+.capability-actions .text-link svg { flex: none; }
+@media (max-width: 440px) {
+  .capability-detail .check-list { grid-template-columns: minmax(0,1fr); }
+}

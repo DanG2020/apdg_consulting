@@ -318,3 +318,6 @@
     overflow-wrap: anywhere;
   }
 }
+
+.partner-introduction { min-height: 44px; margin-top: .8rem; }
+.partner-introduction svg { flex: none; }

@@ -1,15 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { industryDemos } from "@/content/demos";
 import "./clinic-offer.css";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/industries/clinics" },
-  title: "Websites & Technology for Ontario Clinics",
-  description: "Websites, booking connections, and optional ongoing care for Ontario massage therapy clinics, multidisciplinary practices, and independent wellness practitioners.",
-};
+export const metadata = pageMetadata("/industries/clinics", "Websites & Technology for Ontario Clinics", "Websites, booking connections, and optional ongoing care for Ontario clinics and wellness practitioners.", "/demos/alderline-clinic.webp");
 
 const clinicContact = "/contact?service=websites-ecommerce&for=clinic";
 

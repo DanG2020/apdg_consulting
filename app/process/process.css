@@ -311,3 +311,9 @@ html:has(.process-page) { scroll-behavior: auto; }
   .film-finale { gap: .25rem; }
   .film-ecosystem svg { height: .5rem; }
 }
+
+.process-standard { margin-top: 1.15rem; padding-block-start: .8rem; border-top: 1px solid var(--line-dark); }
+.process-standard h3 { margin-bottom: .45rem; }
+.process-standard ul { margin: 0; padding-inline-start: 1.05rem; list-style-type: disc; }
+.process-standard li { color: var(--body); font-size: .94rem; line-height: 1.6; }
+.process-standard li + li { margin-block-start: .36rem; }

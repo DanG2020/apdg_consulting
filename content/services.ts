@@ -1,6 +1,6 @@
 export const services = [
   {
-    id: "websites-ecommerce", title: "Build a website or online store", icon: "store",
+    id: "websites-ecommerce", title: "Build or improve a website or online store", icon: "store",
     summary: "Make it easy for customers to find you, trust you, and buy from you.",
     description: "From a professional website to a complete storefront, we set up the pieces your customers use to discover, browse, and buy. We work with established platforms and show your team how to manage day-to-day changes.",
     items: ["Business websites and landing pages", "Shopify stores and storefront customization", "Product catalogues, payments and checkout", "Instagram and Meta shopping setup where eligible", "Mobile optimization and basic technical SEO", "Website redesigns and migrations"],
@@ -24,7 +24,7 @@ export const services = [
     example: "A wholesaler receives orders by email and spreadsheet. We can prepare structured orders for staff to review before importing them into their existing system.",
   },
   {
-    id: "analytics-ai", title: "Improve reporting and analytics", icon: "chart",
+    id: "analytics-ai", title: "Marketing, growth, and analytics", icon: "chart",
     summary: "See what’s happening across your business and decide what to improve.",
     description: "We bring available, verified data into a report your team can use. We can assess AI-assisted summaries against the data and tools available, with a review step before any recommendations are shared.",
     items: ["Custom reporting dashboards", "Sales and operational analytics", "Data consolidation", "AI-assisted workflow automation", "Document classification and extraction", "Internal assistants for defined tasks"],
@@ -40,7 +40,7 @@ export const services = [
     example: "A growing business needs to review who can access its internal tools and where stronger controls would help.",
   },
   {
-    id: "support", title: "Maintain and support your technology", icon: "support",
+    id: "support", title: "Managed care and technical support", icon: "support",
     summary: "Have a technical partner for maintenance, changes, and the next project.",
     description: "Keep a direct line to the team that knows your setup. We can agree on regular checks, maintenance, and updates after launch, with room to discuss larger improvements as your needs change.",
     items: ["Website maintenance and software updates", "Agreed monitoring and issue triage", "Defined content and technical updates", "Integration maintenance where scoped", "Optional reporting by separate scope", "Technology guidance and scoped improvements"],

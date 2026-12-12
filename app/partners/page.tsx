@@ -1,15 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { ArrowRight, Plus } from "lucide-react";
 import { demoIndustries, industryDemos } from "@/content/demos";
 import "./partners.css";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/partners" },
-  title: "Referral Partners",
-  description: "Introduce a business to APDG Consulting and explore how eligible referrals could earn a commission.",
-};
+export const metadata = pageMetadata("/partners", "Referral Partners", "Introduce a business to APDG Consulting and explore how eligible referrals could earn a commission.");
 
 const partnerInquiry = "/contact?intent=partner";
 const money = new Intl.NumberFormat("en-CA", {
@@ -79,6 +75,7 @@ export default function PartnersPage() {
             </li>
           )}
         </ol>
+        <Link className="text-link partner-introduction" href="/contact?intent=partner&for=introduction">Make an introduction <ArrowRight size={16} aria-hidden="true" /></Link>
       </div>
     </section>
 

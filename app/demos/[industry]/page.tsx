@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import type { ReactNode } from "react";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { DemoExperience } from "@/components/demo-experience";
@@ -28,8 +29,7 @@ export async function generateMetadata({ params }: IndustryPageProps): Promise<M
 
   const demo = industryDemos[industry];
   return {
-    title: `${demo.brand} – ${demo.industry} Demo`,
-    description: demo.description,
+    ...pageMetadata("/demos/" + industry, demo.brand + " – " + demo.industry + " Demo", demo.description, demo.image),
     robots: { index: false, follow: true },
   };
 }
