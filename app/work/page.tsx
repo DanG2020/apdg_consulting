@@ -3,28 +3,30 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { AnalyticsDemo } from "@/components/analytics-demo";
 import { BendpointProject } from "@/components/bendpoint-project";
+import { DemoCards } from "@/components/demo-cards";
+import { MarketingClose, MarketingHero } from "@/components/marketing";
 import { OrderReviewDemo } from "@/components/order-review-demo";
 import { vintageJacket } from "@/components/project-artwork";
 import { StoreDemo } from "@/components/store-demo";
-import { Action, ProjectCallout, TextLink } from "@/components/site";
+import { Action, TextLink } from "@/components/site";
 import { farmConcept } from "@/content/work";
 import "../premium-editorial.css";
 
-export const metadata: Metadata = { title: "Our Work", description: "See the BendPoint Advisory website built by APDG, and try demos for online retail, wholesale order review, and reporting." };
+export const metadata: Metadata = { title: "Our Work", description: "See the completed BendPoint Advisory project and explore APDG’s fictional retail, restaurant, clinic, and business software demos.", alternates: { canonical: "/work" } };
 
 export default function WorkPage() {
   return <>
-    <section className="editorial-intro">
-      <div className="shell editorial-heading">
-        <h1>Our Work</h1>
-        <p>See the BendPoint Advisory site we delivered, then try the systems we use to demonstrate checkout, order review, and reporting.</p>
-      </div>
-    </section>
-    <div className="shell section demo-gallery editorial-work">
-      <BendpointProject />
-      <header className="work-demo-heading">
-        <h2>Interactive demos</h2>
-        <p>Try the workflows using fictional businesses and sample data.</p>
+    <MarketingHero label="Our Work" title="See what we build." dark>
+      <p>Explore a site we delivered for a real client, then try fictional demos of the experiences we can build for other businesses.</p>
+    </MarketingHero>
+    <div className="shell market-section demo-gallery editorial-work">
+      <section aria-labelledby="client-work-title">
+        <header className="market-section-head"><h2 id="client-work-title">Client work.</h2></header>
+        <BendpointProject />
+      </section>
+      <section className="work-demo-heading market-work-concepts" aria-labelledby="interactive-concepts-title">
+        <h2 id="interactive-concepts-title">Interactive concepts.</h2>
+        <p>Try a website or business workflow with fictional businesses and sample data.</p>
         <nav aria-label="Explore demos and industry solutions">
           <Link href="/demos">Industry Website Demos</Link>
           <Link href="/industries/clinics">Solutions for Clinics</Link>
@@ -32,7 +34,8 @@ export default function WorkPage() {
           <a href="#wholesale">Order review</a>
           <a href="#analytics">Reporting</a>
         </nav>
-      </header>
+        <DemoCards />
+      </section>
       <section className="demo-feature" id="fashion" aria-labelledby="retail-demo-heading">
         <div className="demo-feature-copy">
           <p className="eyebrow">Interactive demo · Retail</p>
@@ -80,6 +83,6 @@ export default function WorkPage() {
         <div><p>{farmConcept.detail}</p><TextLink href="/services#websites-ecommerce">Explore ecommerce services</TextLink></div>
       </section>
     </div>
-    <ProjectCallout />
+    <MarketingClose>Tell us what your customers or team should be able to do. We’ll help you scope the first version.</MarketingClose>
   </>;
 }

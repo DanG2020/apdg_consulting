@@ -7,6 +7,7 @@ import "./process.css";
 
 export const metadata: Metadata = {
   title: "How We Build",
+  alternates: { canonical: "/process" },
   description: "Follow a business idea from wireframe to website, connected software, optional AI, and ongoing support with APDG Consulting.",
 };
 

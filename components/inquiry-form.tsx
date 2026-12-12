@@ -3,10 +3,18 @@
 import { CheckCircle2 } from "lucide-react";
 import { type FormEvent, type InputHTMLAttributes, useRef, useState } from "react";
 import type { DemoIndustry } from "@/content/demos";
-import { budgetOptions, undecidedService } from "@/content/inquiry";
-import { services } from "@/content/services";
+import { undecidedService } from "@/content/inquiry";
 
 type FieldErrors = Record<string, string[] | undefined>;
+
+const inquiryChoices = [
+  ["websites-ecommerce", "New website, website improvements, or ecommerce"],
+  ["support", "Website care and support"],
+  ["analytics-ai", "Marketing, reporting, and growth"],
+  ["integrations", "Automation and integrations"],
+  ["custom-software", "Custom software"],
+  ["security", "Software security review"],
+] as const;
 
 function Field({ label, error, id, ...props }: InputHTMLAttributes<HTMLInputElement> & { label: string; error?: string; id: string }) {
   return <div className="field">
@@ -16,8 +24,12 @@ function Field({ label, error, id, ...props }: InputHTMLAttributes<HTMLInputElem
   </div>;
 }
 
-export function InquiryForm({ initialService, industry, demoLabel, partnerInterest = false, clinicProject = false }: {
-  initialService?:string; industry?:DemoIndustry; demoLabel?:string; partnerInterest?:boolean; clinicProject?:boolean;
+export function InquiryForm({ initialService, industry, demoLabel, partnerMode, clinicProject = false }: {
+  initialService?: string;
+  industry?: DemoIndustry;
+  demoLabel?: string;
+  partnerMode?: "interest" | "introduction";
+  clinicProject?: boolean;
 }) {
   const [pending, setPending] = useState(false);
   const [problem, setProblem] = useState("");
@@ -25,14 +37,13 @@ export function InquiryForm({ initialService, industry, demoLabel, partnerIntere
   const [errors, setErrors] = useState<FieldErrors>({});
   const errorBox = useRef<HTMLParagraphElement>(null);
   const confirmation = useRef<HTMLDivElement>(null);
-  const optionalFields = useRef<HTMLDetailsElement>(null);
   const inFlight = useRef(false);
+  const introduction = partnerMode === "introduction";
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (inFlight.current) return;
-    const form = event.currentTarget;
-    const details = Object.fromEntries(new FormData(form));
+    const details = Object.fromEntries(new FormData(event.currentTarget));
     inFlight.current = true;
     setPending(true);
     setProblem("");
@@ -51,10 +62,6 @@ export function InquiryForm({ initialService, industry, demoLabel, partnerIntere
         return;
       }
       setErrors(result.fieldErrors ?? {});
-      const optional = optionalFields.current;
-      if (optional && ["business", "website", "service", "budget"].some((field) => result.fieldErrors?.[field])) {
-        optional.open = true;
-      }
       setProblem(result.message ?? "We couldn’t send your inquiry. Please try again.");
       requestAnimationFrame(() => errorBox.current?.focus());
     } catch {
@@ -66,58 +73,50 @@ export function InquiryForm({ initialService, industry, demoLabel, partnerIntere
     }
   }
 
-  const descriptionHelp = [clinicProject && "clinic-inquiry-privacy", errors.description && "description-error"].filter(Boolean).join(" ") || undefined;
+  const privacy = introduction
+    ? "Share only business details. Include another person’s contact details only with their permission. Keep personal health information out of your message."
+    : clinicProject ? "Share business details only. Keep patient and medical information out of your message." : null;
+  const descriptionHelp = [privacy && "inquiry-privacy", errors.description && "description-error"].filter(Boolean).join(" ") || undefined;
 
   if (reference) return <div className="form-card form-confirmation" tabIndex={-1} ref={confirmation}>
-    <CheckCircle2 size={35} aria-hidden="true" /><h2>Inquiry received</h2><p>{partnerInterest ? "Thank you for your interest in partnering with APDG." : "Thank you for telling us about your project."}</p><p className="fine-print">Reference {reference}</p>
+    <CheckCircle2 size={35} aria-hidden="true" /><h2>Inquiry received</h2><p>{partnerMode ? "Thank you. APDG will follow up with you about your message." : "Thank you for telling us about your project."}</p><p className="fine-print">Reference {reference}</p>
   </div>;
 
   return <form className="form-card" action="/api/inquiries" method="post" onSubmit={handleSubmit} aria-busy={pending}>
-    <h2>{partnerInterest ? "Ask about becoming a referral partner" : "Send an inquiry"}</h2>
-    <p className="form-context">{partnerInterest ? "Tell us who you work with and the kinds of businesses you might introduce." : demoLabel ? `You came from our ${demoLabel} demo. Tell us what you’d like for your business.` : "Your name, email, and a short project description are enough to get started."}</p>
+    <h2>{introduction ? "Send an introduction" : partnerMode ? "Express interest" : "Send a project inquiry"}</h2>
+    <p className="form-context">{introduction ? "Use your own name and email so APDG can follow up with you."
+      : partnerMode ? "Tell us who you work with and what they typically need."
+        : demoLabel ? `You came from our ${demoLabel} demo. Tell us what you’d like for your business.`
+          : "Your name, email, and a short description are enough to get started."}</p>
     {industry && <input type="hidden" name="industry" value={industry} />}
-    {partnerInterest && <input type="hidden" name="intent" value="partner" />}
+    {partnerMode && <input type="hidden" name="intent" value="partner" />}
     <p className={problem ? "form-alert" : "sr-only"} role="alert" tabIndex={-1} ref={errorBox}>{problem}</p>
     <fieldset disabled={pending}>
-      <legend className="sr-only">Consultation request</legend>
+      <legend className="sr-only">Inquiry details</legend>
       <div className="form-grid">
-        <Field label="Name" id="name" autoComplete="name" required maxLength={100} error={errors.name?.[0]} />
-        <Field label="Email" id="email" type="email" autoComplete="email" required maxLength={254} error={errors.email?.[0]} />
+        <Field label={partnerMode ? "Your name" : "Name"} id="name" autoComplete="name" required maxLength={100} error={errors.name?.[0]} />
+        <Field label={partnerMode ? "Your email" : "Email"} id="email" type="email" autoComplete="email" spellCheck={false} required maxLength={254} error={errors.email?.[0]} />
+        <Field label={introduction ? "Business you’re introducing" : "Business name"} id="business" autoComplete={introduction ? "off" : "organization"} maxLength={150} error={errors.business?.[0]} />
+        <Field label="Business website" id="website" type="url" autoComplete={introduction ? "off" : "url"} placeholder="https://example.ca" maxLength={240} error={errors.website?.[0]} />
+        {!partnerMode && <div className="field form-span">
+          <label htmlFor="service">What do you need help with?</label>
+          <select id="service" name="service" defaultValue={initialService ?? undecidedService} aria-invalid={!!errors.service} aria-describedby={errors.service ? "service-error" : undefined}>
+            <option value={undecidedService}>Not sure yet</option>
+            {inquiryChoices.map(([id, title]) => <option key={id} value={id}>{title}</option>)}
+          </select>
+          {errors.service && <p id="service-error" className="field-error">{errors.service[0]}</p>}
+        </div>}
         <div className="field form-span">
-          <label htmlFor="description">{partnerInterest ? "Tell us about your work" : "What would you like help with?"}</label>
-          {clinicProject && <p className="fine-print" id="clinic-inquiry-privacy">Send business details only. Keep patient and medical information out of your message.</p>}
-          <textarea id="description" name="description" required minLength={20} maxLength={3000} rows={5} placeholder={partnerInterest ? "For example, I advise independent retailers on their day-to-day operations." : "Tell us what you’re working on or what needs fixing."} aria-invalid={!!errors.description} aria-describedby={descriptionHelp} />
+          <label htmlFor="description">{introduction ? "Tell us about the introduction" : partnerMode ? "Tell us about your work" : "Briefly describe your project"}</label>
+          {privacy && <p className="fine-print" id="inquiry-privacy">{privacy}</p>}
+          <textarea id="description" name="description" required minLength={20} maxLength={3000} rows={4} aria-invalid={!!errors.description} aria-describedby={descriptionHelp} />
           {errors.description && <p id="description-error" className="field-error">{errors.description[0]}</p>}
         </div>
       </div>
-      <details className="inquiry-details" ref={optionalFields}>
-        <summary>Additional details <span>{initialService ? "(service preselected)" : "(optional)"}</span></summary>
-        <div className="form-grid">
-          <Field label="Business name" id="business" autoComplete="organization" maxLength={150} error={errors.business?.[0]} />
-          <Field label="Business website" id="website" type="url" autoComplete="url" placeholder="https://" maxLength={240} error={errors.website?.[0]} />
-          <div className="field">
-            <label htmlFor="service">Service interested in</label>
-            <select id="service" name="service" defaultValue={initialService ?? ""} aria-invalid={!!errors.service} aria-describedby={errors.service ? "service-error" : undefined}>
-              <option value="">Select a service</option>
-              {services.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
-              <option value={undecidedService}>Not sure yet</option>
-            </select>
-            {errors.service && <p id="service-error" className="field-error">{errors.service[0]}</p>}
-          </div>
-          <div className="field">
-            <label htmlFor="budget">Approximate budget (CAD)</label>
-            <select id="budget" name="budget" defaultValue="" aria-invalid={!!errors.budget} aria-describedby={errors.budget ? "budget-error" : undefined}>
-              <option value="">Select a range</option>
-              {budgetOptions.map((budget) => <option key={budget}>{budget}</option>)}
-            </select>
-            {errors.budget && <p id="budget-error" className="field-error">{errors.budget[0]}</p>}
-          </div>
-        </div>
-      </details>
       <div className="form-honeypot" aria-hidden="true"><label htmlFor="faxNumber">Leave this field blank</label><input name="faxNumber" id="faxNumber" tabIndex={-1} autoComplete="off" /></div>
-      <button className="button button-dark form-submit" type="submit">{pending ? "Sending inquiry…" : "Send Inquiry"}</button>
+      <button className="button button-dark form-submit" type="submit">{pending ? "Sending…" : introduction ? "Send Introduction" : "Send Inquiry"}</button>
     </fieldset>
-    <p className="fine-print">We’ll use your details to respond to your inquiry. If you arrived through a partner link, we may record the introduction.</p>
-    <noscript><p className="fine-print">Enable JavaScript to submit the consultation form.</p></noscript>
+    <p className="fine-print">We’ll use your details to respond to your inquiry.{!partnerMode && " If you arrived through a partner link, we may record the introduction."}</p>
+    <noscript><p className="fine-print">Enable JavaScript to submit your inquiry.</p></noscript>
   </form>;
 }

@@ -1,130 +1,97 @@
-import Image from "next/image";
-import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, Plus } from "lucide-react";
-import { demoIndustries, industryDemos } from "@/content/demos";
-import "./partners.css";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { DemoCards } from "@/components/demo-cards";
+import { MarketingClose, MarketingQuestions } from "@/components/marketing";
+import { TextLink } from "@/components/site";
 
 export const metadata: Metadata = {
   title: "Referral Partners",
-  description: "Introduce a business to APDG Consulting and explore how eligible referrals could earn a commission.",
+  description: "Introduce Ontario businesses to APDG for websites, software, and ongoing support. Learn how the proposed referral commission works.",
+  alternates: { canonical: "/partners" },
 };
 
-const partnerInquiry = "/contact?intent=partner";
-const money = new Intl.NumberFormat("en-CA", {
-  style: "currency",
-  currency: "CAD",
-  maximumFractionDigits: 0,
-});
-const exampleRevenue = [800, 1_500, 3_000];
+const interest = "/contact?intent=partner";
+const introduction = "/contact?intent=partner&for=introduction";
 
 const steps = [
-  { name: "Join", copy: "Tell us who you work with. Once approved, you’ll receive a referral link to share." },
-  { name: "Introduce", copy: "Share an APDG demo using your link or make a direct introduction with the business owner’s permission." },
-  { name: "Earn", copy: "Once the client pays for an eligible first project, APDG reviews the referral and pays any approved commission under your agreed terms." },
+  { title: "Agree on the terms", copy: "Tell us who you work with. If the program is a fit, we’ll review the written terms with you and provide a referral link." },
+  { title: "Make a warm introduction", copy: "Disclose the potential referral fee and get permission. Then connect us directly or invite the owner to contact APDG through your link." },
+  { title: "APDG reviews and pays", copy: "We verify the introduction and eligibility. If the new client signs and pays for an eligible first project, APDG reviews the cleared payment, approves any commission, and pays it manually under the written terms." },
 ];
 
 const questions = [
   {
-    question: "Which referrals qualify?",
-    answer: "We review introductions to new APDG clients who sign and pay for an eligible first project. Existing clients, active prospects, duplicates, and self-referrals are excluded. APDG confirms eligibility under your agreed terms.",
+    question: "When is a referral eligible?",
+    answer: "APDG reviews the introduction, confirms who made it, and checks that the business is a new, eligible prospect. Existing clients, active prospects, duplicate introductions, and self-referrals are excluded. Commission becomes payable only after APDG reviews an eligible first-project payment that has cleared and approves it under the written terms.",
   },
   {
     question: "Which payments count?",
-    answer: "The proposed rate applies to eligible payments collected for the first project in Canadian dollars. Taxes, refunds, credits, ongoing care, subscriptions, software licences, and third-party charges are excluded.",
+    answer: "The proposed commission applies to eligible first-project revenue actually collected in Canadian dollars. The base excludes taxes, third-party charges, licences, ongoing care and subscriptions, credits, refunds, and amounts still unpaid or in dispute.",
   },
   {
-    question: "How do I share a referral?",
-    answer: "Tell the owner you may receive a referral fee and get their permission before sharing their contact details. Make an introduction directly or use your APDG link, which can record the referral for up to 30 days.",
+    question: "When and how are commissions paid?",
+    answer: "APDG checks the client’s cleared payments and any adjustments before approving the amount. Approved commissions are paid manually on the schedule in your written terms. Refunds and credits can reduce the eligible amount.",
+  },
+  {
+    question: "What do I disclose before referring someone?",
+    answer: <><p>Make any potential compensation clear beside the recommendation. You could say, “I may receive a referral fee if you hire APDG Consulting.” Get the owner’s permission before sharing contact details, and follow the applicable rules for promotional messages.</p><p><a href="https://competition-bureau.canada.ca/en/deceptive-marketing-practices/types-deceptive-marketing-practices/influencer-marketing-and-competition-act" className="text-link">Competition Bureau disclosure guidance</a> · <a href="https://crtc.gc.ca/eng/com500/faq500.htm" className="text-link">CRTC guidance on referral messages</a></p></>,
+  },
+  {
+    question: "Can an accountant or another regulated professional participate?",
+    answer: <><p>Check your professional, independence, employer, and client obligations before referring. Some engagements prohibit a fee. Others require advance written disclosure, documented consent, or safeguards. APDG pays compensation only where the applicable rules and written partner terms allow it. This program is for technology projects and excludes patient referrals.</p><p><a href="https://assets.cpaontario.ca/protecting-the-public/governance/pdfs/cpa-ontario-members-handbook.pdf#page=562" className="text-link">CPA Ontario’s rules on commissions</a></p></>,
   },
 ];
 
 export default function PartnersPage() {
   return <>
-    <section className="partner-hero" aria-labelledby="partner-title">
-      <div className="partner-hero-image">
-        <Image src="/brand/architecture-blue-hour.webp" alt="" fill sizes="(max-width: 760px) 100vw, 82vw" fetchPriority="high" />
-      </div>
-      <div className="shell partner-hero-copy">
-        <p className="partner-kicker">APDG Referral Program</p>
-        <h1 id="partner-title">Good connections deserve good rewards.</h1>
-        <p>Know a business that needs a better website or custom software? Introduce them to APDG and you could earn a commission when they pay for an eligible first project.</p>
-        <Link className="button button-accent" href={partnerInquiry}>Become a Referral Partner <ArrowRight size={17} aria-hidden="true" /></Link>
-      </div>
-    </section>
-
-    <section className="shell partner-section partner-earnings" aria-labelledby="partner-earnings">
-      <div className="partner-section-intro">
-        <h2 id="partner-earnings">What a referral could earn</h2>
-        <p>We’re proposing <strong>10% of eligible revenue collected on the first project.</strong> These examples are in CAD. Actual commissions depend on eligibility and agreed terms.</p>
-      </div>
-      <table className="partner-examples" aria-label="Illustrative referral earnings in Canadian dollars">
-        <thead><tr><th scope="col">Eligible revenue</th><th scope="col">Proposed commission</th></tr></thead>
-        <tbody>{exampleRevenue.map((revenue) =>
-          <tr key={revenue}><td>{money.format(revenue)}</td><td>{money.format(revenue / 10)}</td></tr>
-        )}</tbody>
-      </table>
-    </section>
-
-    <section className="partner-process" aria-labelledby="partner-process">
-      <div className="shell partner-section">
-        <h2 id="partner-process">How it works</h2>
-        <ol className="partner-steps" role="list">
-          {steps.map(({ name, copy }, index) =>
-            <li key={name}>
-              <span className="partner-step-count" aria-hidden="true">0{index + 1}</span>
-              <h3>{name}</h3>
-              <p>{copy}</p>
-            </li>
-          )}
-        </ol>
-      </div>
-    </section>
-
-    <section className="shell partner-section" aria-labelledby="partner-demos">
-      <div className="partner-section-intro">
-        <h2 id="partner-demos">Give them something to try</h2>
-        <p>Show a business owner how an online order, checkout, or appointment could work. Each demo is a fictional, interactive concept.</p>
-      </div>
-      <div className="partner-demos">
-        {demoIndustries.map((industry) => {
-          const demo = industryDemos[industry];
-          return <Link key={industry} href={`/demos/${industry}`} className="partner-demo" aria-labelledby={`partner-demo-${industry}`}>
-            <div className="partner-demo-image">
-              <Image src={demo.image} alt="" fill sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, (max-width: 1270px) 30vw, 380px" />
-            </div>
-            <div className="partner-demo-label">
-              <div>
-                <h3 id={`partner-demo-${industry}`}>{demo.industry} demo</h3>
-                <p translate="no">{demo.brand}</p>
-              </div>
-              <ArrowRight size={20} aria-hidden="true" />
-            </div>
-          </Link>;
-        })}
-      </div>
-    </section>
-
-    <section className="shell partner-section partner-questions" aria-labelledby="partner-questions">
-      <h2 id="partner-questions">Referral questions</h2>
-      <div>
-        {questions.map(({ question, answer }) =>
-          <details key={question} className="partner-question">
-            <summary>{question}<Plus size={19} aria-hidden="true" /></summary>
-            <p>{answer}</p>
-          </details>
-        )}
-      </div>
-    </section>
-
-    <section className="partner-invite" aria-labelledby="partner-invite">
-      <div className="shell partner-invite-inner">
+    <section className="market-hero" aria-labelledby="partner-title">
+      <div className="shell market-hero-inner market-partner-hero">
         <div>
-          <h2 id="partner-invite">Know someone we can help?</h2>
-          <p>Tell us about the businesses you work with. We’ll go over the program and confirm terms with you before you start sharing links.</p>
+          <p className="market-label">APDG Referral Partners</p>
+          <h1 id="partner-title">A technology team you can recommend.</h1>
+          <p className="market-intro">Introduce a business owner to a team that can scope the work, build it, and offer support after launch. You stay focused on the work they already trust you to do.</p>
+          <div className="market-actions">
+            <Link href={interest} className="button button-dark">Express Interest <ArrowRight size={17} aria-hidden="true" /></Link>
+            <TextLink href={introduction}>Make an Introduction <ArrowRight size={16} aria-hidden="true" /></TextLink>
+          </div>
         </div>
-        <Link className="button button-accent" href={partnerInquiry}>Become a Referral Partner <ArrowRight size={17} aria-hidden="true" /></Link>
+        <aside className="market-partner-terms" aria-labelledby="partner-commission">
+          <p className="market-label">Proposed commission</p>
+          <h2 id="partner-commission">10%</h2>
+          <p>Of eligible first-project revenue APDG actually collects, subject to approved written program terms.</p>
+          <p className="market-partner-example">For illustration, <strong>CA$2,000</strong> in eligible collected revenue would mean a <strong>CA$200</strong> commission at the proposed rate.</p>
+        </aside>
       </div>
     </section>
+
+    <section className="shell market-section market-split" aria-labelledby="partner-fit">
+      <div><h2 id="partner-fit">Who it’s for.</h2><p className="market-intro">People whose clients already ask them for trusted recommendations.</p></div>
+      <dl className="market-ledger">
+        <div><dt>Business advisors</dt><dd>Consultants and accountants who see where a website or a manual workflow is holding a client back. Participation depends on your professional obligations.</dd></div>
+        <div><dt>Creative professionals</dt><dd>Photographers and designers whose clients need a website or store to put their creative work to use.</dd></div>
+        <div><dt>Complementary agencies</dt><dd>Small agencies and service providers whose clients need software, integrations, or technical care outside their scope.</dd></div>
+      </dl>
+    </section>
+
+    <section className="market-tint" aria-labelledby="partner-steps">
+      <div className="shell market-section">
+        <header className="market-section-head"><h2 id="partner-steps">How an introduction works.</h2></header>
+        <ol className="market-process" role="list">
+          {steps.map(({ title, copy }, index) => <li key={title}>
+            <span className="market-label" aria-hidden="true">0{index + 1}</span><h3>{title}</h3><p>{copy}</p>
+          </li>)}
+        </ol>
+        <p className="market-contract-note">Have a business in mind? Share the opportunity in general terms until the owner agrees to the introduction. Include business details only.</p>
+      </div>
+    </section>
+
+    <section className="shell market-section" aria-labelledby="partner-demos">
+      <header className="market-section-head"><div><h2 id="partner-demos">Give them something to try.</h2><p>Use these fictional demos to explain what APDG can build. Approved partners can share them through their own referral links.</p></div></header>
+      <DemoCards />
+    </section>
+
+    <MarketingQuestions id="partner-questions" title="Referral terms at a glance." questions={questions} />
+    <MarketingClose title="Let’s talk about working together." href={interest} action="Express Interest">Tell us who you work with and what your clients often need. We’ll discuss whether the program fits and review the terms with you.</MarketingClose>
   </>;
 }

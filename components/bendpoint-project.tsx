@@ -4,13 +4,12 @@ import { TextLink } from "@/components/site";
 import { bendpointProject } from "@/content/work";
 
 export function BendpointProject({ compact = false }: { compact?: boolean }) {
-  const Title = compact ? "h3" : "h2";
 
   return (
     <article className="bendpoint-project" id={compact ? undefined : "bendpoint"}>
       <div className="bendpoint-copy">
         <p className="eyebrow">Client project · Professional services</p>
-        <Title>{bendpointProject.name}</Title>
+        <h3>{bendpointProject.name}</h3>
         <p>{bendpointProject.description}</p>
         {compact ? (
           <TextLink href="/work#bendpoint">See the BendPoint project</TextLink>

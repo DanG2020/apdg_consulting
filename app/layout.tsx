@@ -3,12 +3,13 @@ import type { ReactNode } from "react";
 import { Footer, Header } from "@/components/site";
 import { company, siteOrigin } from "@/content/company";
 import "./globals.css";
+import "./marketing.css";
 
 const origin = siteOrigin();
 const title = company.name + " | Software & Technology Consulting";
 
 export const metadata: Metadata = {
-  metadataBase: origin ? new URL(origin) : undefined,
+  metadataBase: new URL(origin ?? "https://apdgconsulting.ca"),
   title: { default: title, template: `%s | ${company.name}` },
   description: company.description,
   openGraph: { title, description: company.description, type: "website", locale: "en_CA", siteName: company.name, ...(origin ? { url: origin } : {}) },
