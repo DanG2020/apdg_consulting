@@ -1,12 +1,12 @@
 import "server-only";
 
 const startingRates = {
-  build: 1199,
-  deposit: 299,
+  build: 699,
+  deposit: 99,
   months: 12,
   monthlyCare: 59,
-  growthPartner: 249,
-  marketingContent: 299,
+  growthPartner: 199,
+  marketingContent: 249,
 } as const;
 
 const installment = (startingRates.build - startingRates.deposit) / startingRates.months;
@@ -18,3 +18,5 @@ export const websitePricing = {
   monthlyTotal,
   firstYearTotal: startingRates.deposit + startingRates.months * monthlyTotal,
 };
+
+export const introductoryPricingNote = "Introductory rates for our first 10 qualifying businesses.";

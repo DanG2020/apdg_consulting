@@ -41,6 +41,7 @@ const serviceNames: Record<string, string> = {
   "analytics-ai": "Marketing, growth, and analytics",
   security: "Software security review",
   support: "Managed care and technical support",
+  "digital-assessment": "Complimentary digital assessment",
   "not-sure": "Not sure yet",
 };
 

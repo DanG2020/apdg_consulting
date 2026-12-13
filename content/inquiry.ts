@@ -8,3 +8,5 @@ export const budgetOptions = [
 ] as const;
 
 export const undecidedService = "not-sure";
+export const assessmentService = { id: "digital-assessment", title: "Complimentary digital assessment" } as const;
+export const assessmentHref = "/contact?for=website-review";

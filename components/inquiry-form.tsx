@@ -3,7 +3,7 @@
 import { CheckCircle2 } from "lucide-react";
 import { type FormEvent, type InputHTMLAttributes, useRef, useState } from "react";
 import type { DemoIndustry } from "@/content/demos";
-import { budgetOptions, undecidedService } from "@/content/inquiry";
+import { assessmentService, budgetOptions, undecidedService } from "@/content/inquiry";
 import { services } from "@/content/services";
 
 type FieldErrors = Record<string, string[] | undefined>;
@@ -16,8 +16,9 @@ function Field({ label, error, id, ...props }: InputHTMLAttributes<HTMLInputElem
   </div>;
 }
 
-export function InquiryForm({ initialService, industry, demoLabel, partnerInterest = false, partnerIntroduction = false, clinicProject = false }: {
+export function InquiryForm({ initialService, industry, demoLabel, partnerInterest = false, partnerIntroduction = false, clinicProject = false, sourceRoute }: {
   initialService?:string; industry?:DemoIndustry; demoLabel?:string; partnerInterest?:boolean; partnerIntroduction?:boolean; clinicProject?:boolean;
+  sourceRoute?:"/pricing";
 }) {
   const [pending, setPending] = useState(false);
   const [problem, setProblem] = useState("");
@@ -80,6 +81,7 @@ export function InquiryForm({ initialService, industry, demoLabel, partnerIntere
     <h2>{partnerIntroduction ? "Send an introduction" : partnerInterest ? "Ask about becoming a referral partner" : "Send an inquiry"}</h2>
     <p className="form-context">{partnerIntroduction ? "Use your own name and email so APDG can follow up with you." : partnerInterest ? "Tell us who you work with and the kinds of businesses you might introduce." : demoLabel ? `You came from our ${demoLabel} demo. Tell us what you’d like for your business.` : "Your name, email, and a short project description are enough to get started."}</p>
     {industry && <input type="hidden" name="industry" value={industry} />}
+    {sourceRoute && <input type="hidden" name="sourceRoute" value={sourceRoute} />}
     {partnerInterest && <input type="hidden" name="intent" value="partner" />}
     <p className={problem ? "form-alert" : "sr-only"} role="alert" tabIndex={-1} ref={errorBox}>{problem}</p>
     <fieldset disabled={pending}>
@@ -105,6 +107,7 @@ export function InquiryForm({ initialService, industry, demoLabel, partnerIntere
             <select id="service" name="service" defaultValue={initialService ?? ""} aria-invalid={!!errors.service} aria-describedby={errors.service ? "service-error" : undefined}>
               <option value="">Select a service</option>
               {services.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
+              {!partnerInterest && <option value={assessmentService.id}>{assessmentService.title}</option>}
               <option value={undecidedService}>Not sure yet</option>
             </select>
             {errors.service && <p id="service-error" className="field-error">{errors.service[0]}</p>}

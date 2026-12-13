@@ -5,7 +5,8 @@ import { GrowthPreview, InquiryWorkflow } from "@/components/service-previews";
 import { ProjectCallout, TextLink } from "@/components/site";
 import { WebsitePreviews } from "@/components/website-previews";
 import { capabilities } from "@/content/capabilities";
-import { websitePricing } from "@/content/pricing";
+import { assessmentHref } from "@/content/inquiry";
+import { introductoryPricingNote, websitePricing } from "@/content/pricing";
 import { formatCad } from "@/lib/cad";
 import { pageMetadata } from "@/lib/page-metadata";
 import "./services.css";
@@ -32,9 +33,9 @@ export default function ServicesPage() {
         <h2 id="websites-heading">{capabilities[0].title}</h2>
         <p>Make it easy to find your business, request a quote, book a visit, or buy online.</p>
         <p>We build and improve business websites, online stores, and booking experiences. Responsive design, search foundations, and testing key actions are part of an appropriate build.</p>
-        <p className="service-offer"><span>Business websites from</span><strong>{formatCad(websitePricing.build)} CAD</strong><small>Pay upfront or spread the cost with Managed Launch. Online stores are quoted separately.</small></p>
+        <p className="service-offer"><span>Business websites from</span><strong>{formatCad(websitePricing.build)} CAD</strong><small>{introductoryPricingNote} Online stores are quoted separately.</small></p>
         <Link className="button button-dark" href="/pricing">Compare website pricing <ArrowRight size={17} aria-hidden="true" /></Link>
-        <TextLink href="/contact?for=website-review">Already have a website? Let’s improve it.</TextLink>
+        <TextLink href={assessmentHref}>Request a complimentary digital assessment</TextLink>
         <TextLink href="/process#process-details">See the project timeline</TextLink>
       </div>
       <div className="service-visual service-website-preview"><WebsitePreviews /></div>
@@ -47,8 +48,8 @@ export default function ServicesPage() {
           <Radio className="service-care-icon" size={26} aria-hidden="true" />
           <h2 id="care-heading">{capabilities[1].title}</h2>
           <p>Make sure the parts customers depend on actually work. A site can be online while its inquiry form fails.</p>
-          <p>Managed Care covers agreed availability and form or booking checks, routine maintenance, approved updates, and troubleshooting. We confirm check frequency, hosting arrangements, and support scope in writing.</p>
-          <p className="service-offer"><span>Managed Care from</span><strong>{formatCad(websitePricing.monthlyCare)}<small>/month</small></strong></p>
+          <p>Managed Care covers agreed maintenance, minor updates, and direct technical support. We confirm hosting, available site and form checks, backup arrangements, and reporting in your written scope.</p>
+          <p className="service-offer"><span>Managed Care from</span><strong>{formatCad(websitePricing.monthlyCare)}<small>/month</small></strong><small>{introductoryPricingNote}</small></p>
           <Link className="button button-accent" href="/contact?service=support">Discuss Managed Care <ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
         <div className="service-visual"><CareDemo /></div>
@@ -61,13 +62,14 @@ export default function ServicesPage() {
         <p>Help the right people find you, see where inquiries come from, and use that information to choose what to improve.</p>
         <dl className="service-scope">
           <div><dt>Search visibility</dt><dd>Technical and on-page SEO, local search, and Google Business Profile support. Clear content helps people and modern search tools understand what you offer.</dd></div>
-          <div><dt>Measurement and improvement</dt><dd>Track inquiries, review where visitors drop off, and make agreed improvements. APDG checks any AI-assisted recommendations before sharing them.</dd></div>
-          <div><dt>Marketing and content</dt><dd>Plan content, assist with approved publishing and email campaigns, and agree on what to measure. Paid campaigns and ad spend are scoped separately.</dd></div>
+          <div><dt>Measurement and improvement</dt><dd>Review verified analytics each month when access is available, then implement one agreed improvement. APDG checks any AI-assisted recommendations before sharing them.</dd></div>
+          <div><dt>Marketing and content</dt><dd>Plan a monthly calendar and four branded posts with captions and client-approved publishing across agreed channels. Advanced campaigns and ad spend are quoted separately.</dd></div>
         </dl>
         <div className="service-growth-offers">
           <p><strong>Growth Partner</strong><span>From {formatCad(websitePricing.growthPartner)}/month · Care plus search and analytics</span></p>
-          <p><strong>Marketing &amp; Content</strong><span>From {formatCad(websitePricing.marketingContent)}/month · Separately scoped publishing and campaigns</span></p>
+          <p><strong>Marketing &amp; Content</strong><span>From {formatCad(websitePricing.marketingContent)}/month · Website care available separately</span></p>
         </div>
+        <p className="fine-print">{introductoryPricingNote}</p>
         <Link className="button button-dark" href="/contact?service=analytics-ai">Discuss your growth goals <ArrowRight size={17} aria-hidden="true" /></Link>
       </div>
       <div className="service-visual"><GrowthPreview /></div>

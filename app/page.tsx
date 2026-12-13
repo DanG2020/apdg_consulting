@@ -9,7 +9,8 @@ import { WebsitePreviews } from "@/components/website-previews";
 import { capabilities } from "@/content/capabilities";
 import { team } from "@/content/team";
 import { company } from "@/content/company";
-import { websitePricing } from "@/content/pricing";
+import { assessmentHref } from "@/content/inquiry";
+import { introductoryPricingNote, websitePricing } from "@/content/pricing";
 import { formatCad } from "@/lib/cad";
 
 const homeMetadata = pageMetadata("/", "Websites, Software & Digital Care", "APDG Consulting builds websites, manages digital presence, and helps Ontario small and midsize businesses with growth, software, and automation.");
@@ -42,9 +43,9 @@ export default function HomePage() {
             <h2 id="home-capabilities">A team you can keep working with.</h2>
             <p>Start with a website, store, or workflow. Keep the same team for optional care and practical improvements after launch.</p>
             <div className="studio-commercial-links">
-              <p>Websites from <strong>{formatCad(websitePricing.build)} CAD</strong> or spread the cost with Managed Launch.</p>
+              <p>Business websites from <strong>{formatCad(websitePricing.build)} CAD</strong>. {introductoryPricingNote}</p>
               <TextLink href="/pricing">Compare website pricing</TextLink>
-              <TextLink href="/contact?for=website-review">Already have a website? Let’s improve it.</TextLink>
+              <TextLink href={assessmentHref}>Request a complimentary digital assessment</TextLink>
             </div>
           </div>
           <div className="studio-services-list">

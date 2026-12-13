@@ -1,14 +1,37 @@
 import Link from "next/link";
-import { Check } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 import { PaymentTimeline } from "@/components/payment-timeline";
 import { websitePricing } from "@/content/pricing";
 import { formatCad } from "@/lib/cad";
 
 const websiteDeliverables = [
-  "Business-tailored, mobile-first design",
-  "Foundational SEO and analytics setup",
-  "Standard inquiry or booking integration where appropriate",
-  "Testing, launch, and documented handover",
+  {
+    title: "Design and functionality",
+    summary: "A tailored site with the pages and customer actions your business needs.",
+    items: [
+      "Responsive layouts for desktop, tablet, and mobile",
+      "Home, About, Services, and Contact content within the agreed scope",
+      "Contact forms, supported booking integrations, and FAQ or blog functionality where appropriate",
+    ],
+  },
+  {
+    title: "Search foundations",
+    summary: "Technical SEO and a clear site structure for search engines and AI-powered discovery.",
+    items: [
+      "Foundational on-page SEO, page titles, meta descriptions, and meaningful headings",
+      "Sitemap, robots configuration, and relevant structured data",
+      "Google Analytics and Search Console setup where authorized",
+    ],
+  },
+  {
+    title: "Engineering and handover",
+    summary: "A maintainable site tested on the journeys your customers use.",
+    items: [
+      "Performance optimization and accessibility checks",
+      "HTTPS configuration and form spam protection",
+      "Testing important customer journeys, plus documented launch and handover",
+    ],
+  },
 ];
 
 export function WebsitePurchase() {
@@ -18,7 +41,7 @@ export function WebsitePurchase() {
     <div className="working-section-heading">
       <div>
         <h2 id="purchase-title">Compare payments.</h2>
-        <p>Same website scope. Starting prices apply to eligible business websites.</p>
+        <p>Both options include the same website quality and agreed development scope.</p>
       </div>
     </div>
     <div className="purchase-options">
@@ -26,34 +49,41 @@ export function WebsitePurchase() {
         <h3>Pay upfront</h3>
         <p className="purchase-price">From <strong>{formatCad(build)}</strong></p>
         <p>One-time website cost. Optional Managed Care from {formatCad(monthlyCare)}/month.</p>
-        <Link className="button button-outline" href="/contact?service=websites-ecommerce">Start a website project</Link>
+        <Link className="button button-outline" href="/contact?service=websites-ecommerce&from=pricing">Start a website project</Link>
       </article>
       <article>
-        <h3>Pay monthly</h3>
-        <span className="purchase-plan-name">Managed Launch</span>
+        <h3>Managed Launch</h3>
         <p className="purchase-price">From <strong>{formatCad(monthlyTotal)}<span>/mo</span></strong></p>
-        <p className="purchase-terms"><strong>{formatCad(deposit)} upfront</strong> and {months} monthly payments at the starting price.</p>
+        <p className="purchase-terms"><strong>{formatCad(deposit)} upfront</strong>, then {months} monthly payments of {formatCad(monthlyTotal)} at the starting price.</p>
         <dl className="purchase-terms-grid">
           <dt>Website development</dt><dd>{formatCad(build)}</dd>
           <dt>Care for {months} months</dt><dd>{formatCad(monthlyCare * months)}</dd>
           <dt>First-year starting total</dt><dd>{formatCad(firstYearTotal)}</dd>
         </dl>
-        <p>Pay for the same website with Managed Care during the installments. After the last payment, care can continue from {formatCad(monthlyCare)}/month.</p>
+        <p>Each payment covers {formatCad(installment)} toward the website and {formatCad(monthlyCare)} for Managed Care. After payment {months}, the installment ends and optional care can continue from {formatCad(monthlyCare)}/month.</p>
         <a className="button button-outline" href="#payment-timeline">Explore the payments</a>
       </article>
     </div>
-    <div className="purchase-included">
-      <h3>Included with both</h3>
-      <ul role="list">{websiteDeliverables.map(item => <li key={item}><Check size={16} aria-hidden="true" />{item}</li>)}</ul>
-    </div>
+    <section className="purchase-included" aria-labelledby="website-inclusions">
+      <div className="purchase-included-heading">
+        <h3 id="website-inclusions">What’s included with both</h3>
+        <p>These are the foundations for a standard business website.</p>
+      </div>
+      <div className="purchase-inclusion-list">
+        {websiteDeliverables.map(({ title, summary, items }) => <details key={title}>
+          <summary><strong>{title}</strong><ChevronDown size={17} aria-hidden="true" /><span>{summary}</span></summary>
+          <ul role="list">{items.map(item => <li key={item}><Check size={16} aria-hidden="true" />{item}</li>)}</ul>
+        </details>)}
+      </div>
+    </section>
     <p className="purchase-fees">Prices are in CAD, before applicable taxes and any disclosed third-party fees. Your quote confirms hosting, domain, software fees, ownership, and handover.</p>
-    <p className="purchase-fees">Online stores, custom software, and advanced integrations need <a className="text-link" href="#projects">a separate quote</a>.</p>
+    <p className="purchase-fees">Extensive content production, online stores, advanced integrations, and custom software need <a className="text-link" href="#projects">a separate quote</a>.</p>
     <PaymentTimeline build={build} deposit={deposit} months={months} installment={installment} monthlyCare={monthlyCare} monthlyTotal={monthlyTotal} />
     <details className="purchase-breakdown">
       <summary>Hosting, fees, and ownership</summary>
       <div>
         <p>Your proposal lists which hosting, domain, and software fees are included and which you pay separately.</p>
-        <p>The written agreement sets out ownership, access, cancellation, transfer, and handover.</p>
+        <p>The written agreement sets out website and domain ownership, access, payment and cancellation terms, transfer, and handover.</p>
       </div>
     </details>
   </section>;
