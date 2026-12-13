@@ -250,7 +250,8 @@ p { color: var(--body); }
 .studio-services-list > a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .8rem; border-block-end: 1px solid var(--line-dark); padding: 1.12rem .15rem; }
 .studio-services-list svg { color: var(--brand); flex: 0 0 auto; transition: translate .2s ease; }
 .studio-services-list > a:hover svg:last-child { translate: .24rem 0; }
-.studio-services-list > a:hover h3 { text-decoration: underline; text-underline-offset: .2em; }
+.studio-services-list > a:is(:hover, :focus-visible) { background: #e2eaf470; }
+.studio-services-list > a:focus-visible h3, .studio-services-list > a:hover h3 { text-decoration: underline; text-underline-offset: .2em; }
 
 .studio-services { border-block: 1px solid var(--line); background: var(--light); }
 .studio-services-inner { display: grid; grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr); gap: 1.75rem clamp(1.75rem, 7vw, 6.5rem); }
@@ -260,7 +261,9 @@ p { color: var(--body); }
 .studio-commercial-links .text-link { margin-top: .1rem; min-height: 44px; }
 .studio-commercial-links > p { margin-bottom: .35rem; }
 .studio-services-list { border-top: 1px solid var(--line-dark); }
-.studio-services-list > a p { margin-top: .25rem; font-size: .93rem; }
+.studio-services-list > a p { margin-top: .25rem; font-size: .96rem; }
+.selected-work + .team-showcase { padding-top: clamp(1.5rem, 3vw, 2.75rem); }
+.team-showcase + .callout-section { padding-top: clamp(1.5rem, 3vw, 2.75rem); }
 
 .bendpoint-project { display: grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr); overflow: hidden; border: 1px solid #d7dcd5; border-radius: .65rem; background: #edf0ea; }
 .bendpoint-copy { padding: clamp(1.35rem, 4vw, 3.3rem); align-self: center; }

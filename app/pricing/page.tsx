@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/page-metadata";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, Check, Code2, Store, Workflow } from "lucide-react";
+import { ArrowRight, Code2, Store, Workflow } from "lucide-react";
 import { team } from "@/content/team";
 import { WebsitePurchase } from "@/components/website-purchase";
 import { websitePricing } from "@/content/pricing";
@@ -42,18 +42,18 @@ export default function PricingPage() {
   const adam = team[0];
   const plans = [
     {
-      name: "Managed Care", price: websitePricing.monthlyCare,
+      name: "Managed Care", price: websitePricing.monthlyCare, purpose: "Keep the essentials working.",
       scope: "Website monitoring, key customer-journey checks, routine technical upkeep, agreed content updates, and direct support.",
       href: "/contact?service=support", action: "Discuss Managed Care",
     },
     {
-      id: "improvement", name: "Growth Partner", price: websitePricing.growthPartner,
+      id: "improvement", name: "Growth Partner", price: websitePricing.growthPartner, purpose: "Improve how people find and use your site.",
       scope: "Managed Care plus analytics, reviewed AI-assisted insights, local search support, and agreed website improvements.",
       href: "/contact?service=analytics-ai", action: "Discuss growth support",
     },
     {
-      name: "Marketing & Content", price: websitePricing.marketingContent,
-      scope: "Content planning, social media assistance, approved publishing, and campaign support within an agreed scope.",
+      name: "Marketing & Content", price: websitePricing.marketingContent, purpose: "Stay visible through agreed campaigns.",
+      scope: "A separate service for content planning, approved publishing, social media, and scoped email or campaign assistance. Website maintenance is available through Managed Care.",
       href: "/contact?service=analytics-ai", action: "Discuss content and campaigns",
     },
   ];
@@ -63,15 +63,8 @@ export default function PricingPage() {
       <div className="working-start">
         <section className="working-hero" aria-labelledby="working-title">
           <p className="working-label">Pricing</p>
-          <h1 id="working-title">One great website. Two ways to get started.</h1>
-          <p className="working-intro">Pay for the build as a project or spread the cost with Managed Launch. Every website starts with a written scope and quote.</p>
-          <div className="working-actions">
-            <a href="#website-purchase" className="button button-dark">Compare website options <ArrowDown size={17} aria-hidden="true" /></a>
-            <Link href="/contact">Start a Project <ArrowRight size={16} aria-hidden="true" /></Link>
-          </div>
-          <ul className="working-reassurance" role="list">
-            <li><Check size={16} aria-hidden="true" />Free introductory call</li>
-          </ul>
+          <h1 id="working-title">One great website. Two ways to pay.</h1>
+          <p className="working-intro">Pay once or spread the cost with Managed Launch. Your quote confirms the scope and total.</p>
         </section>
 
         <div className="working-projects working-section"><WebsitePurchase /></div>
@@ -97,20 +90,21 @@ export default function PricingPage() {
       <section className="working-engagements" id="support" aria-labelledby="working-support-title">
         <div className="shell working-section working-engagement-layout">
           <div>
-            <h2 id="working-support-title">Optional support after launch.</h2>
-            <p>Keep the same team for the work you’d like us to handle. We’ll agree on responsibilities and response expectations in writing.</p>
-            <p>Advertising budgets, advanced integrations, and extensive content production are quoted separately.</p>
+            <h2 id="working-support-title">Your business keeps moving after launch.</h2>
+            <p>Choose optional care, growth, or marketing support. Your written scope sets out what we handle and how we’ll respond.</p>
           </div>
           <dl className="working-options">
-            {plans.map(({ id, name, price, scope, href, action }) => (
+            {plans.map(({ id, name, price, purpose, scope, href, action }) => (
               <div id={id} key={name}>
                 <dt>{name}</dt>
                 <dd className="working-plan-price">From <strong>{formatCad(price)}</strong>/mo</dd>
+                <dd className="working-plan-purpose">{purpose}</dd>
                 <dd>{scope}</dd>
                 <dd><Link className="text-link" href={href}>{action} <ArrowRight size={15} aria-hidden="true" /></Link></dd>
               </div>
             ))}
           </dl>
+          <p className="working-engagement-terms">Hosting, software subscriptions, and response expectations are confirmed in your proposal. Advertising budgets, advanced integrations, and extensive content production are quoted separately.</p>
         </div>
       </section>
 

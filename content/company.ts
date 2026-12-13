@@ -1,3 +1,5 @@
+export const publicSiteOrigin = "https://apdgconsulting.ca";
+
 export const company = {
   name: "APDG Consulting",
   logoPath: "/brand/apdg-consulting.webp",

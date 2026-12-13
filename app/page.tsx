@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowRight, BarChart3, CircleHelp, Store, Workflow } from "lucide-react";
+import { Activity, ArrowDownRight, ArrowRight, BarChart3, Store, Workflow } from "lucide-react";
 import { pageMetadata } from "@/lib/page-metadata";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,12 +8,15 @@ import { TeamPortrait } from "@/components/team-portrait";
 import { WebsitePreviews } from "@/components/website-previews";
 import { capabilities } from "@/content/capabilities";
 import { team } from "@/content/team";
+import { company } from "@/content/company";
 import { websitePricing } from "@/content/pricing";
 import { formatCad } from "@/lib/cad";
 
-export const metadata = pageMetadata("/", "Websites, Software & Digital Care", "APDG Consulting builds websites, manages digital presence, and helps Ontario small and midsize businesses with growth, software, and automation.");
+const homeMetadata = pageMetadata("/", "Websites, Software & Digital Care", "APDG Consulting builds websites, manages digital presence, and helps Ontario small and midsize businesses with growth, software, and automation.");
 
-const capabilityIcons = { store: Store, support: CircleHelp, chart: BarChart3, workflow: Workflow };
+export const metadata = { ...homeMetadata, title: { absolute: "Websites, Software & Digital Care | " + company.name } };
+
+const capabilityIcons = { store: Store, support: Activity, chart: BarChart3, workflow: Workflow };
 
 export default function HomePage() {
   return (
@@ -24,7 +27,7 @@ export default function HomePage() {
           <div className="studio-hero-copy">
             <p className="eyebrow">APDG Consulting · Ontario</p>
             <h1>Built for your business.<br /><span>Built to stay.</span></h1>
-            <p>Websites, custom software, and connected systems for small and midsize businesses in Ontario.</p>
+            <p>Websites, ongoing care and growth, and software that connects and automates how your Ontario business works.</p>
             <div className="studio-actions">
               <Link className="button button-accent" href="/contact">Start a Project <ArrowRight size={17} aria-hidden="true" /></Link>
               <Link className="studio-process-link" href="/process">Watch Us Build <ArrowDownRight size={17} aria-hidden="true" /></Link>
@@ -60,8 +63,8 @@ export default function HomePage() {
       <section className="home-build-band" aria-labelledby="home-build-heading">
         <div className="shell section home-build-inner">
           <div>
-            <h2 id="home-build-heading">See how we build.</h2>
-            <p>Follow one project from the first sketch through launch, integrations, and ongoing support.</p>
+            <h2 id="home-build-heading">Designed beautifully. Engineered properly.</h2>
+            <p>We test the actions your customers rely on, build for speed and accessibility, and document what your team owns and maintains.</p>
           </div>
           <Link className="button button-accent" href="/process">Watch Us Build <ArrowRight size={17} aria-hidden="true" /></Link>
         </div>

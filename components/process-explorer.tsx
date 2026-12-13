@@ -61,6 +61,7 @@ export function ProcessExplorer({ heading, children }: { heading: ReactNode; chi
       const select = gsap.utils.selector(root);
       const compact = Boolean(context.conditions?.compact);
       const reduced = Boolean(context.conditions?.reduced);
+      if (reduced) return;
       root.dataset.motion = "active";
 
       const timeline = gsap.timeline({
@@ -76,14 +77,14 @@ export function ProcessExplorer({ heading, children }: { heading: ReactNode; chi
           pin: pinnedPanel,
           start: () => "top " + (document.querySelector(".site-header")?.getBoundingClientRect().height ?? 0) + "px",
           end: () => "+=" + Math.max(1850, Math.round(window.innerHeight * (compact ? 3.2 : 3.8))),
-          scrub: reduced ? true : 0.2,
+          scrub: 0.2,
           invalidateOnRefresh: true,
         },
       });
 
       processStages.forEach((stage, index) => timeline.addLabel(stage.id, index * processChapterLength));
 
-      assembleProcessFilm(timeline, select, compact, reduced);
+      assembleProcessFilm(timeline, select, compact, false);
 
       sequence.current = timeline;
       ScrollTrigger.refresh();

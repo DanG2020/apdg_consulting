@@ -1,43 +1,90 @@
-import { ArrowRight, Check } from "lucide-react";
-import { PageIntro, ProjectCallout, ServiceIcon, TextLink } from "@/components/site";
+import Link from "next/link";
+import { ArrowDownRight, ArrowRight, Radio } from "lucide-react";
+import { CareDemo } from "@/components/care-demo";
+import { GrowthPreview, InquiryWorkflow } from "@/components/service-previews";
+import { ProjectCallout, TextLink } from "@/components/site";
+import { WebsitePreviews } from "@/components/website-previews";
 import { capabilities } from "@/content/capabilities";
-import { pageMetadata } from "@/lib/page-metadata";
 import { websitePricing } from "@/content/pricing";
 import { formatCad } from "@/lib/cad";
+import { pageMetadata } from "@/lib/page-metadata";
 import "./services.css";
 
-export const metadata = pageMetadata("/services", "Services", "Websites, managed care, marketing and growth, and custom business systems for Ontario small and midsize businesses.");
+export const metadata = pageMetadata("/services", "Website Design, Management, SEO & Automation", "See what APDG builds and manages for Ontario businesses. Explore website design, care, local SEO, marketing, and AI-assisted automation.");
 
 export default function ServicesPage() {
   return <>
-    <PageIntro label="Services" title="Start with what you need to improve.">Build or improve your website, get ongoing care and marketing support, or connect the tools your team uses every day.</PageIntro>
-    <div className="shell section service-layout">
-      <nav className="service-index" aria-label="In this section">
-        <p className="eyebrow">Explore services</p>
-        {capabilities.map(({ id, title }) => <a href={"#" + id} key={id}>{title}</a>)}
-      </nav>
-      <div className="service-details">
-        {capabilities.map(({ id, title, icon, summary, examples, outcome, link, inquiry }) => (
-          <section className="service-detail capability-detail" id={id} key={id}>
-            {id === "support" && <span id="security" />}
-            {id === "integrations" && <span id="custom-software" />}
-            <div className="capability-heading"><ServiceIcon icon={icon} /><h2>{title}</h2></div>
-            <p className="capability-summary">{summary}</p>
-            <ul className="check-list" role="list">{examples.map(item => <li key={item}><Check size={16} aria-hidden="true" />{item}</li>)}</ul>
-            <p>{outcome}</p>
-            <div className="capability-actions">
-              <TextLink href={link.href}>{link.label} <ArrowRight size={15} aria-hidden="true" /></TextLink>
-              <TextLink href={id === "websites-ecommerce" ? "/pricing" : "/contact?service=" + id}>{id === "websites-ecommerce" ? "Compare website pricing" : inquiry}</TextLink>
-              {id === "websites-ecommerce" && <TextLink href="/process#process-details">See the project timeline</TextLink>}
-            </div>
-            {id === "websites-ecommerce" && <div className="service-commercial-note">
-              <p>Websites from <strong>{formatCad(websitePricing.build)} CAD</strong>, with flexible payments through Managed Launch.</p>
-              <TextLink href="/contact?for=website-review">Already have a website? Let’s improve it.</TextLink>
-            </div>}
-          </section>
-        ))}
+    <section className="services-intro" aria-labelledby="services-title">
+      <div className="shell">
+        <div>
+          <p className="eyebrow">APDG services</p>
+          <h1 id="services-title">Good technology makes business easier.</h1>
+        </div>
+        <p>Launch a better website, keep it working, bring in more of the right inquiries, or take a manual task off your team’s plate.</p>
       </div>
+    </section>
+    <nav className="shell services-anchor-nav" aria-label="Explore services">
+      {capabilities.map(({ id, short }) => <a href={"#" + id} key={id}>{short}<ArrowDownRight size={17} aria-hidden="true" /></a>)}
+    </nav>
+
+    <section className="shell service-showcase service-web" id="websites-ecommerce" aria-labelledby="websites-heading">
+      <div className="service-showcase-copy">
+        <h2 id="websites-heading">{capabilities[0].title}</h2>
+        <p>Make it easy to find your business, request a quote, book a visit, or buy online.</p>
+        <p>We build and improve business websites, online stores, and booking experiences. Responsive design, search foundations, and testing key actions are part of an appropriate build.</p>
+        <p className="service-offer"><span>Business websites from</span><strong>{formatCad(websitePricing.build)} CAD</strong><small>Pay upfront or spread the cost with Managed Launch. Online stores are quoted separately.</small></p>
+        <Link className="button button-dark" href="/pricing">Compare website pricing <ArrowRight size={17} aria-hidden="true" /></Link>
+        <TextLink href="/contact?for=website-review">Already have a website? Let’s improve it.</TextLink>
+        <TextLink href="/process#process-details">See the project timeline</TextLink>
+      </div>
+      <div className="service-visual service-website-preview"><WebsitePreviews /></div>
+    </section>
+
+    <div className="service-care-band">
+      <section className="shell service-showcase service-care" id="support" aria-labelledby="care-heading">
+        <span id="security" className="service-legacy-anchor" />
+        <div className="service-showcase-copy">
+          <Radio className="service-care-icon" size={26} aria-hidden="true" />
+          <h2 id="care-heading">{capabilities[1].title}</h2>
+          <p>Make sure the parts customers depend on actually work. A site can be online while its inquiry form fails.</p>
+          <p>Managed Care covers agreed availability and form or booking checks, routine maintenance, approved updates, and troubleshooting. We confirm check frequency, hosting arrangements, and support scope in writing.</p>
+          <p className="service-offer"><span>Managed Care from</span><strong>{formatCad(websitePricing.monthlyCare)}<small>/month</small></strong></p>
+          <Link className="button button-accent" href="/contact?service=support">Discuss Managed Care <ArrowRight size={17} aria-hidden="true" /></Link>
+        </div>
+        <div className="service-visual"><CareDemo /></div>
+      </section>
     </div>
+
+    <section className="shell service-showcase service-growth" id="analytics-ai" aria-labelledby="growth-heading">
+      <div className="service-showcase-copy">
+        <h2 id="growth-heading">{capabilities[2].title}</h2>
+        <p>Help the right people find you, see where inquiries come from, and use that information to choose what to improve.</p>
+        <dl className="service-scope">
+          <div><dt>Search visibility</dt><dd>Technical and on-page SEO, local search, and Google Business Profile support. Clear content helps people and modern search tools understand what you offer.</dd></div>
+          <div><dt>Measurement and improvement</dt><dd>Track inquiries, review where visitors drop off, and make agreed improvements. APDG checks any AI-assisted recommendations before sharing them.</dd></div>
+          <div><dt>Marketing and content</dt><dd>Plan content, assist with approved publishing and email campaigns, and agree on what to measure. Paid campaigns and ad spend are scoped separately.</dd></div>
+        </dl>
+        <div className="service-growth-offers">
+          <p><strong>Growth Partner</strong><span>From {formatCad(websitePricing.growthPartner)}/month · Care plus search and analytics</span></p>
+          <p><strong>Marketing &amp; Content</strong><span>From {formatCad(websitePricing.marketingContent)}/month · Separately scoped publishing and campaigns</span></p>
+        </div>
+        <Link className="button button-dark" href="/contact?service=analytics-ai">Discuss your growth goals <ArrowRight size={17} aria-hidden="true" /></Link>
+      </div>
+      <div className="service-visual"><GrowthPreview /></div>
+    </section>
+
+    <section className="shell service-showcase service-automation" id="integrations" aria-labelledby="automation-heading">
+      <span id="custom-software" className="service-legacy-anchor" />
+      <div className="service-showcase-copy">
+        <h2 id="automation-heading">{capabilities[3].title}</h2>
+        <p>{capabilities[3].summary}</p>
+        <p>We start with the software you already use. Where supported, we connect tools, organize inquiries or purchase orders, and prepare drafts for staff to review. We build portals, dashboards, or custom workflows where they solve a clear need.</p>
+        <p>Integrations and custom software are individually quoted.</p>
+        <Link className="button button-dark" href="/contact?service=integrations">Discuss a workflow <ArrowRight size={17} aria-hidden="true" /></Link>
+        <TextLink href="/work#wholesale">Try the purchase-order review</TextLink>
+      </div>
+      <div className="service-visual"><InquiryWorkflow /></div>
+    </section>
     <ProjectCallout />
   </>;
 }

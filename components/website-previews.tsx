@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -15,12 +15,13 @@ const treatments = {
 
 export function WebsitePreviews() {
   const [active, setActive] = useState<DemoIndustry>("restaurant");
+  const headingId = useId();
   const demo = industryDemos[active];
   const treatment = treatments[active];
 
-  return <section className="website-previews" aria-labelledby="web-preview-heading">
+  return <section className="website-previews" aria-labelledby={headingId}>
     <div className="website-previews-copy">
-      <h3 id="web-preview-heading">Try a website concept.</h3>
+      <h3 id={headingId}>Try a website concept.</h3>
       <div role="group" aria-label="Choose a website preview" className="website-preview-picker">
         {demoIndustries.map(key => <button type="button" key={key} aria-pressed={active === key} onClick={() => setActive(key)}>
           {key === "retail" ? "Retail" : key === "clinic" ? "Clinic" : "Restaurant"}

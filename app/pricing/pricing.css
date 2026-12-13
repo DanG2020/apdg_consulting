@@ -181,7 +181,7 @@
 .payment-checkpoints button { min-height: 44px; padding: .36rem .58rem; color: #e3edff; font-size: .86rem; border: 1px solid #7b91b4; border-radius: .28rem; touch-action: manipulation; }
 .payment-checkpoints button:hover { background: #2e4468; }
 .payment-checkpoints button[aria-pressed="true"] { color: #14233b; background: #d7e7ff; border-color: #d7e7ff; font-weight: 700; }
-.payment-results dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border-block: 1px solid #697f9e; }
+.payment-results dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-block: 1px solid #697f9e; }
 .payment-results dl > div { display: grid; align-content: start; gap: .14rem; padding: .7rem .55rem; min-width: 0; }
 .payment-results dl > div + div { border-inline-start: 1px solid #697f9e; }
 .payment-results dt { color: #dce8fa; font-size: .84rem; }
@@ -198,4 +198,42 @@
   .payment-results dl { grid-template-columns: 1fr; }
   .payment-results dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: .45rem; }
   .payment-results dl > div + div { border-inline-start: 0; border-block-start: 1px solid #697f9e; }
+}
+
+
+.working-start { grid-template-areas: ". hero hero ." ". projects projects ." ". steps steps ."; }
+.working-hero { align-self: start; padding-inline-end: 0; }
+.working-hero h1 { max-width: 24ch; }
+.working-hero .working-intro { max-width: 62ch; }
+.working-projects { padding-block: clamp(1.18rem, 3.2vw, 2.7rem); }
+.working-steps { min-block-size: 0; margin-block: 0 clamp(1.5rem, 4vw, 3.3rem); }
+.working-steps ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.working-steps-content .working-delivery { margin-top: 1.1rem; }
+.working-engagement-layout { display: block; }
+.working-engagement-layout h2 + p { max-width: 59ch; }
+.working-options { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 1.3rem; border-block: 1px solid #acbed7; }
+.working-options > div { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto 1fr auto; padding: 1rem clamp(.65rem, 2.4vw, 1.65rem); border: 0; }
+.working-options > div:first-child { padding-inline-start: 0; }
+.working-options > div + div { border-inline-start: 1px solid #acbed7; }
+.working-options dd { grid-column: 1; }
+.working-options .working-plan-purpose { font-weight: 650; color: var(--ink); margin-block: .15rem; }
+.working-engagement-terms { max-width: 72ch; margin-top: 1rem; font-size: .9rem; }
+.purchase-terms-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem 1rem; margin: .65rem 0 .75rem; padding: .55rem 0; width: 100%; border-block: 1px solid #bdcbe4; font-size: .9rem; }
+.purchase-terms-grid dd { margin: 0; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.purchase-terms-grid dt:last-of-type, .purchase-terms-grid dd:last-of-type { color: var(--ink); font-weight: 760; }
+.purchase-plan-name { margin: .2rem 0 0; color: var(--body); font-size: .88rem; font-weight: 660; }
+.payment-progress { display: flex; gap: .45rem; margin: .1rem 0 .65rem; }
+.payment-progress > span { height: .24rem; border-radius: 5px; flex: 1; background: #4e678b; }
+.payment-progress > span[data-paid=true] { background: #b4d1ff; }
+.payment-results[data-complete=true] dl { background: #1e483f; border-color: #87beab; }
+.payment-results[data-complete=true] dl > div + div { border-color: #649283; }
+.payment-completion { color: #c7f2d7; font-weight: 730; }
+@media (max-width: 740px) {
+  .working-start { grid-template-areas: ". hero ." ". projects ." ". steps ."; }
+  .working-hero { padding-block: 1.2rem; }
+  .working-hero h1 { font-size: clamp(2.2rem, 10vw, 3.4rem); }
+  .working-steps ol { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
+  .working-options { grid-template-columns: minmax(0, 1fr); }
+  .working-options > div { padding-inline: 0; }
+  .working-options > div + div { border-inline-start: 0; border-block-start: 1px solid #acbed7; }
 }
