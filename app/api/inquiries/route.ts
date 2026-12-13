@@ -1,12 +1,15 @@
-import { randomUUID } from "node:crypto";
+import { createHmac, randomUUID } from "node:crypto";
 import { appendFile, mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
 import { cookies } from "next/headers";
+import { after } from "next/server";
 import { decodeReferral, referralCookie, studioTransport } from "@/lib/referral-attribution";
 import { inquirySchema } from "@/lib/inquiry";
+import { deliverInquiryAlert, inquiryNotificationSettings } from "@/lib/inquiry-notification";
 
 export const runtime = "nodejs";
+export const maxDuration = 30;
 
 const MAX_BODY_BYTES = 18_000;
 const WINDOW_MS = 15 * 60 * 1000;
@@ -63,16 +66,23 @@ function error(message: string, status: number, headers?: HeadersInit) {
   return Response.json({ message }, { status, headers });
 }
 
-async function deliver(record: Record<string, unknown>) {
-  const studio = studioTransport();
+function inquiryReference(request: Request, studio: ReturnType<typeof studioTransport>, inquiry: object) {
+  const submission = z.uuid().safeParse(request.headers.get("Idempotency-Key"));
+  if (!studio || !submission.success) return randomUUID();
+  const digest = createHmac("sha256",studio.token)
+    .update(JSON.stringify(["website-inquiry-v1",submission.data,inquiry])).digest("hex");
+  return `${digest.slice(0,8)}-${digest.slice(8,12)}-8${digest.slice(13,16)}-8${digest.slice(17,20)}-${digest.slice(20,32)}`;
+}
+
+async function deliver(record: Record<string, unknown>, studio: ReturnType<typeof studioTransport>, notify: boolean) {
   if (studio) {
     try {
       const response = await fetch(studio.url,{
         method:"POST", headers:{"Content-Type":"application/json",Authorization:"Bearer "+studio.token},
-        body:JSON.stringify(record), signal:AbortSignal.timeout(5500), redirect:"error", cache:"no-store",
+        body:JSON.stringify(notify ? {...record,notify:true} : record), signal:AbortSignal.timeout(5500), redirect:"error", cache:"no-store",
       });
       if (!response.ok || (await response.json()).accepted!==true) throw new Error("Studio did not acknowledge inquiry");
-      return;
+      return "studio";
     } catch {
       if (!process.env.INQUIRY_WEBHOOK_URL) throw new Error("Studio delivery unavailable");
       console.warn("Studio inquiry sent to fallback",{reference:record.reference});
@@ -95,13 +105,14 @@ async function deliver(record: Record<string, unknown>) {
       cache: "no-store",
     });
     if (!response.ok) throw new Error("Webhook rejected inquiry");
-    return;
+    return "fallback";
   }
 
   if (process.env.NODE_ENV !== "development") throw new Error("Webhook is required");
   const directory = join(process.cwd(), ".data");
   await mkdir(directory, { recursive: true, mode: 0o700 });
   await appendFile(join(directory, "inquiries.ndjson"), JSON.stringify(record) + "\n", { encoding: "utf8", mode: 0o600 });
+  return "local";
 }
 
 export async function POST(request: Request) {
@@ -131,13 +142,18 @@ export async function POST(request: Request) {
   const { faxNumber, ...inquiry } = result.data;
   if (faxNumber?.trim()) return error("We couldn’t accept this submission. Please clear any automatically filled fields and try again.", 422);
 
-  const reference = randomUUID();
+  const studio = studioTransport();
+  const settings = inquiry.intent === "partner" ? undefined : inquiryNotificationSettings();
+  const reference = inquiryReference(request, studio, inquiry);
   try {
     const attribution = inquiry.intent==="partner" ? undefined : decodeReferral((await cookies()).get(referralCookie)?.value);
-    await deliver({ reference, receivedAt: new Date().toISOString(), ...inquiry,
+    const destination = await deliver({ reference, receivedAt: new Date().toISOString(), ...inquiry,
       ...(inquiry.industry ? {sourceRoute:"/demos/"+inquiry.industry} : inquiry.intent==="partner" ? {sourceRoute:"/partners"} : {}),
       ...attribution,
-    });
+    }, studio, Boolean(settings));
+    if (destination === "studio" && studio && settings) {
+      after(async () => { await deliverInquiryAlert(studio, settings, reference); });
+    }
   } catch {
     console.error("Inquiry delivery failed", { reference });
     return error("We couldn’t deliver your inquiry. Your details are still on this page. Please try again later.", 503);

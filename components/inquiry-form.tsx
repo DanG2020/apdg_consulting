@@ -27,6 +27,7 @@ export function InquiryForm({ initialService, industry, demoLabel, partnerIntere
   const confirmation = useRef<HTMLDivElement>(null);
   const optionalFields = useRef<HTMLDetailsElement>(null);
   const inFlight = useRef(false);
+  const submission = useRef<{ body: string; key: string } | null>(null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -38,10 +39,12 @@ export function InquiryForm({ initialService, industry, demoLabel, partnerIntere
     setProblem("");
     setErrors({});
     try {
+      const body = JSON.stringify(details);
+      if (submission.current?.body !== body) submission.current = { body, key: crypto.randomUUID() };
       const response = await fetch("/api/inquiries", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(details),
+        headers: { "Content-Type": "application/json", "Idempotency-Key": submission.current.key },
+        body,
         signal: AbortSignal.timeout(15000),
       });
       const result = await response.json();

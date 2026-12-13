@@ -38,6 +38,12 @@ Deploy to a Node-compatible Next.js host. This site uses a server route and requ
 
 Set `INQUIRY_WEBHOOK_URL` to a trusted HTTPS endpoint that stores the inquiry or queues a notification before returning success. Set `INQUIRY_WEBHOOK_TOKEN` if the receiver expects a Bearer token. Put secrets in your hosting environment. For local use, copy `.env.example` to `.env.local` and fill in only the settings needed.
 
+### Project inquiry email alerts
+
+For an installation using APDG Studio, apply Studio migration `202612130002_inquiry_email_alerts.sql` and deploy Studio first. In the website’s server environment set `RESEND_API_KEY`, `INQUIRY_NOTIFICATION_FROM` (a verified Resend sender) and `INQUIRY_NOTIFICATION_TO` (the staffed mailbox). Then deploy the website. The customer confirmation follows the Studio save. Email delivery uses the saved Studio record. Partner interest and introductions submitted through the Partners page continue to use their existing Studio workflow.
+
+If an alert fails, use the inquiry reference from the server log or Studio to retry just the notification. Make a server-side POST to `/api/inquiries/retry-notification?reference=<uuid>` with the existing Studio bearer in the Authorization header. A sent alert is acknowledged without a second message. If a previous sender still holds the lease, retry after two minutes. After 23 hours from the first attempt, check Resend history before any manual follow-up because Resend’s deduplication expires after 24 hours. Keep bearer and Resend keys in the server’s secret store.
+
 The handler sends JSON containing the inquiry fields, a unique `reference`, and a UTC `receivedAt` timestamp. Optional empty fields are omitted. The receiving service can use the reference as its deduplication key. Its non-2xx responses, timeouts, and redirect responses are treated as failures. In production, a missing webhook also returns an error. Visitors see success only after the integration accepts the inquiry.
 
 The endpoint validates input and limits request size, uses a hidden spam field, and applies a process-local request limit. If your reverse proxy reliably overwrites a client IP header, set `TRUSTED_CLIENT_IP_HEADER` to that header name for per-client limits. Otherwise the server uses a shared limit. For multi-instance production hosts, also configure edge rate limiting on `POST /api/inquiries`. Restrict access to stored inquiries and set a retention schedule on the receiving service.
