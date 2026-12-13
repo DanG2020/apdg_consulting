@@ -145,8 +145,8 @@
 .working-page :is([id], .working-bookmark) { scroll-margin-top: .75rem; }
 .working-engagement-layout > div p + p { margin-top: .5rem; }
 .purchase-fees { margin-top: .65rem; color: var(--body); font-size: .9rem; }
+.purchase-fees .text-link { text-decoration: underline; text-underline-offset: .2em; }
 .purchase-comparison .working-section-heading p { max-width: 52ch; margin-top: .35rem; }
-.purchase-comparison .purchase-preview-label { color: #264077; font-size: .84rem; font-weight: 700; }
 .purchase-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid #b4c4dc; border-radius: .65rem .65rem 0 0; }
 .purchase-options article { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: clamp(1rem, 3.15vw, 2.25rem); background: #f3f7fd; border-start-start-radius: .65rem; }
 .purchase-options article + article { border-inline-start: 1px solid #b4c4dc; background: #e7effb; border-start-start-radius: 0; border-start-end-radius: .65rem; }

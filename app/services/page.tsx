@@ -2,14 +2,13 @@ import { ArrowRight, Check } from "lucide-react";
 import { PageIntro, ProjectCallout, ServiceIcon, TextLink } from "@/components/site";
 import { capabilities } from "@/content/capabilities";
 import { pageMetadata } from "@/lib/page-metadata";
-import { getPricingPreview } from "@/content/pricing-preview";
+import { websitePricing } from "@/content/pricing";
 import { formatCad } from "@/lib/cad";
 import "./services.css";
 
 export const metadata = pageMetadata("/services", "Services", "Websites, managed care, marketing and growth, and custom business systems for Ontario small and midsize businesses.");
 
 export default function ServicesPage() {
-  const preview = getPricingPreview();
   return <>
     <PageIntro label="Services" title="Start with what you need to improve.">Build or improve your website, get ongoing care and marketing support, or connect the tools your team uses every day.</PageIntro>
     <div className="shell section service-layout">
@@ -32,7 +31,7 @@ export default function ServicesPage() {
               {id === "websites-ecommerce" && <TextLink href="/process#process-details">See the project timeline</TextLink>}
             </div>
             {id === "websites-ecommerce" && <div className="service-commercial-note">
-              {preview && <p>Websites from <strong>{formatCad(preview.build)} CAD</strong>, with flexible payments through Managed Launch.</p>}
+              <p>Websites from <strong>{formatCad(websitePricing.build)} CAD</strong>, with flexible payments through Managed Launch.</p>
               <TextLink href="/contact?for=website-review">Already have a website? Let’s improve it.</TextLink>
             </div>}
           </section>

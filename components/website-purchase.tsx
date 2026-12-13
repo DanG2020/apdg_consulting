@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { PaymentTimeline } from "@/components/payment-timeline";
-import { getPricingPreview } from "@/content/pricing-preview";
+import { websitePricing } from "@/content/pricing";
 import { formatCad } from "@/lib/cad";
 
 const websiteDeliverables = [
@@ -11,52 +11,43 @@ const websiteDeliverables = [
   "Testing, launch, and documented handover",
 ];
 
-export function WebsitePurchase({ preview }: { preview: ReturnType<typeof getPricingPreview> }) {
+export function WebsitePurchase() {
+  const { build, deposit, months, installment, monthlyCare, monthlyTotal, firstYearTotal } = websitePricing;
+
   return <section className="purchase-comparison" id="website-purchase" aria-labelledby="purchase-title">
     <div className="working-section-heading">
       <div>
         <h2 id="purchase-title">The same website either way.</h2>
-        <p>We agree on what you need in writing before you choose how to pay.</p>
+        <p>These starting prices are for eligible business websites. We confirm your scope and total in a written quote.</p>
       </div>
-      {preview && <p className="purchase-preview-label">Local preview · Proposed pricing in CAD</p>}
     </div>
     <div className="purchase-options">
       <article>
         <h3>Project Ownership</h3>
-        {preview ? <p className="purchase-price">From <strong>{formatCad(preview.build)}</strong></p> : <p className="purchase-price">A one-time project quote</p>}
-        <p>Pay for the build as a project. Add ongoing care if you’d like help after launch.</p>
+        <p className="purchase-price">From <strong>{formatCad(build)}</strong></p>
+        <p>One-time project price. Add Managed Care from {formatCad(monthlyCare)}/month if you’d like ongoing support.</p>
         <Link className="button button-outline" href="/contact?service=websites-ecommerce">Start a website project</Link>
       </article>
       <article>
         <h3>Managed Launch</h3>
-        {preview ? <>
-          <p className="purchase-price">From <strong>{formatCad(preview.monthlyTotal)}<span>/mo</span></strong></p>
-          <p className="purchase-terms"><strong>{formatCad(preview.deposit)} upfront</strong> and {preview.months} monthly payments.</p>
-          <p className="purchase-total"><strong>{formatCad(preview.firstYearTotal)} CAD</strong> total in year one, including care.</p>
-        </> : <p className="purchase-price">A smaller upfront payment</p>}
-        <p>Spread the build cost for eligible websites. Care during the installments includes monitoring, upkeep, and agreed updates.</p>
-        {preview
-          ? <a className="button button-outline" href="#payment-timeline">Explore the payments</a>
-          : <Link className="button button-outline" href="/contact?service=websites-ecommerce">Discuss Managed Launch</Link>}
+        <p className="purchase-price">From <strong>{formatCad(monthlyTotal)}<span>/mo</span></strong></p>
+        <p className="purchase-terms"><strong>{formatCad(deposit)} upfront</strong> and {months} monthly payments at the starting price.</p>
+        <p className="purchase-total"><strong>{formatCad(firstYearTotal)} CAD</strong> starting total in year one, including Managed Care.</p>
+        <p>Spread the same build cost and get monitoring, technical upkeep, and agreed updates during the installment period.</p>
+        <a className="button button-outline" href="#payment-timeline">Explore the payments</a>
       </article>
     </div>
     <div className="purchase-included">
       <h3>Included with both</h3>
       <ul role="list">{websiteDeliverables.map(item => <li key={item}><Check size={16} aria-hidden="true" />{item}</li>)}</ul>
     </div>
-    {preview && <p className="purchase-fees">Starting prices are in CAD, before applicable taxes and any disclosed third-party fees.</p>}
-    {preview && <PaymentTimeline
-      build={preview.build}
-      deposit={preview.deposit}
-      months={preview.months}
-      installment={preview.installment}
-      monthlyCare={preview.monthlyCare}
-      monthlyTotal={preview.monthlyTotal}
-    />}
+    <p className="purchase-fees">Prices are in CAD, before applicable taxes and any disclosed third-party fees. Hosting, domain, and software costs are confirmed in your proposal.</p>
+    <p className="purchase-fees">Online stores, custom software, and advanced integrations need <a className="text-link" href="#projects">a separate quote</a>.</p>
+    <PaymentTimeline build={build} deposit={deposit} months={months} installment={installment} monthlyCare={monthlyCare} monthlyTotal={monthlyTotal} />
     <details className="purchase-breakdown">
       <summary>Hosting, fees, and ownership</summary>
       <div>
-        <p>We’ll confirm hosting, domain, and software fees in the written proposal, including which charges are included and which you pay separately.</p>
+        <p>Your proposal lists which hosting, domain, and software fees are included and which you pay separately.</p>
         <p>The written agreement sets out ownership, access, cancellation, transfer, and handover.</p>
       </div>
     </details>

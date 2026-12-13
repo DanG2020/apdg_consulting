@@ -22,7 +22,7 @@ export function PaymentTimeline({ build, deposit, months, installment, monthlyCa
   return <section id="payment-timeline" className="payment-timeline" aria-labelledby="payment-heading">
     <div className="payment-intro">
       <h3 id="payment-heading">See how Managed Launch works.</h3>
-      <p>Start with <strong>{formatCad(deposit)} upfront</strong>. Each monthly payment includes <strong>{formatCad(installment)} for the website</strong> and <strong>{formatCad(monthlyCare)} for care</strong>.</p>
+      <p>At the starting price, pay <strong>{formatCad(deposit)} upfront</strong>. Each monthly payment includes <strong>{formatCad(installment)} for the website</strong> and <strong>{formatCad(monthlyCare)} for care</strong>.</p>
     </div>
     <div className="payment-control">
       <label htmlFor="completed-payments">Monthly payments completed <strong aria-hidden="true">{paid} of {months}</strong></label>

@@ -8,7 +8,7 @@ import { TeamPortrait } from "@/components/team-portrait";
 import { WebsitePreviews } from "@/components/website-previews";
 import { capabilities } from "@/content/capabilities";
 import { team } from "@/content/team";
-import { getPricingPreview } from "@/content/pricing-preview";
+import { websitePricing } from "@/content/pricing";
 import { formatCad } from "@/lib/cad";
 
 export const metadata = pageMetadata("/", "Websites, Software & Digital Care", "APDG Consulting builds websites, manages digital presence, and helps Ontario small and midsize businesses with growth, software, and automation.");
@@ -16,7 +16,6 @@ export const metadata = pageMetadata("/", "Websites, Software & Digital Care", "
 const capabilityIcons = { store: Store, support: CircleHelp, chart: BarChart3, workflow: Workflow };
 
 export default function HomePage() {
-  const preview = getPricingPreview();
   return (
     <>
       <section className="studio-hero">
@@ -40,7 +39,7 @@ export default function HomePage() {
             <h2 id="home-capabilities">A team you can keep working with.</h2>
             <p>Start with a website, store, or workflow. Keep the same team for optional care and practical improvements after launch.</p>
             <div className="studio-commercial-links">
-              {preview && <p>Websites from <strong>{formatCad(preview.build)} CAD</strong> or spread the cost with Managed Launch.</p>}
+              <p>Websites from <strong>{formatCad(websitePricing.build)} CAD</strong> or spread the cost with Managed Launch.</p>
               <TextLink href="/pricing">Compare website pricing</TextLink>
               <TextLink href="/contact?for=website-review">Already have a website? Let’s improve it.</TextLink>
             </div>

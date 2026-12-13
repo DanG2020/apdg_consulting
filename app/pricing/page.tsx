@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, Check, Code2, Store, Workflow } from "lucide-react";
 import { team } from "@/content/team";
 import { WebsitePurchase } from "@/components/website-purchase";
-import { getPricingPreview } from "@/content/pricing-preview";
+import { websitePricing } from "@/content/pricing";
 import { typicalWebsiteDelivery } from "@/content/project-delivery";
 import { formatCad } from "@/lib/cad";
 import "./pricing.css";
@@ -40,20 +40,19 @@ const steps = [
 
 export default function PricingPage() {
   const adam = team[0];
-  const preview = getPricingPreview();
   const plans = [
     {
-      name: "Managed Care", price: preview?.monthlyCare,
+      name: "Managed Care", price: websitePricing.monthlyCare,
       scope: "Website monitoring, key customer-journey checks, routine technical upkeep, agreed content updates, and direct support.",
       href: "/contact?service=support", action: "Discuss Managed Care",
     },
     {
-      id: "improvement", name: "Growth Partner", price: preview?.growthPartner,
+      id: "improvement", name: "Growth Partner", price: websitePricing.growthPartner,
       scope: "Managed Care plus analytics, reviewed AI-assisted insights, local search support, and agreed website improvements.",
       href: "/contact?service=analytics-ai", action: "Discuss growth support",
     },
     {
-      name: "Marketing & Content", price: preview?.marketingContent,
+      name: "Marketing & Content", price: websitePricing.marketingContent,
       scope: "Content planning, social media assistance, approved publishing, and campaign support within an agreed scope.",
       href: "/contact?service=analytics-ai", action: "Discuss content and campaigns",
     },
@@ -75,7 +74,7 @@ export default function PricingPage() {
           </ul>
         </section>
 
-        <div className="working-projects working-section"><WebsitePurchase preview={preview} /></div>
+        <div className="working-projects working-section"><WebsitePurchase /></div>
 
         <aside className="working-steps" aria-labelledby="working-steps-title">
           <Image className="working-architecture" src="/brand/architecture-blue-hour.webp" alt="" fill sizes="(max-width: 740px) 94vw, (max-width: 1250px) 45vw, 565px" />
@@ -106,7 +105,7 @@ export default function PricingPage() {
             {plans.map(({ id, name, price, scope, href, action }) => (
               <div id={id} key={name}>
                 <dt>{name}</dt>
-                {price !== undefined && <dd className="working-plan-price">From <strong>{formatCad(price)}</strong>/mo</dd>}
+                <dd className="working-plan-price">From <strong>{formatCad(price)}</strong>/mo</dd>
                 <dd>{scope}</dd>
                 <dd><Link className="text-link" href={href}>{action} <ArrowRight size={15} aria-hidden="true" /></Link></dd>
               </div>
