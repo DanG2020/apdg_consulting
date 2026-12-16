@@ -13,9 +13,10 @@ import { assessmentHref } from "@/content/inquiry";
 import { introductoryPricingNote, websitePricing } from "@/content/pricing";
 import { formatCad } from "@/lib/cad";
 
-const homeMetadata = pageMetadata("/", "Websites, Software & Digital Care", "APDG Consulting builds websites, manages digital presence, and helps Ontario small and midsize businesses with growth, software, and automation.");
+const homeTitle = "Websites, Software & Ongoing Support";
+const homeMetadata = pageMetadata("/", homeTitle, "APDG Consulting builds websites, online stores, and custom software for Ontario businesses, with optional website support, search marketing, and automation.");
 
-export const metadata = { ...homeMetadata, title: { absolute: "Websites, Software & Digital Care | " + company.name } };
+export const metadata = { ...homeMetadata, title: { absolute: homeTitle + " | " + company.name } };
 
 const capabilityIcons = { store: Store, support: Activity, chart: BarChart3, workflow: Workflow };
 
@@ -27,8 +28,8 @@ export default function HomePage() {
         <div className="shell studio-hero-inner">
           <div className="studio-hero-copy">
             <p className="eyebrow">APDG Consulting · Ontario</p>
-            <h1>Built for your business.<br /><span>Built to stay.</span></h1>
-            <p>Websites, ongoing care and growth, and software that connects and automates how your Ontario business works.</p>
+            <h1>Websites and software.<br /> <span>Built to stay.</span></h1>
+            <p>We help small and midsize businesses sell online, get found in search, and automate everyday work. The same team can support you after launch.</p>
             <div className="studio-actions">
               <Link className="button button-accent" href="/contact">Start a Project <ArrowRight size={17} aria-hidden="true" /></Link>
               <Link className="studio-process-link" href="/process">Watch Us Build <ArrowDownRight size={17} aria-hidden="true" /></Link>
@@ -40,8 +41,8 @@ export default function HomePage() {
       <section className="studio-services" aria-labelledby="home-capabilities">
         <div className="shell section studio-services-inner">
           <div>
-            <h2 id="home-capabilities">A team you can keep working with.</h2>
-            <p>Start with a website, store, or workflow. Keep the same team for optional care and practical improvements after launch.</p>
+            <h2 id="home-capabilities">What we do.</h2>
+            <p>Build a website or online store, improve the site you have, or connect the tools your team uses every day.</p>
             <div className="studio-commercial-links">
               <p>Business websites from <strong>{formatCad(websitePricing.build)} CAD</strong>. {introductoryPricingNote}</p>
               <TextLink href="/pricing">Compare website pricing</TextLink>
