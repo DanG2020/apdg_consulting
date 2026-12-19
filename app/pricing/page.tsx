@@ -21,7 +21,7 @@ const services = [
   },
   {
     id: "integration", bookmarks: ["automation", "small-fix"], icon: Workflow,
-    title: "AI automation & integrations", service: "integrations",
+    title: "Automation & integrations", service: "integrations",
     examples: "Connect the tools you already use and scope workflows that reduce manual follow-up or data entry.",
     action: "Request an automation quote",
   },
@@ -44,19 +44,19 @@ export default function PricingPage() {
   const plans = [
     {
       name: "Managed Care", price: websitePricing.monthlyCare, purpose: "Keep the essentials working.",
-      scope: "Routine technical maintenance, appropriate dependency updates, agreed minor edits, and direct technical support.",
+      scope: "Website maintenance, software updates where appropriate, agreed minor edits, and direct technical support.",
       detail: "Your proposal confirms eligible hosting, availability monitoring, form or booking checks, backups and recovery, and the reporting cadence your setup supports.",
       href: "/contact?service=support&from=pricing", action: "Discuss Managed Care",
     },
     {
       id: "improvement", name: "Growth Partner", price: websitePricing.growthPartner, purpose: "Improve how people find and use your site.",
-      scope: "Managed Care plus a monthly analytics review and one agreed, appropriately scoped improvement.",
+      scope: "Managed Care plus a monthly analytics review and one agreed improvement, where analytics access is available.",
       detail: "With access, we review search visibility, assist with Google Business Profile, and choose a local SEO or website improvement. Any AI-assisted analysis uses verified data, and we summarize the findings and changes.",
       href: "/contact?service=analytics-ai&from=pricing", action: "Discuss growth support",
     },
     {
       name: "Marketing & Content", price: websitePricing.marketingContent, purpose: "Stay visible through agreed campaigns.",
-      scope: "Four branded social posts per month across agreed channels, with a content calendar and captions. Website care is available separately.",
+      scope: "A monthly content calendar and four branded social posts with captions for agreed channels. Website care is available separately.",
       detail: "The entry scope includes client-approved publishing and basic engagement reporting where channel data is available. Photography, extensive video, ad budgets, advanced campaigns, and additional content are quoted separately.",
       href: "/contact?service=analytics-ai&from=pricing", action: "Discuss Marketing & Content",
     },
@@ -67,8 +67,8 @@ export default function PricingPage() {
       <div className="working-start">
         <section className="working-hero" aria-labelledby="working-title">
           <p className="working-label">Pricing</p>
-          <h1 id="working-title">One great website. Two ways to pay.</h1>
-          <p className="working-intro">Pay once or spread the cost with Managed Launch. Your quote confirms the scope and total.</p>
+          <h1 id="working-title">Website pricing and support</h1>
+          <p className="working-intro">Compare two ways to pay for a business website. Online stores, automation, and custom software are quoted separately.</p>
           <p className="working-introductory">{introductoryPricingNote}</p>
         </section>
 
@@ -95,8 +95,8 @@ export default function PricingPage() {
       <section className="working-engagements" id="support" aria-labelledby="working-support-title">
         <div className="shell working-section working-engagement-layout">
           <div>
-            <h2 id="working-support-title">Your business keeps moving after launch.</h2>
-            <p>Choose optional care, growth, or marketing support. Your written scope sets out what we handle and how we’ll respond.</p>
+            <h2 id="working-support-title">Optional monthly services</h2>
+            <p>Choose website support, SEO and analytics, or social content. Your quote confirms what’s included.</p>
           </div>
           <dl className="working-options">
             {plans.map(({ id, name, price, purpose, scope, detail, href, action }) => (
@@ -121,7 +121,7 @@ export default function PricingPage() {
 
       <section className="shell working-section" id="projects" aria-labelledby="working-projects-title">
         <div className="working-section-heading">
-          <div><h2 id="working-projects-title">Projects we quote individually.</h2><p>Get a written custom quote based on what the project needs to do.</p></div>
+          <div><h2 id="working-projects-title">What needs a custom quote</h2><p>Your written quote confirms the scope, price, and timeline.</p></div>
           <Link className="text-link" href="/work">See our work <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
         <div className="working-services">

@@ -40,21 +40,21 @@ export function WebsitePurchase() {
   return <section className="purchase-comparison" id="website-purchase" aria-labelledby="purchase-title">
     <div className="working-section-heading">
       <div>
-        <h2 id="purchase-title">Compare payments.</h2>
-        <p>Both options include the same website quality and agreed development scope.</p>
+        <h2 id="purchase-title">Two ways to pay for your website</h2>
+        <p>Both starting prices cover a standard business website with mobile-friendly pages, basic SEO, and launch and handover.</p>
       </div>
     </div>
     <div className="purchase-options">
       <article>
         <h3>Pay upfront</h3>
         <p className="purchase-price">From <strong>{formatCad(build)}</strong></p>
-        <p>One-time website cost. Optional Managed Care from {formatCad(monthlyCare)}/month.</p>
+        <p>Pay once for the website build. Add optional Managed Care from {formatCad(monthlyCare)}/month.</p>
         <Link className="button button-outline" href="/contact?service=websites-ecommerce&from=pricing">Start a website project</Link>
       </article>
       <article>
         <h3>Managed Launch</h3>
         <p className="purchase-price">From <strong>{formatCad(monthlyTotal)}<span>/mo</span></strong></p>
-        <p className="purchase-terms"><strong>{formatCad(deposit)} upfront</strong>, then {months} monthly payments of {formatCad(monthlyTotal)} at the starting price.</p>
+        <p className="purchase-terms"><strong>{formatCad(deposit)} upfront</strong>, then {months} monthly payments including the website and Managed Care.</p>
         <dl className="purchase-terms-grid">
           <dt>Website development</dt><dd>{formatCad(build)}</dd>
           <dt>Care for {months} months</dt><dd>{formatCad(monthlyCare * months)}</dd>
@@ -66,8 +66,8 @@ export function WebsitePurchase() {
     </div>
     <section className="purchase-included" aria-labelledby="website-inclusions">
       <div className="purchase-included-heading">
-        <h3 id="website-inclusions">What’s included with both</h3>
-        <p>These are the foundations for a standard business website.</p>
+        <h3 id="website-inclusions">What the website price includes</h3>
+        <p>Your quote confirms the pages and features included in your build.</p>
       </div>
       <div className="purchase-inclusion-list">
         {websiteDeliverables.map(({ title, summary, items }) => <details key={title}>
