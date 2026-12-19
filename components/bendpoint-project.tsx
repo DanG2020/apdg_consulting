@@ -11,14 +11,11 @@ export function BendpointProject({ compact = false }: { compact?: boolean }) {
       <div className="bendpoint-copy">
         <p className="eyebrow">Client project · Professional services</p>
         <Title>{bendpointProject.name}</Title>
-        <p>{bendpointProject.description}</p>
+        <p>{compact ? bendpointProject.description : bendpointProject.detail}</p>
         {compact ? (
           <TextLink href="/work#bendpoint">See the BendPoint project</TextLink>
         ) : (
-          <>
-            <p>{bendpointProject.detail}</p>
-            <a className="button button-outline" href={bendpointProject.url}>Visit BendPoint Advisory <ArrowUpRight size={16} aria-hidden="true" /></a>
-          </>
+          <a className="button button-outline" href={bendpointProject.url}>Visit the live BendPoint site <ArrowUpRight size={16} aria-hidden="true" /></a>
         )}
       </div>
       {compact ? <div className="bendpoint-image">

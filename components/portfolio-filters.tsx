@@ -4,10 +4,10 @@ import { useSyncExternalStore, type ReactNode } from "react";
 
 const filters = [
   { id: "all", label: "All demos", anchors: [] },
-  { id: "websites", label: "Websites & Ecommerce", anchors: ["#website-demos", "#fashion"] },
-  { id: "automation", label: "Automation & Integrations", anchors: ["#wholesale"] },
-  { id: "intelligence", label: "Business Intelligence", anchors: ["#analytics"] },
-  { id: "care", label: "Managed Digital Services", anchors: ["#managed-care"] },
+  { id: "websites", label: "Websites & stores", anchors: ["#website-demos", "#fashion"] },
+  { id: "automation", label: "Automation", anchors: ["#wholesale"] },
+  { id: "intelligence", label: "Reporting", anchors: ["#analytics"] },
+  { id: "care", label: "Website support", anchors: ["#managed-care"] },
 ] as const;
 
 type Category = (typeof filters)[number]["id"];

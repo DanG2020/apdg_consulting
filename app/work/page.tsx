@@ -14,25 +14,25 @@ import { farmConcept } from "@/content/work";
 import "../premium-editorial.css";
 import "./work.css";
 
-export const metadata = pageMetadata("/work", "Our Work", "See APDG’s BendPoint Advisory client project and try fictional demos for websites, order review, reporting, and managed care.", "/work/bendpoint-desktop.webp");
+export const metadata = pageMetadata("/work", "Our Work", "See the live BendPoint Advisory website built by APDG, then try interactive demos for websites, order review, reporting, and website support.", "/work/bendpoint-desktop.webp");
 
 export default function WorkPage() {
   return <>
     <section className="editorial-intro">
       <div className="shell editorial-heading">
         <h1>Our Work</h1>
-        <p>See the BendPoint Advisory site we delivered, then try the systems we use to demonstrate checkout, order review, and reporting.</p>
+        <p>See the website we built for BendPoint Advisory, then try interactive demos for websites, online stores, and business software.</p>
       </div>
     </section>
     <div className="shell section demo-gallery editorial-work">
       <BendpointProject />
       <header className="work-demo-heading">
-        <h2>Explore what we can build.</h2>
-        <p>Try the workflows using fictional businesses and sample data.</p>
+        <h2>Interactive demos</h2>
+        <p>Try these examples with fictional businesses and sample data.</p>
         <div className="work-industry-links">
-          <Link className="text-link" href="/demos">Industry Website Demos</Link>
+          <Link className="text-link" href="/demos">Browse industry website demos</Link>
           <Link className="text-link" href="/industries/clinics">Solutions for Clinics</Link>
-          <a className="text-link" href="/work#fashion">Rafter Vintage storefront</a>
+          <a className="text-link" href="/work#fashion">Try the retail checkout</a>
         </div>
       </header>
       <PortfolioFilters demos={{
@@ -41,9 +41,8 @@ export default function WorkPage() {
           <section className="demo-feature" id="fashion" aria-labelledby="retail-demo-heading">
             <div className="demo-feature-copy">
               <p className="eyebrow">Interactive demo · Retail</p>
-              <h3 id="retail-demo-heading">A vintage shop, ready to sell online.</h3>
-              <p>Rafter Vintage shows what a small shop could launch with a focused catalogue, clear product pages, and a way to buy online.</p>
-              <p>For a retailer with multiple locations, we would also check how stock moves between stores before deciding whether to sync it.</p>
+              <h3 id="retail-demo-heading">Rafter Vintage storefront</h3>
+              <p>Explore a product, add it to your bag, and preview checkout with a sample order.</p>
               <Action href="/contact?service=websites-ecommerce" secondary>Discuss an Online Store</Action>
             </div>
             <div className="retail-demo">
@@ -63,9 +62,8 @@ export default function WorkPage() {
           <section className="demo-feature wholesale-demo" id="wholesale" aria-labelledby="order-demo-heading">
             <div className="demo-feature-copy">
               <p className="eyebrow">Interactive demo · Wholesale</p>
-              <h3 id="order-demo-heading">From emailed PO to a draft your team can review.</h3>
-              <p>Open the draft, match the bracket against the sample catalogue, and review it before approving the example order.</p>
-              <p>For a real integration, we confirm the catalogue, import format, and approval rules with your team first.</p>
+              <h3 id="order-demo-heading">Purchase order review</h3>
+              <p>Open a sample purchase order, match the item to the catalogue, and review the draft before approving it.</p>
               <Action href="/contact?service=integrations" secondary>Discuss an Integration</Action>
             </div>
             <OrderReviewDemo />
@@ -74,9 +72,9 @@ export default function WorkPage() {
         intelligence: (
           <section className="demo-feature wholesale-demo" id="analytics" aria-labelledby="analytics-demo-heading">
             <div className="demo-feature-copy">
-              <p className="eyebrow">Interactive demo · Operations</p>
-              <h3 id="analytics-demo-heading">See which orders need attention.</h3>
-              <p>Compare months, inspect individual weeks, and see how much work is still awaiting review. A real dashboard can bring that information together from the systems your team already uses.</p>
+              <p className="eyebrow">Interactive demo · Reporting</p>
+              <h3 id="analytics-demo-heading">Order activity dashboard</h3>
+              <p>Compare months, drill down by week, and see which orders are still awaiting review.</p>
               <Action href="/contact?service=analytics-ai" secondary>Discuss a Reporting Project</Action>
             </div>
             <AnalyticsDemo />
@@ -85,9 +83,9 @@ export default function WorkPage() {
         care: (
           <section className="demo-feature managed-care-showcase" id="managed-care" aria-labelledby="care-demo-title">
             <div className="demo-feature-copy">
-              <p className="eyebrow">Interactive example · Managed digital presence</p>
-              <h3 id="care-demo-title">A website can be up while a form is broken.</h3>
-              <p>Follow a sample quote request from a failed check to a verified recovery. For your site, we agree which journeys to check and how to handle issues.</p>
+              <p className="eyebrow">Interactive demo · Website support</p>
+              <h3 id="care-demo-title">Website and form monitoring</h3>
+              <p>Follow a sample quote form from a failed check to a confirmed recovery.</p>
               <Action href="/contact?service=support" secondary>Discuss Managed Care</Action>
             </div>
             <CareDemo />
@@ -96,7 +94,7 @@ export default function WorkPage() {
       }} />
 
       <details className="work-concept-note" id="farm">
-        <summary>Additional concept · {farmConcept.name}</summary>
+        <summary>Concept only · {farmConcept.name}</summary>
         <p>{farmConcept.detail}</p><TextLink href="/services#websites-ecommerce">Explore ecommerce services</TextLink>
       </details>
     </div>
